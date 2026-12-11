@@ -67,6 +67,8 @@
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.35px;
+      cursor: pointer;
+      user-select: none;
     }
     .dot-gold {
       width: 8px; height: 8px;
@@ -550,7 +552,7 @@
 
   <header class="hero">
     <div class="hero-top">
-      <div class="badge-djp"><span class="dot-gold"></span> BUILDING MANAGEMENT KPDJP</div>
+      <div class="badge-djp" onclick="handleBadgeClick()" title="Klik untuk akses BM"><span class="dot-gold"></span> BUILDING MANAGEMENT KPDJP</div>
       <button id="btnToggleBM" class="btn-bm" onclick="openBMLogin()">🔐 Mode Edit BM</button>
     </div>
     <div class="hero-content">
@@ -645,10 +647,10 @@
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwcaHqvekqDZY2zNCSP1akmZ3JL6zCb_SJ3uiZSDvEqewhiT_1gd6K4NfKL5xIvDQuu/exec";
-    const CACHE_STORAGE_KEY = "kpdjp_buku_saku_cache_v1";
+    const CACHE_STORAGE_KEY = "kpdjp_buku_saku_cache_v2";
     const SESSION_STORAGE_KEY = "kpdjp_bm_session_v1";
+    const BM_UNLOCK_KEY = "kpdjp_bm_unlocked_v1";
 
-    // Daftar email BM yang dikenali di sisi klien (tetap divalidasi kembali di Google Apps Script)
     const KNOWN_BM_EMAILS = [
       "bmkpdjp22@gmail.com",
       "edisusanto.bm@gmail.com",
@@ -659,19 +661,40 @@
     let currentTab = "profil";
     let selectedBuilding = "SEMUA";
     let bmSession = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
+    let bmUnlocked = localStorage.getItem(BM_UNLOCK_KEY) === "1";
     let editModePaused = false;
     let activeEditContext = null;
+    let badgeClickCount = 0;
 
     function isBmEmail(email) {
       const clean = String(email || "").trim().toLowerCase();
       return Boolean(clean) && KNOWN_BM_EMAILS.includes(clean);
     }
 
-    function getActiveBmEmail() {
+    function extractEmailFromUrl() {
       const params = new URLSearchParams(window.location.search);
-      const urlEmail = (params.get("email") || params.get("bm") || "").trim().toLowerCase();
-      if (urlEmail) {
-        return isBmEmail(urlEmail) ? urlEmail : "";
+      let raw = (params.get("email") || params.get("bm") || params.get("user") || "").trim().toLowerCase();
+      if (!raw && window.location.hash) {
+        const h = decodeURIComponent(window.location.hash.replace(/^#/, "")).trim().toLowerCase();
+        if (h.includes("@")) {
+          raw = h.replace(/^(email=|bm=)/, "");
+        } else if (h === "bm" || h === "edit") {
+          bmUnlocked = true;
+          localStorage.setItem(BM_UNLOCK_KEY, "1");
+        }
+      }
+      return raw;
+    }
+
+    function getActiveBmEmail() {
+      const rawUrlEmail = extractEmailFromUrl();
+      if (rawUrlEmail) {
+        if (isBmEmail(rawUrlEmail)) {
+          bmUnlocked = true;
+          localStorage.setItem(BM_UNLOCK_KEY, "1");
+          return rawUrlEmail;
+        }
+        return "";
       }
       if (bmSession && isBmEmail(bmSession.email)) {
         return bmSession.email.trim().toLowerCase();
@@ -679,25 +702,39 @@
       return "";
     }
 
-    // Tombol & akses Mode Edit selalu ada bila email BM aktif, dan tidak ada bila bukan email BM
-    function hasBmEmailAccess() {
-      return Boolean(getActiveBmEmail());
+    function hasBmEditButton() {
+      return Boolean(getActiveBmEmail() || bmUnlocked);
     }
 
     function isEditActive() {
-      return Boolean(getActiveBmEmail() && bmSession && bmSession.email && !editModePaused);
+      return Boolean((getActiveBmEmail() || (bmSession && isBmEmail(bmSession.email))) && bmSession && bmSession.password && !editModePaused);
+    }
+
+    // Klik badge BUILDING MANAGEMENT KPDJP 3x untuk membuka form login BM jika sedang tidak pakai query email
+    function handleBadgeClick() {
+      badgeClickCount++;
+      if (badgeClickCount >= 3 || hasBmEditButton()) {
+        bmUnlocked = true;
+        localStorage.setItem(BM_UNLOCK_KEY, "1");
+        updateBMUI();
+        openBMLogin();
+      }
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      const activeEmail = getActiveBmEmail();
-      // Jika email di URL bukan email BM, bersihkan sesi BM sebelumnya agar tidak ada mode edit
-      const params = new URLSearchParams(window.location.search);
-      const rawUrlEmail = (params.get("email") || params.get("bm") || "").trim().toLowerCase();
+      const rawUrlEmail = extractEmailFromUrl();
       if (rawUrlEmail && !isBmEmail(rawUrlEmail)) {
         bmSession = null;
+        bmUnlocked = false;
         localStorage.removeItem(SESSION_STORAGE_KEY);
-      } else if (activeEmail && (!bmSession || bmSession.email !== activeEmail)) {
-        document.getElementById("inputBmEmail").value = activeEmail;
+        localStorage.removeItem(BM_UNLOCK_KEY);
+      } else {
+        const activeEmail = getActiveBmEmail();
+        if (activeEmail) {
+          document.getElementById("inputBmEmail").value = activeEmail;
+        } else if (bmSession && isBmEmail(bmSession.email)) {
+          document.getElementById("inputBmEmail").value = bmSession.email;
+        }
       }
 
       updateBMUI();
@@ -795,6 +832,18 @@
       renderCurrentTab();
     }
 
+    function getField(sectionOrItem, cells, keywords, fallbackIdx) {
+      const colMap = (sectionOrItem && sectionOrItem.colMap) || {};
+      const keys = Object.keys(colMap);
+      for (let k of keywords) {
+        const lk = k.toLowerCase();
+        if (colMap[lk] !== undefined) return cells[colMap[lk]] || "";
+        const found = keys.find(h => h.includes(lk));
+        if (found !== undefined) return cells[colMap[found]] || "";
+      }
+      return (fallbackIdx !== undefined && cells[fallbackIdx] !== undefined) ? cells[fallbackIdx] : "";
+    }
+
     function renderCurrentTab() {
       if (!db) return;
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
@@ -818,13 +867,20 @@
     }
 
     function renderProfil(container) {
-      const rows = (db.profil && db.profil.rows) || [];
+      const sec = db.profil || {};
+      const rows = sec.rows || [];
       let totalLantai = 0, totalLuas = 0, totalParkir = 0;
 
       rows.forEach(r => {
-        totalLantai += Number(r.cells[2]) || 0;
-        totalLuas += Number(String(r.cells[3]).replace(/[^0-9]/g, "")) || 0;
-        totalParkir += (Number(r.cells[7]) || 0) + (Number(r.cells[8]) || 0);
+        const c = r.cells;
+        const jmlLantai = getField(sec, c, ["jumlah lantai", "lantai"], 2);
+        const luas = getField(sec, c, ["luas", "gfa"], 3);
+        const pMobil = getField(sec, c, ["mobil"], 7);
+        const pMotor = getField(sec, c, ["motor"], 8);
+
+        totalLantai += Number(String(jmlLantai).replace(/[^0-9]/g, "")) || 0;
+        totalLuas += Number(String(luas).replace(/[^0-9]/g, "")) || 0;
+        totalParkir += (Number(String(pMobil).replace(/[^0-9]/g, "")) || 0) + (Number(String(pMotor).replace(/[^0-9]/g, "")) || 0);
       });
 
       let html = `
@@ -839,22 +895,33 @@
 
       rows.forEach((row, idx) => {
         const c = row.cells;
-        const kapPenghuni = c[4] ? `${esc(c[4])} Orang` : `<span class="empty-hint">Belum diisi</span>`;
+        const nama = getField(sec, c, ["nama gedung"], 1);
+        const jmlLantai = getField(sec, c, ["jumlah lantai", "lantai"], 2);
+        const luas = getField(sec, c, ["luas"], 3);
+        const kap = getField(sec, c, ["kapasitas"], 4);
+        const liftP = getField(sec, c, ["lift penumpang", "penumpang"], 5);
+        const liftS = getField(sec, c, ["lift servis", "servis"], 6);
+        const pMobil = getField(sec, c, ["parkir mobil", "mobil"], 7);
+        const pMotor = getField(sec, c, ["parkir motor", "motor"], 8);
+        const sub = getField(sec, c, ["tahun", "status", "zona", "lokasi"], 9);
+        const desc = getField(sec, c, ["fungsi", "keterangan", "catatan"], 10);
+
+        const kapPenghuni = kap ? `${esc(kap)} Orang` : `<span class="empty-hint">Belum diisi</span>`;
         html += `
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title">${esc(c[1])}</div>
-                <div class="item-sub">${esc(c[9])}</div>
+                <div class="card-title">${esc(nama)}</div>
+                <div class="item-sub">${esc(sub)}</div>
               </div>
-              <span class="pill">${esc(c[2])} Lantai</span>
+              <span class="pill">${esc(jmlLantai)} Lantai</span>
             </div>
-            <div class="item-desc">${esc(c[10])}</div>
+            <div class="item-desc">${esc(desc)}</div>
             <div class="meta-list">
-              <div class="meta-item"><span>Luas Bangunan</span><strong>${esc(c[3])} m²</strong></div>
+              <div class="meta-item"><span>Luas Bangunan</span><strong>${esc(luas)} m²</strong></div>
               <div class="meta-item"><span>Kapasitas Penghuni</span><strong>${kapPenghuni}</strong></div>
-              <div class="meta-item"><span>Lift Penumpang / Servis</span><strong>${esc(c[5])} Penumpang • ${esc(c[6])} Servis</strong></div>
-              <div class="meta-item"><span>Parkir Mobil / Motor</span><strong>${esc(c[7])} Mobil • ${esc(c[8])} Motor</strong></div>
+              <div class="meta-item"><span>Lift Penumpang / Servis</span><strong>${esc(liftP)} Penumpang • ${esc(liftS)} Servis</strong></div>
+              <div class="meta-item"><span>Parkir Mobil / Motor</span><strong>${esc(pMobil)} Mobil • ${esc(pMotor)} Motor</strong></div>
             </div>
             ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("profil_row", idx, "✏️ Edit Gedung")}</div>` : ""}
           </div>
@@ -863,20 +930,26 @@
 
       html += `</div>`;
 
-      const extra = (db.profil && db.profil.extra) || [];
+      const extra = sec.extra || [];
       if (extra.length) {
         html += `<h3 style="margin:18px 0 9px;font-size:14px;font-weight:800;color:var(--djp-blue);">Informasi Kawasan & Kebijakan Umum</h3><div class="dir-grid">`;
         extra.forEach((ex, idx) => {
           const c = ex.cells || [];
+          const judul = getField(ex, c, ["komponen", "nama", "item"], 1);
+          const spek = getField(ex, c, ["spesifikasi", "aturan", "nilai"], 3);
+          const lokasi = getField(ex, c, ["lokasi", "cakupan"], 5);
+          const kontak = getField(ex, c, ["kontak", "pic"], 7);
+          const catatan = getField(ex, c, ["catatan", "keterangan"], 9);
+
           html += `
             <div class="dir-card">
               <div>
-                <div class="dir-title">${esc(c[1])}</div>
-                <div style="margin-top:4px;"><span class="pill">${esc(c[3])}</span></div>
-                <div class="dir-purpose">${esc(c[9])}</div>
+                <div class="dir-title">${esc(judul)}</div>
+                ${spek ? `<div style="margin-top:4px;"><span class="pill">${esc(spek)}</span></div>` : ""}
+                <div class="dir-purpose">${esc(catatan)}</div>
                 <div class="dir-meta">
-                  <span>📍 ${esc(c[5])}</span>
-                  <span>☎️ ${esc(c[7])}</span>
+                  ${lokasi ? `<span>📍 ${esc(lokasi)}</span>` : ""}
+                  ${kontak ? `<span>☎️ ${esc(kontak)}</span>` : ""}
                 </div>
               </div>
               ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("profil_extra", idx)}</div>` : ""}
@@ -890,40 +963,54 @@
     }
 
     function renderLantai(container) {
-      const buildings = ["SEMUA", "Gedung Mar'ie Muhammad", "Gedung Cakti", "Gedung Buddhi", "Gedung Bhakti"];
+      const sec = db.lantai || {};
+      const rows = sec.rows || [];
+
+      const uniqueBuildings = ["SEMUA"];
+      rows.forEach(r => {
+        const g = getField(sec, r.cells, ["gedung"], 1);
+        if (g && !uniqueBuildings.includes(g)) uniqueBuildings.push(g);
+      });
+
       let html = `<div class="filter-row">`;
-      buildings.forEach(b => {
+      uniqueBuildings.forEach(b => {
         const label = b === "SEMUA" ? "Semua Gedung" : b.replace("Gedung ", "Gd. ");
-        html += `<button class="chip ${selectedBuilding === b ? "active" : ""}" onclick="setBuildingFilter('${b.replace(/'/g, "\\'")}')">${label}</button>`;
+        html += `<button class="chip ${selectedBuilding === b ? "active" : ""}" onclick="setBuildingFilter('${b.replace(/'/g, "\\'")}')">${esc(label)}</button>`;
       });
       html += `</div><div class="dir-grid">`;
 
-      (db.lantai.rows || []).forEach((row, idx) => {
+      rows.forEach((row, idx) => {
         const c = row.cells;
-        if (selectedBuilding !== "SEMUA" && c[1] !== selectedBuilding) return;
+        const gedung = getField(sec, c, ["gedung"], 1);
+        if (selectedBuilding !== "SEMUA" && gedung !== selectedBuilding) return;
 
-        const floorName = String(c[2] || "");
+        const floorName = getField(sec, c, ["lantai"], 2);
+        const peruntukan = getField(sec, c, ["peruntukan", "unit kerja", "fungsi"], 3);
+        const ext = getField(sec, c, ["ekstensi", "ext", "telepon", "kontak"], 4);
+        const fas = getField(sec, c, ["fasilitas"], 5);
+        const akses = getField(sec, c, ["akses", "keterangan"], 6);
+
         const isBasement = /basement|semibasement|\bb\d|\bsb\b/i.test(floorName);
         const isLobby = /lobby/i.test(floorName);
         const toneClass = isBasement ? "basement" : (isLobby ? "lobby" : "");
         const pillClass = isBasement ? "pill slate" : (isLobby ? "pill gold" : "pill");
 
-        const fungsi = c[3] ? esc(c[3]) : `<span class="empty-hint">Peruntukan belum diisi</span>`;
-        const extHtml = c[4]
-          ? `<button class="ext-badge" onclick="copyText('${esc(c[4]).replace(/'/g, "\\'")}')">☎️ ${esc(c[4])}</button>`
+        const fungsiHtml = peruntukan ? esc(peruntukan) : `<span class="empty-hint">Peruntukan belum diisi</span>`;
+        const extHtml = ext
+          ? `<button class="ext-badge" onclick="copyText('${esc(ext).replace(/'/g, "\\'")}')">☎️ ${esc(ext)}</button>`
           : `<span class="empty-hint">Ext belum diisi</span>`;
 
         html += `
           <div class="dir-card ${toneClass}">
             <div>
               <div class="dir-top">
-                <span class="${pillClass}">${esc(c[1].replace("Gedung ", "Gd. "))}</span>
+                <span class="${pillClass}">${esc(gedung.replace("Gedung ", "Gd. "))}</span>
               </div>
               <div class="dir-title">${esc(floorName)}</div>
-              <div class="dir-purpose">${fungsi}</div>
+              <div class="dir-purpose">${fungsiHtml}</div>
               <div class="dir-meta">
-                <span>🏢 ${esc(c[5] || "-")}</span>
-                <span>🔐 ${esc(c[6] || "-")}</span>
+                <span>🏢 ${esc(fas || "-")}</span>
+                <span>🔐 ${esc(akses || "-")}</span>
               </div>
             </div>
             <div class="dir-footer">
@@ -939,23 +1026,33 @@
     }
 
     function renderFasilitas(container) {
+      const sec = db.fasilitas || {};
       let html = `<div class="dir-grid">`;
-      (db.fasilitas.rows || []).forEach((row, idx) => {
+      (sec.rows || []).forEach((row, idx) => {
         const c = row.cells;
-        const lokasi = c[4] ? `${esc(c[3])} • ${esc(c[4])}` : `${esc(c[3])} • Lantai belum diisi`;
+        const kat = getField(sec, c, ["kategori", "jenis"], 1);
+        const nama = getField(sec, c, ["nama fasilitas", "fasilitas"], 2);
+        const gedung = getField(sec, c, ["gedung", "lokasi"], 3);
+        const lantai = getField(sec, c, ["lantai", "area"], 4);
+        const kap = getField(sec, c, ["kapasitas", "jumlah"], 5);
+        const jam = getField(sec, c, ["jam", "operasional", "waktu"], 6);
+        const pengguna = getField(sec, c, ["pengguna", "akses", "status"], 7);
+        const ket = getField(sec, c, ["keterangan", "catatan"], 8);
+
+        const lokasi = lantai ? `${esc(gedung)} • ${esc(lantai)}` : `${esc(gedung)} • Lantai belum diisi`;
         html += `
           <div class="dir-card">
             <div>
               <div class="dir-top">
-                <span class="pill gold">${esc(c[1])}</span>
-                <span class="pill green">${esc(c[7] || "Umum")}</span>
+                <span class="pill gold">${esc(kat)}</span>
+                <span class="pill green">${esc(pengguna || "Umum")}</span>
               </div>
-              <div class="dir-title">${esc(c[2])}</div>
+              <div class="dir-title">${esc(nama)}</div>
               <div class="dir-purpose">📍 ${lokasi}</div>
               <div class="dir-meta">
-                <span>🕒 ${esc(c[6] || "-")}</span>
-                ${c[5] ? `<span>📊 Kapasitas/Unit: <strong>${esc(c[5])}</strong></span>` : ""}
-                ${c[8] ? `<span>ℹ️ ${esc(c[8])}</span>` : ""}
+                <span>🕒 ${esc(jam || "-")}</span>
+                ${kap ? `<span>📊 Kapasitas/Unit: <strong>${esc(kap)}</strong></span>` : ""}
+                ${ket ? `<span>ℹ️ ${esc(ket)}</span>` : ""}
               </div>
             </div>
             ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("fasilitas_row", idx)}</div>` : ""}
@@ -967,11 +1064,20 @@
     }
 
     function renderKontak(container) {
+      const sec = db.kontak || {};
       let html = `<div class="dir-grid">`;
-      (db.kontak.rows || []).forEach((row, idx) => {
+      (sec.rows || []).forEach((row, idx) => {
         const c = row.cells;
-        const isExt = String(c[1] || "").toLowerCase().includes("eksternal");
-        const nomor = [c[4], c[5]].filter(v => v && v !== "-").join(" | ");
+        const kat = getField(sec, c, ["kategori", "jenis"], 1);
+        const nama = getField(sec, c, ["nama layanan", "unit", "layanan"], 2);
+        const lokasi = getField(sec, c, ["lokasi", "posko"], 3);
+        const ext = getField(sec, c, ["ekstensi", "ext"], 4);
+        const telp = getField(sec, c, ["telepon", "hp", "nomor"], 5);
+        const jam = getField(sec, c, ["jam", "operasional"], 6);
+        const ket = getField(sec, c, ["keterangan", "cakupan"], 7);
+
+        const isExt = String(kat || "").toLowerCase().includes("eksternal");
+        const nomor = [ext, telp].filter(v => v && v !== "-").join(" | ");
         const badgeHtml = nomor
           ? `<button class="ext-badge" onclick="copyText('${esc(nomor).replace(/'/g, "\\'")}')">📞 ${esc(nomor)}</button>`
           : `<span class="empty-hint">Nomor belum diisi</span>`;
@@ -980,13 +1086,13 @@
           <div class="dir-card ${isExt ? "basement" : ""}">
             <div>
               <div class="dir-top">
-                <span class="pill ${isExt ? "red" : ""}">${esc(c[1])}</span>
+                <span class="pill ${isExt ? "red" : ""}">${esc(kat)}</span>
               </div>
-              <div class="dir-title">${esc(c[2])}</div>
-              <div class="dir-purpose">${esc(c[7])}</div>
+              <div class="dir-title">${esc(nama)}</div>
+              <div class="dir-purpose">${esc(ket)}</div>
               <div class="dir-meta">
-                <span>📍 ${esc(c[3])}</span>
-                <span>🕒 ${esc(c[6])}</span>
+                <span>📍 ${esc(lokasi)}</span>
+                <span>🕒 ${esc(jam)}</span>
               </div>
             </div>
             <div class="dir-footer">
@@ -1001,6 +1107,7 @@
     }
 
     function renderK3(container) {
+      const sec = db.k3 || {};
       let html = `
         <div class="emergency-box">
           <h3>🚨 Panduan Singkat Tanggap Darurat Kawasan KPDJP</h3>
@@ -1013,20 +1120,27 @@
         <div class="dir-grid">
       `;
 
-      (db.k3.rows || []).forEach((row, idx) => {
+      (sec.rows || []).forEach((row, idx) => {
         const c = row.cells;
+        const kat = getField(sec, c, ["kategori", "kondisi", "jenis"], 1);
+        const judul = getField(sec, c, ["prosedur", "judul", "tindakan"], 2);
+        const langkah = getField(sec, c, ["langkah", "uraian", "deskripsi"], 3);
+        const titik = getField(sec, c, ["titik kumpul", "lokasi"], 4);
+        const kontak = getField(sec, c, ["kontak", "nomor", "pic"], 5);
+        const ket = getField(sec, c, ["keterangan", "catatan"], 6);
+
         html += `
           <div class="dir-card basement">
             <div>
               <div class="dir-top">
-                <span class="pill red">${esc(c[1])}</span>
+                <span class="pill red">${esc(kat)}</span>
               </div>
-              <div class="dir-title">${esc(c[2])}</div>
-              <div class="dir-purpose">${esc(c[3])}</div>
+              <div class="dir-title">${esc(judul)}</div>
+              <div class="dir-purpose">${esc(langkah)}</div>
               <div class="dir-meta">
-                <span>📍 Titik Kumpul: <strong>${esc(c[4])}</strong></span>
-                <span>📞 ${esc(c[5])}</span>
-                ${c[6] ? `<span>ℹ️ ${esc(c[6])}</span>` : ""}
+                <span>📍 Titik Kumpul: <strong>${esc(titik)}</strong></span>
+                <span>📞 ${esc(kontak)}</span>
+                ${ket ? `<span>ℹ️ ${esc(ket)}</span>` : ""}
               </div>
             </div>
             ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("k3_row", idx)}</div>` : ""}
@@ -1036,19 +1150,25 @@
 
       html += `</div>`;
 
-      const extra = (db.k3 && db.k3.extra) || [];
+      const extra = sec.extra || [];
       if (extra.length) {
         html += `<h3 style="margin:18px 0 9px;font-size:14px;font-weight:800;color:var(--djp-blue);">Sistem Proteksi Kebakaran & Sarana K3</h3><div class="dir-grid">`;
         extra.forEach((ex, idx) => {
           const c = ex.cells || [];
+          const nama = getField(ex, c, ["sistem", "peralatan", "nama"], 1);
+          const lokasi = getField(ex, c, ["lokasi", "area"], 2);
+          const jml = getField(ex, c, ["jumlah", "kapasitas"], 3);
+          const inspeksi = getField(ex, c, ["inspeksi", "jadwal"], 4);
+          const ket = getField(ex, c, ["keterangan", "status"], 5);
+
           html += `
             <div class="dir-card">
               <div>
-                <div class="dir-title">${esc(c[1])}</div>
-                <div class="dir-purpose">📍 ${esc(c[2])}</div>
+                <div class="dir-title">${esc(nama)}</div>
+                <div class="dir-purpose">📍 ${esc(lokasi)}</div>
                 <div class="dir-meta">
-                  <span>📊 Jumlah/Unit: <strong>${esc(c[3])}</strong></span>
-                  <span>🕒 Inspeksi: ${esc(c[4])} • ${esc(c[5])}</span>
+                  <span>📊 Jumlah/Unit: <strong>${esc(jml)}</strong></span>
+                  <span>🕒 Inspeksi: ${esc(inspeksi)} ${ket ? `• ${esc(ket)}` : ""}</span>
                 </div>
               </div>
               ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("k3_extra", idx)}</div>` : ""}
@@ -1110,10 +1230,9 @@
       const btn = document.getElementById("btnToggleBM");
       const bar = document.getElementById("bmBanner");
       const lbl = document.getElementById("bmEmailLabel");
-      const activeEmail = getActiveBmEmail();
+      const showBtn = hasBmEditButton();
 
-      // Selalu tampilkan tombol Mode Edit BM jika memakai email BM
-      btn.classList.toggle("visible", Boolean(activeEmail));
+      btn.classList.toggle("visible", showBtn);
 
       if (isEditActive()) {
         btn.classList.add("active");
@@ -1129,18 +1248,18 @@
     }
 
     function openBMLogin() {
-      if (!hasBmEmailAccess()) return;
+      if (!hasBmEditButton()) return;
       if (isEditActive()) {
         pauseEditMode();
         return;
       }
       editModePaused = false;
-      document.getElementById("inputBmEmail").value = getActiveBmEmail() || "";
+      const activeEmail = getActiveBmEmail() || (bmSession && bmSession.email) || "";
+      document.getElementById("inputBmEmail").value = activeEmail;
       document.getElementById("inputBmPin").value = "";
       document.getElementById("modalLogin").classList.add("open");
     }
 
-    // Jeda mode edit sementara ke tampilan lihat tanpa menghapus akses email BM
     function pauseEditMode() {
       editModePaused = true;
       updateBMUI();
@@ -1178,8 +1297,10 @@
         const data = await res.json();
         if (data.status === "success") {
           bmSession = { email, password };
+          bmUnlocked = true;
           editModePaused = false;
           localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(bmSession));
+          localStorage.setItem(BM_UNLOCK_KEY, "1");
           closeModal("modalLogin");
           updateBMUI();
           renderCurrentTab();
@@ -1233,7 +1354,7 @@
       for (let c = 1; c < cells.length; c++) {
         const label = headers[c] || `Kolom ${c + 1}`;
         const val = cells[c] || "";
-        const useTextarea = String(val).length > 55 || /catatan|keterangan|peruntukan|prosedur|deskripsi/i.test(label);
+        const useTextarea = String(val).length > 55 || /catatan|keterangan|peruntukan|prosedur|deskripsi|langkah/i.test(label);
         fieldsHtml += `
           <div class="form-group">
             <label>${esc(label)}</label>
