@@ -34,7 +34,6 @@
       padding-bottom: 84px;
     }
 
-    /* HEADER HERO */
     .hero {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
       color: #fff;
@@ -42,16 +41,15 @@
       border-bottom-left-radius: 24px;
       border-bottom-right-radius: 24px;
       box-shadow: 0 10px 25px rgba(15, 41, 74, 0.2);
-      position: relative;
     }
     .hero-top {
       max-width: 1080px;
-      margin: 0 auto;
+      margin: 0 auto 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .badge-djp {
       display: inline-flex;
@@ -69,7 +67,8 @@
       border-radius: 50%;
       background: var(--gold);
     }
-    .btn-bm {
+    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .btn-bm, .btn-refresh {
       background: rgba(255, 255, 255, 0.15);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.35);
@@ -88,28 +87,11 @@
       color: var(--navy);
       border-color: var(--gold);
     }
-    .hero-content {
-      max-width: 1080px;
-      margin: 0 auto;
-    }
-    .hero h1 {
-      font-size: 22px;
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 4px;
-    }
-    .hero p {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.85);
-      margin-bottom: 14px;
-    }
+    .hero-content { max-width: 1080px; margin: 0 auto; }
+    .hero h1 { font-size: 22px; font-weight: 800; line-height: 1.25; margin-bottom: 4px; }
+    .hero p { font-size: 13px; color: rgba(255, 255, 255, 0.85); margin-bottom: 14px; }
 
-    /* SEARCH BAR */
-    .search-box {
-      position: relative;
-      max-width: 1080px;
-      margin: 0 auto;
-    }
+    .search-box { position: relative; max-width: 1080px; margin: 0 auto; }
     .search-box input {
       width: 100%;
       padding: 13px 16px 13px 42px;
@@ -131,14 +113,8 @@
       font-size: 16px;
     }
 
-    /* CONTAINER */
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 16px;
-    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 16px; }
 
-    /* BM ADMIN BANNER */
     .bm-bar {
       display: none;
       background: var(--gold-soft);
@@ -155,13 +131,23 @@
     }
     .bm-bar.show { display: flex; }
 
-    /* DESKTOP TABS */
+    .sync-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .nav-tabs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       scrollbar-width: none;
     }
     .nav-tabs::-webkit-scrollbar { display: none; }
@@ -177,13 +163,8 @@
       cursor: pointer;
       transition: 0.2s;
     }
-    .tab-btn.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-    /* QUICK STATS */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -205,22 +186,15 @@
     .stat-val { font-size: 20px; font-weight: 800; color: var(--navy); margin-top: 2px; }
     .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* BUILDING CARDS */
-    .grid-cards {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    @media (min-width: 768px) {
-      .grid-cards { grid-template-columns: repeat(2, 1fr); }
-    }
+    .grid-cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 768px) { .grid-cards { grid-template-columns: repeat(2, 1fr); } }
+
     .card {
       background: var(--card);
       border-radius: var(--radius);
       padding: 16px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
-      position: relative;
     }
     .card-header {
       display: flex;
@@ -250,15 +224,10 @@
       margin: 10px 0;
       font-size: 12px;
     }
-    .meta-item {
-      background: #f8fafc;
-      padding: 8px 10px;
-      border-radius: 10px;
-    }
+    .meta-item { background: #f8fafc; padding: 8px 10px; border-radius: 10px; }
     .meta-item span { display: block; color: var(--muted); font-size: 11px; }
     .meta-item strong { color: var(--text); font-weight: 700; }
 
-    /* FILTER CHIPS */
     .filter-row {
       display: flex;
       gap: 6px;
@@ -278,7 +247,6 @@
     }
     .chip.active { background: var(--navy-light); color: #fff; border-color: var(--navy-light); }
 
-    /* LIST ITEMS (LANTAI, FASILITAS, KONTAK) */
     .list-stack { display: flex; flex-direction: column; gap: 10px; }
     .item-row {
       background: #fff;
@@ -293,7 +261,7 @@
     }
     .item-main { flex: 1; }
     .item-title { font-size: 14px; font-weight: 700; color: var(--navy); }
-    .item-desc { font-size: 13px; color: #334155; margin-top: 3px; }
+    .item-desc { font-size: 13px; color: #334155; margin-top: 3px; white-space: pre-line; }
     .item-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .ext-badge {
       display: inline-block;
@@ -330,7 +298,6 @@
       flex-shrink: 0;
     }
 
-    /* EMERGENCY BANNER */
     .emergency-box {
       background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
       color: #fff;
@@ -342,7 +309,6 @@
     .emergency-box ul { padding-left: 18px; font-size: 13px; }
     .emergency-box li { margin-bottom: 4px; }
 
-    /* BOTTOM NAV MOBILE */
     .bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -374,7 +340,6 @@
     .bnav-item.active { color: var(--navy); }
     .bnav-icon { font-size: 18px; }
 
-    /* MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -389,7 +354,7 @@
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
       max-height: 88vh;
       overflow-y: auto;
       border-radius: 20px;
@@ -426,7 +391,6 @@
     .btn-secondary { background: #e2e8f0; color: #334155; }
     .btn-primary { background: var(--navy); color: #fff; }
 
-    /* LOADING & TOAST */
     .loader {
       text-align: center;
       padding: 48px 16px;
@@ -447,17 +411,20 @@
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
       z-index: 200;
       display: none;
+      max-width: 340px;
     }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
 
-  <!-- HERO HEADER -->
   <header class="hero">
     <div class="hero-top">
       <div class="badge-djp"><span class="dot-gold"></span> BUILDING MANAGEMENT KPDJP</div>
-      <button id="btnToggleBM" class="btn-bm" onclick="openBMLogin()">🔐 Edit BM</button>
+      <div class="top-actions">
+        <button class="btn-refresh" onclick="fetchBookData(true)" title="Muat ulang data terbaru dari Sheet">🔄 Refresh</button>
+        <button id="btnToggleBM" class="btn-bm" onclick="openBMLogin()">🔐 Edit BM</button>
+      </div>
     </div>
     <div class="hero-content">
       <h1>Buku Saku Informasi Gedung KPDJP</h1>
@@ -470,13 +437,16 @@
   </header>
 
   <main class="container">
-    <!-- STATUS BAR MODE EDIT BM -->
     <div id="bmBanner" class="bm-bar">
-      <div>✏️ <strong>Mode Edit BM Aktif:</strong> <span id="bmEmailLabel"></span> — Klik tombol <strong>Edit</strong> pada kartu untuk memperbarui Google Sheet.</div>
+      <div>✏️ <strong>Mode Edit BM Aktif:</strong> <span id="bmEmailLabel"></span> — Klik tombol <strong>Edit</strong> pada item manapun untuk mengubah teks langsung ke Google Sheet.</div>
       <button class="btn btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="logoutBM()">Keluar Mode Edit</button>
     </div>
 
-    <!-- TOP NAVIGATION TABS -->
+    <div class="sync-info">
+      <span id="syncStatusText">Menyiapkan data...</span>
+      <span id="updatedAtText"></span>
+    </div>
+
     <nav class="nav-tabs" id="topTabs">
       <button class="tab-btn active" data-tab="profil" onclick="switchTab('profil')">🏢 4 Gedung & Kawasan</button>
       <button class="tab-btn" data-tab="lantai" onclick="switchTab('lantai')">🗂️ Direktori Lantai</button>
@@ -485,13 +455,11 @@
       <button class="tab-btn" data-tab="k3" onclick="switchTab('k3')">🚨 Darurat & K3</button>
     </nav>
 
-    <!-- CONTENT AREA -->
     <div id="appContent">
       <div class="loader">Memuat data Buku Saku Gedung KPDJP...</div>
     </div>
   </main>
 
-  <!-- MOBILE BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
     <button class="bnav-item active" data-tab="profil" onclick="switchTab('profil')">
       <span class="bnav-icon">🏢</span><span>Gedung</span>
@@ -510,18 +478,18 @@
     </button>
   </nav>
 
-  <!-- MODAL LOGIN EMAIL BM -->
+  <!-- MODAL LOGIN EMAIL BM + PASSWORD KapalApi -->
   <div id="modalLogin" class="modal-backdrop">
     <div class="modal">
       <h3>Login Pengelola BM KPDJP</h3>
-      <p class="sub">Masukkan email resmi pengelola Building Management dan PIN keamanan untuk mengedit isi buku saku langsung ke Google Sheet.</p>
+      <p class="sub">Masukkan email pengelola BM yang terdaftar dan password <strong>KapalApi</strong> untuk mengedit seluruh teks langsung ke Google Sheet.</p>
       <div class="form-group">
         <label>Email Pengelola BM</label>
-        <input type="email" id="inputBmEmail" placeholder="contoh: bmkpdjp22@gmail.com">
+        <input type="email" id="inputBmEmail" placeholder="contoh: edisusanto.bm@gmail.com">
       </div>
       <div class="form-group">
-        <label>PIN Keamanan BM</label>
-        <input type="password" id="inputBmPin" placeholder="Masukkan PIN">
+        <label>Password BM</label>
+        <input type="password" id="inputBmPin" placeholder="Masukkan password BM">
       </div>
       <div class="modal-actions">
         <button class="btn btn-secondary" onclick="closeModal('modalLogin')">Batal</button>
@@ -530,11 +498,11 @@
     </div>
   </div>
 
-  <!-- MODAL EDIT BARIS DATA -->
+  <!-- MODAL EDIT TEKS -->
   <div id="modalEdit" class="modal-backdrop">
     <div class="modal">
-      <h3 id="editModalTitle">Edit Data Buku Saku</h3>
-      <p class="sub" id="editModalSub">Perubahan akan langsung tersimpan ke Google Sheet Master.</p>
+      <h3 id="editModalTitle">Edit Teks Buku Saku</h3>
+      <p class="sub" id="editModalSub">Perubahan akan langsung tersimpan ke Google Sheet.</p>
       <div id="editFormFields"></div>
       <div class="modal-actions">
         <button class="btn btn-secondary" onclick="closeModal('modalEdit')">Batal</button>
@@ -546,47 +514,86 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // =========================================================================
-    // GANTI URL DI BAWAH DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
-    // =========================================================================
-    const APPS_SCRIPT_URL = "PASTE_URL_WEB_APP_APPS_SCRIPT_ANDA_DI_SINI";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwcaHqvekqDZY2zNCSP1akmZ3JL6zCb_SJ3uiZSDvEqewhiT_1gd6K4NfKL5xIvDQuu/exec";
+    const CACHE_STORAGE_KEY = "kpdjp_buku_saku_cache_v1";
+    const SESSION_STORAGE_KEY = "kpdjp_bm_session_v1";
 
     let db = null;
     let currentTab = "profil";
     let selectedBuilding = "SEMUA";
-    let bmSession = JSON.parse(localStorage.getItem("kpdjp_bm_session") || "null");
+    let bmSession = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
     let activeEditContext = null;
 
     document.addEventListener("DOMContentLoaded", () => {
       updateBMUI();
-      fetchBookData();
+
+      const cachedRaw = localStorage.getItem(CACHE_STORAGE_KEY);
+      if (cachedRaw) {
+        try {
+          const cachedObj = JSON.parse(cachedRaw);
+          if (cachedObj && cachedObj.data && cachedObj.data.status === "success") {
+            db = cachedObj.data;
+            document.getElementById("syncStatusText").textContent = "⚡ Ditampilkan dari cache lokal (memperbarui...)";
+            if (db.updatedAt) document.getElementById("updatedAtText").textContent = "Update Sheet: " + db.updatedAt;
+            renderCurrentTab();
+          }
+        } catch (_) {}
+      }
+
+      fetchBookData(false);
     });
 
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 3200);
+      setTimeout(() => t.classList.remove("show"), 3500);
     }
 
-    async function fetchBookData() {
-      const container = document.getElementById("appContent");
-      if (APPS_SCRIPT_URL.includes("PASTE_URL")) {
-        container.innerHTML = `<div class="card"><strong>Konfigurasi Diperlukan:</strong> Tempel URL Web App Google Apps Script Anda pada variabel <code>APPS_SCRIPT_URL</code> di dalam file <code>index.html</code>.</div>`;
-        return;
-      }
+    function saveLocalCache(dataObj) {
       try {
-        const res = await fetch(APPS_SCRIPT_URL);
+        localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify({
+          savedAt: Date.now(),
+          data: dataObj
+        }));
+      } catch (_) {}
+    }
+
+    async function fetchBookData(forceRefresh = false) {
+      const container = document.getElementById("appContent");
+      const statusEl = document.getElementById("syncStatusText");
+
+      try {
+        statusEl.textContent = forceRefresh ? "🔄 Menyegarkan data dari Google Sheet..." : "⏳ Sinkronisasi data...";
+        const url = APPS_SCRIPT_URL + (forceRefresh ? (APPS_SCRIPT_URL.includes("?") ? "&refresh=1" : "?refresh=1") : "");
+        const res = await fetch(url, { method: "GET", cache: "no-store" });
         const data = await res.json();
+
         if (data.status === "success") {
           db = data;
+          saveLocalCache(data);
+          statusEl.textContent = "✅ Tersinkronisasi dengan Google Sheet";
+          if (data.updatedAt) document.getElementById("updatedAtText").textContent = "Update Sheet: " + data.updatedAt;
           renderCurrentTab();
+          if (forceRefresh) showToast("Data berhasil diperbarui dari Google Sheet.");
         } else {
-          container.innerHTML = `<div class="card">Gagal memuat data: ${data.message}</div>`;
+          statusEl.textContent = "⚠️ Gagal memuat data";
+          if (!db) container.innerHTML = `<div class="card">Gagal memuat data: ${esc(data.message)}</div>`;
         }
       } catch (err) {
-        container.innerHTML = `<div class="card">Tidak dapat terhubung ke server Apps Script. Pastikan deployment disetel ke "Siapa saja (Anyone)".</div>`;
+        statusEl.textContent = "⚠️ Mode offline / gagal terhubung ke Apps Script";
+        if (!db) {
+          container.innerHTML = `<div class="card">Tidak dapat terhubung ke server Apps Script. Pastikan deployment disetel ke "Siapa saja (Anyone)".</div>`;
+        }
       }
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function switchTab(tab) {
@@ -608,7 +615,6 @@
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const container = document.getElementById("appContent");
 
-      // Jika user mengetik pencarian, tampilkan hasil pencarian global lintas kategori
       if (q.length >= 2) {
         renderGlobalSearch(q, container);
         return;
@@ -621,9 +627,13 @@
       else if (currentTab === "k3") renderK3(container);
     }
 
-    // 1. RENDER PROFIL 4 GEDUNG & KAWASAN
+    function editBtnHtml(sectionKey, idx, label = "✏️ Edit") {
+      if (!bmSession) return "";
+      return `<button class="btn-edit-row" onclick="openEditModal('${sectionKey}', ${idx})">${label}</button>`;
+    }
+
     function renderProfil(container) {
-      const rows = db.profil.rows || [];
+      const rows = (db.profil && db.profil.rows) || [];
       let totalLantai = 0, totalLuas = 0, totalParkir = 0;
 
       rows.forEach(r => {
@@ -636,48 +646,51 @@
         <div class="stats-grid">
           <div class="stat-card"><div class="stat-label">Gedung Utama</div><div class="stat-val">${rows.length} Gedung</div><div class="stat-sub">Kompleks KPDJP Senayan</div></div>
           <div class="stat-card"><div class="stat-label">Total Lantai</div><div class="stat-val">${totalLantai} Lantai</div><div class="stat-sub">Termasuk SB, B1 & B2</div></div>
-          <div class="stat-card"><div class="stat-label">Total Luas GFA</div><div class="stat-val">${totalLuas.toLocaleString('id-ID')} m²</div><div class="stat-sub">Lahan Total 33.228 m²</div></div>
-          <div class="stat-card"><div class="stat-label">Kapasitas Parkir</div><div class="stat-val">${totalParkir.toLocaleString('id-ID')} SRP</div><div class="stat-sub">737 Mobil • 2.110 Motor</div></div>
+          <div class="stat-card"><div class="stat-label">Total Luas GFA</div><div class="stat-val">${totalLuas.toLocaleString("id-ID")} m²</div><div class="stat-sub">Lahan Total 33.228 m²</div></div>
+          <div class="stat-card"><div class="stat-label">Kapasitas Parkir</div><div class="stat-val">${totalParkir.toLocaleString("id-ID")} SRP</div><div class="stat-sub">Mobil & Motor Kawasan</div></div>
         </div>
         <div class="grid-cards">
       `;
 
       rows.forEach((row, idx) => {
         const c = row.cells;
-        const kapPenghuni = c[4] ? `${c[4]} Orang` : `<span class="empty-hint">Belum diisi</span>`;
+        const kapPenghuni = c[4] ? `${esc(c[4])} Orang` : `<span class="empty-hint">Belum diisi</span>`;
         html += `
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title">${c[1]}</div>
-                <div class="item-sub">${c[9]}</div>
+                <div class="card-title">${esc(c[1])}</div>
+                <div class="item-sub">${esc(c[9])}</div>
               </div>
-              <span class="pill">${c[2]} Lantai</span>
+              <span class="pill">${esc(c[2])} Lantai</span>
             </div>
-            <div class="item-desc">${c[10]}</div>
+            <div class="item-desc">${esc(c[10])}</div>
             <div class="meta-list">
-              <div class="meta-item"><span>Luas Bangunan</span><strong>${c[3]} m²</strong></div>
+              <div class="meta-item"><span>Luas Bangunan</span><strong>${esc(c[3])} m²</strong></div>
               <div class="meta-item"><span>Kapasitas Penghuni</span><strong>${kapPenghuni}</strong></div>
-              <div class="meta-item"><span>Lift Penumpang / Servis</span><strong>${c[5]} Penumpang • ${c[6]} Servis</strong></div>
-              <div class="meta-item"><span>Parkir Mobil / Motor</span><strong>${c[7]} Mobil • ${c[8]} Motor</strong></div>
+              <div class="meta-item"><span>Lift Penumpang / Servis</span><strong>${esc(c[5])} Penumpang • ${esc(c[6])} Servis</strong></div>
+              <div class="meta-item"><span>Parkir Mobil / Motor</span><strong>${esc(c[7])} Mobil • ${esc(c[8])} Motor</strong></div>
             </div>
-            ${bmSession ? `<button class="btn-edit-row" onclick="openEditModal('profil', ${idx})">✏️ Edit Data Gedung</button>` : ""}
+            ${editBtnHtml("profil_row", idx, "✏️ Edit Data Gedung")}
           </div>
         `;
       });
 
       html += `</div>`;
 
-      if (db.profil.extra && db.profil.extra.length) {
+      const extra = (db.profil && db.profil.extra) || [];
+      if (extra.length) {
         html += `<h3 style="margin:20px 0 10px;font-size:15px;color:var(--navy);">Informasi Kawasan & Kebijakan Umum</h3><div class="list-stack">`;
-        db.profil.extra.forEach(ex => {
+        extra.forEach((ex, idx) => {
+          const c = ex.cells || [];
           html += `
             <div class="item-row">
               <div class="item-main">
-                <div class="item-title">${ex.title} — <span style="color:#1d4ed8;">${ex.spec}</span></div>
-                <div class="item-desc">${ex.note}</div>
-                <div class="item-sub">📍 ${ex.location} • ☎️ ${ex.contact}</div>
+                <div class="item-title">${esc(c[1])} — <span style="color:#1d4ed8;">${esc(c[3])}</span></div>
+                <div class="item-desc">${esc(c[9])}</div>
+                <div class="item-sub">📍 ${esc(c[5])} • ☎️ ${esc(c[7])}</div>
               </div>
+              ${editBtnHtml("profil_extra", idx)}
             </div>
           `;
         });
@@ -687,35 +700,34 @@
       container.innerHTML = html;
     }
 
-    // 2. RENDER DIREKTORI LANTAI
     function renderLantai(container) {
       const buildings = ["SEMUA", "Gedung Mar'ie Muhammad", "Gedung Cakti", "Gedung Buddhi", "Gedung Bhakti"];
       let html = `<div class="filter-row">`;
       buildings.forEach(b => {
         const label = b === "SEMUA" ? "Semua Gedung" : b.replace("Gedung ", "Gd. ");
-        html += `<button class="chip ${selectedBuilding === b ? 'active' : ''}" onclick="setBuildingFilter('${b.replace(/'/g, "\\'")}')">${label}</button>`;
+        html += `<button class="chip ${selectedBuilding === b ? "active" : ""}" onclick="setBuildingFilter('${b.replace(/'/g, "\\'")}')">${label}</button>`;
       });
       html += `</div><div class="list-stack">`;
 
-      db.lantai.rows.forEach((row, idx) => {
+      (db.lantai.rows || []).forEach((row, idx) => {
         const c = row.cells;
         if (selectedBuilding !== "SEMUA" && c[1] !== selectedBuilding) return;
 
-        const fungsi = c[3] ? c[3] : `<span class="empty-hint">Peruntukan lantai belum diisi</span>`;
-        const ext = c[4] ? `<div class="ext-badge">☎️ ${c[4]}</div>` : `<span class="empty-hint" style="margin-left:6px;">No. Ext belum diisi</span>`;
+        const fungsi = c[3] ? esc(c[3]) : `<span class="empty-hint">Peruntukan lantai belum diisi</span>`;
+        const ext = c[4] ? `<div class="ext-badge">☎️ ${esc(c[4])}</div>` : `<span class="empty-hint" style="margin-left:6px;">No. Ext belum diisi</span>`;
 
         html += `
           <div class="item-row">
             <div class="item-main">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="pill">${c[1].replace("Gedung ", "Gd. ")}</span>
-                <span class="item-title">${c[2]}</span>
+                <span class="pill">${esc(c[1].replace("Gedung ", "Gd. "))}</span>
+                <span class="item-title">${esc(c[2])}</span>
               </div>
               <div class="item-desc" style="margin-top:6px;"><strong>Peruntukan:</strong> ${fungsi}</div>
-              <div class="item-sub">🏢 Fasilitas: ${c[5] || "-"} • 🔐 Akses: ${c[6] || "-"}</div>
+              <div class="item-sub">🏢 Fasilitas: ${esc(c[5] || "-")} • 🔐 Akses: ${esc(c[6] || "-")}</div>
               ${ext}
             </div>
-            ${bmSession ? `<button class="btn-edit-row" onclick="openEditModal('lantai', ${idx})">✏️ Edit</button>` : ""}
+            ${editBtnHtml("lantai_row", idx)}
           </div>
         `;
       });
@@ -724,25 +736,24 @@
       container.innerHTML = html;
     }
 
-    // 3. RENDER FASILITAS UMUM
     function renderFasilitas(container) {
       let html = `<div class="list-stack">`;
-      db.fasilitas.rows.forEach((row, idx) => {
+      (db.fasilitas.rows || []).forEach((row, idx) => {
         const c = row.cells;
-        const lokasi = c[4] ? `${c[3]} (${c[4]})` : `${c[3]} — <span class="empty-hint">Lantai belum diisi</span>`;
+        const lokasi = c[4] ? `${esc(c[3])} (${esc(c[4])})` : `${esc(c[3])} — <span class="empty-hint">Lantai belum diisi</span>`;
         html += `
           <div class="item-row">
             <div class="item-main">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="pill gold">${c[1]}</span>
-                <span class="pill green">${c[7] || "Umum"}</span>
+                <span class="pill gold">${esc(c[1])}</span>
+                <span class="pill green">${esc(c[7] || "Umum")}</span>
               </div>
-              <div class="item-title" style="margin-top:6px;">${c[2]}</div>
+              <div class="item-title" style="margin-top:6px;">${esc(c[2])}</div>
               <div class="item-desc">📍 ${lokasi}</div>
-              <div class="item-sub">🕒 ${c[6] || "-"} ${c[5] ? `• Kapasitas/Unit: <strong>${c[5]}</strong>` : ""}</div>
-              ${c[8] ? `<div class="item-sub" style="color:#334155;margin-top:4px;">ℹ️ ${c[8]}</div>` : ""}
+              <div class="item-sub">🕒 ${esc(c[6] || "-")} ${c[5] ? `• Kapasitas/Unit: <strong>${esc(c[5])}</strong>` : ""}</div>
+              ${c[8] ? `<div class="item-sub" style="color:#334155;margin-top:4px;">ℹ️ ${esc(c[8])}</div>` : ""}
             </div>
-            ${bmSession ? `<button class="btn-edit-row" onclick="openEditModal('fasilitas', ${idx})">✏️ Edit</button>` : ""}
+            ${editBtnHtml("fasilitas_row", idx)}
           </div>
         `;
       });
@@ -750,20 +761,313 @@
       container.innerHTML = html;
     }
 
-    // 4. RENDER KONTAK DARURAT & HELPDESK
     function renderKontak(container) {
       let html = `<div class="list-stack">`;
-      db.kontak.rows.forEach((row, idx) => {
+      (db.kontak.rows || []).forEach((row, idx) => {
         const c = row.cells;
-        const isExt = c[1].toLowerCase().includes("eksternal");
+        const isExt = String(c[1] || "").toLowerCase().includes("eksternal");
         const nomor = [c[4], c[5]].filter(v => v && v !== "-").join(" | ");
         html += `
           <div class="item-row">
             <div class="item-main">
-              <span class="pill ${isExt ? 'red' : ''}">${c[1]}</span>
-              <div class="item-title" style="margin-top:6px;">${c[2]}</div>
-              <div class="item-sub">📍 ${c[3]} • 🕒 ${c[6]}</div>
-              <div class="item-desc">${c[7]}</div>
-              ${nomor ? `<div class="ext-badge">📞 ${nomor}</div>` : `<span class="empty-hint">Nomor belum diisi</span>`}
+              <span class="pill ${isExt ? "red" : ""}">${esc(c[1])}</span>
+              <div class="item-title" style="margin-top:6px;">${esc(c[2])}</div>
+              <div class="item-sub">📍 ${esc(c[3])} • 🕒 ${esc(c[6])}</div>
+              <div class="item-desc">${esc(c[7])}</div>
+              ${nomor ? `<div class="ext-badge">📞 ${esc(nomor)}</div>` : `<span class="empty-hint">Nomor belum diisi</span>`}
             </div>
-            ${bmSession ? `<button class="btn-edit-row" onclick="openEditModal('kontak', ${
+            ${editBtnHtml("kontak_row", idx)}
+          </div>
+        `;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function renderK3(container) {
+      let html = `
+        <div class="emergency-box">
+          <h3>🚨 Panduan Singkat Tanggap Darurat Kawasan KPDJP</h3>
+          <ul>
+            <li><strong>Tetap tenang</strong> & jangan gunakan lift saat terjadi kebakaran atau gempa bumi.</li>
+            <li><strong>Gunakan tangga darurat</strong> menuju titik kumpul aman sesuai arahan petugas Floor Warden / Security.</li>
+            <li><strong>Segera hubungi Posko / Emergency Call</strong> Building Management KPDJP untuk evakuasi & medis.</li>
+          </ul>
+        </div>
+        <div class="list-stack">
+      `;
+
+      (db.k3.rows || []).forEach((row, idx) => {
+        const c = row.cells;
+        html += `
+          <div class="item-row">
+            <div class="item-main">
+              <span class="pill red">${esc(c[1])}</span>
+              <div class="item-title" style="margin-top:6px;">${esc(c[2])}</div>
+              <div class="item-desc">${esc(c[3])}</div>
+              <div class="item-sub">📍 Titik Kumpul: <strong>${esc(c[4])}</strong> • 📞 ${esc(c[5])}</div>
+              ${c[6] ? `<div class="item-sub" style="color:#334155;">ℹ️ ${esc(c[6])}</div>` : ""}
+            </div>
+            ${editBtnHtml("k3_row", idx)}
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+
+      const extra = (db.k3 && db.k3.extra) || [];
+      if (extra.length) {
+        html += `<h3 style="margin:20px 0 10px;font-size:15px;color:var(--navy);">Sistem Proteksi Kebakaran & Sarana K3</h3><div class="list-stack">`;
+        extra.forEach((ex, idx) => {
+          const c = ex.cells || [];
+          html += `
+            <div class="item-row">
+              <div class="item-main">
+                <div class="item-title">${esc(c[1])}</div>
+                <div class="item-desc">📍 ${esc(c[2])} • 📊 Jumlah/Unit: <strong>${esc(c[3])}</strong></div>
+                <div class="item-sub">🕒 Inspeksi: ${esc(c[4])} • ${esc(c[5])}</div>
+              </div>
+              ${editBtnHtml("k3_extra", idx)}
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderGlobalSearch(q, container) {
+      const matches = [];
+      const sources = [
+        { key: "profil_row", list: (db.profil && db.profil.rows) || [], tag: "Profil Gedung" },
+        { key: "profil_extra", list: (db.profil && db.profil.extra) || [], tag: "Kawasan" },
+        { key: "lantai_row", list: (db.lantai && db.lantai.rows) || [], tag: "Lantai" },
+        { key: "fasilitas_row", list: (db.fasilitas && db.fasilitas.rows) || [], tag: "Fasilitas" },
+        { key: "kontak_row", list: (db.kontak && db.kontak.rows) || [], tag: "Kontak" },
+        { key: "k3_row", list: (db.k3 && db.k3.rows) || [], tag: "K3" },
+        { key: "k3_extra", list: (db.k3 && db.k3.extra) || [], tag: "Proteksi K3" }
+      ];
+
+      sources.forEach(src => {
+        src.list.forEach((item, idx) => {
+          const text = (item.cells || []).join(" ").toLowerCase();
+          if (text.includes(q)) {
+            matches.push({ key: src.key, idx, tag: src.tag, cells: item.cells || [] });
+          }
+        });
+      });
+
+      if (!matches.length) {
+        container.innerHTML = `<div class="card">Tidak ditemukan hasil untuk "<strong>${esc(q)}</strong>".</div>`;
+        return;
+      }
+
+      let html = `<div class="item-sub" style="margin-bottom:10px;">Ditemukan <strong>${matches.length}</strong> hasil untuk "<strong>${esc(q)}</strong>"</div><div class="list-stack">`;
+      matches.forEach(m => {
+        const title = m.cells[1] || m.cells[2] || "Informasi";
+        const body = m.cells.slice(2).filter(Boolean).join(" • ");
+        html += `
+          <div class="item-row">
+            <div class="item-main">
+              <span class="pill">${esc(m.tag)}</span>
+              <div class="item-title" style="margin-top:6px;">${esc(title)}</div>
+              <div class="item-desc">${esc(body)}</div>
+            </div>
+            ${editBtnHtml(m.key, m.idx)}
+          </div>
+        `;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function updateBMUI() {
+      const btn = document.getElementById("btnToggleBM");
+      const bar = document.getElementById("bmBanner");
+      const lbl = document.getElementById("bmEmailLabel");
+      if (bmSession && bmSession.email) {
+        btn.classList.add("active");
+        btn.textContent = "✏️ Mode Edit BM";
+        bar.classList.add("show");
+        lbl.textContent = bmSession.email;
+      } else {
+        btn.classList.remove("active");
+        btn.textContent = "🔐 Edit BM";
+        bar.classList.remove("show");
+        lbl.textContent = "";
+      }
+    }
+
+    function openBMLogin() {
+      if (bmSession) {
+        logoutBM();
+        return;
+      }
+      document.getElementById("inputBmEmail").value = (bmSession && bmSession.email) || "";
+      document.getElementById("inputBmPin").value = "";
+      document.getElementById("modalLogin").classList.add("open");
+    }
+
+    function logoutBM() {
+      bmSession = null;
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      updateBMUI();
+      renderCurrentTab();
+      showToast("Keluar dari Mode Edit BM.");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    async function submitBMLogin() {
+      const email = document.getElementById("inputBmEmail").value.trim().toLowerCase();
+      const password = document.getElementById("inputBmPin").value.trim();
+      const btn = document.getElementById("btnSubmitLogin");
+
+      if (!email || !password) {
+        showToast("Lengkapi email BM dan password.");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Memverifikasi...";
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "verify_bm", email, password })
+        });
+        const data = await res.json();
+        if (data.status === "success") {
+          bmSession = { email, password };
+          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(bmSession));
+          closeModal("modalLogin");
+          updateBMUI();
+          renderCurrentTab();
+          showToast(data.message || "Mode Edit BM aktif.");
+        } else {
+          showToast(data.message || "Login gagal.");
+        }
+      } catch (err) {
+        showToast("Gagal terhubung ke server Apps Script.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Aktifkan Mode Edit";
+      }
+    }
+
+    function getTargetRecord(sectionKey, idx) {
+      if (!db) return null;
+      if (sectionKey === "profil_row") return { section: db.profil, item: db.profil.rows[idx] };
+      if (sectionKey === "profil_extra") return { section: db.profil, item: db.profil.extra[idx] };
+      if (sectionKey === "lantai_row") return { section: db.lantai, item: db.lantai.rows[idx] };
+      if (sectionKey === "fasilitas_row") return { section: db.fasilitas, item: db.fasilitas.rows[idx] };
+      if (sectionKey === "kontak_row") return { section: db.kontak, item: db.kontak.rows[idx] };
+      if (sectionKey === "k3_row") return { section: db.k3, item: db.k3.rows[idx] };
+      if (sectionKey === "k3_extra") return { section: db.k3, item: db.k3.extra[idx] };
+      return null;
+    }
+
+    function openEditModal(sectionKey, idx) {
+      if (!bmSession) {
+        openBMLogin();
+        return;
+      }
+      const found = getTargetRecord(sectionKey, idx);
+      if (!found || !found.item) return;
+
+      const { section, item } = found;
+      const headers = item.headers || section.headers || [];
+      const cells = item.cells || [];
+
+      activeEditContext = {
+        sectionKey,
+        idx,
+        sheetName: item.sheetName || section.sheetName,
+        rowIndex: item.rowIndex,
+        colCount: cells.length
+      };
+
+      document.getElementById("editModalTitle").textContent = `Edit Teks (Baris ${item.rowIndex})`;
+      document.getElementById("editModalSub").textContent = `Sheet: ${activeEditContext.sheetName}`;
+
+      const formWrap = document.getElementById("editFormFields");
+      let fieldsHtml = "";
+
+      for (let c = 1; c < cells.length; c++) {
+        const label = headers[c] || `Kolom ${c + 1}`;
+        const val = cells[c] || "";
+        const useTextarea = String(val).length > 55 || /catatan|keterangan|peruntukan|prosedur|deskripsi/i.test(label);
+        fieldsHtml += `
+          <div class="form-group">
+            <label>${esc(label)}</label>
+            ${useTextarea
+              ? `<textarea data-col="${c + 1}">${esc(val)}</textarea>`
+              : `<input type="text" data-col="${c + 1}" value="${esc(val)}">`
+            }
+          </div>
+        `;
+      }
+
+      formWrap.innerHTML = fieldsHtml;
+      document.getElementById("modalEdit").classList.add("open");
+    }
+
+    async function saveRowChanges() {
+      if (!activeEditContext || !bmSession) return;
+      const btn = document.getElementById("btnSaveRow");
+      const inputs = document.querySelectorAll("#editFormFields [data-col]");
+      const updates = [];
+
+      inputs.forEach(el => {
+        updates.push({
+          colIndex: Number(el.dataset.col),
+          value: el.value
+        });
+      });
+
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "update_row",
+            email: bmSession.email,
+            password: bmSession.password,
+            sheetName: activeEditContext.sheetName,
+            rowIndex: activeEditContext.rowIndex,
+            updates
+          })
+        });
+
+        const data = await res.json();
+        if (data.status === "success") {
+          if (data.data && data.data.status === "success") {
+            db = data.data;
+            saveLocalCache(db);
+            if (db.updatedAt) document.getElementById("updatedAtText").textContent = "Update Sheet: " + db.updatedAt;
+          } else {
+            await fetchBookData(true);
+          }
+          closeModal("modalEdit");
+          renderCurrentTab();
+          showToast(data.message || "Teks berhasil diperbarui di Google Sheet.");
+        } else {
+          showToast(data.message || "Gagal menyimpan perubahan.");
+        }
+      } catch (err) {
+        showToast("Terjadi kesalahan saat menyimpan ke Google Sheet.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 Simpan ke Sheet";
+      }
+    }
+  </script>
+</body>
+</html>
