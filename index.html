@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Buku Saku Informasi Gedung KPDJP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f294a;
+      --navy-light: #1e4273;
+      --gold: #eab308;
+      --gold-soft: #fef9c3;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 41, 74, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    /* HEADER HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 20px 16px 26px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 10px 25px rgba(15, 41, 74, 0.2);
+      position: relative;
+    }
+    .hero-top {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .badge-djp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .dot-gold {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .btn-bm {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .btn-bm.active {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+    .hero-content {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .hero p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 14px;
+    }
+
+    /* SEARCH BAR */
+    .search-box {
+      position: relative;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 13px 16px 13px 42px;
+      border-radius: 14px;
+      border: none;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      outline: none;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* BM ADMIN BANNER */
+    .bm-bar {
+      display: none;
+      background: var(--gold-soft);
+      border: 1px solid #fde047;
+      color: #854d0e;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .bm-bar.show { display: flex; }
+
+    /* DESKTOP TABS */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* QUICK STATS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+      .hero h1 { font-size: 28px; }
+    }
+    .stat-card {
+      background: var(--card);
+      padding: 14px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .stat-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .stat-val { font-size: 20px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* BUILDING CARDS */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .grid-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .card-title { font-size: 16px; font-weight: 800; color: var(--navy); }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #1e40af;
+      white-space: nowrap;
+    }
+    .pill.green { background: var(--green-soft); color: var(--green); }
+    .pill.red { background: var(--red-soft); color: var(--red); }
+    .pill.gold { background: var(--gold-soft); color: #854d0e; }
+
+    .meta-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 12px;
+    }
+    .meta-item {
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+    .meta-item span { display: block; color: var(--muted); font-size: 11px; }
+    .meta-item strong { color: var(--text); font-weight: 700; }
+
+    /* FILTER CHIPS */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active { background: var(--navy-light); color: #fff; border-color: var(--navy-light); }
+
+    /* LIST ITEMS (LANTAI, FASILITAS, KONTAK) */
+    .list-stack { display: flex; flex-direction: column; gap: 10px; }
+    .item-row {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.04);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .item-main { flex: 1; }
+    .item-title { font-size: 14px; font-weight: 700; color: var(--navy); }
+    .item-desc { font-size: 13px; color: #334155; margin-top: 3px; }
+    .item-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .ext-badge {
+      display: inline-block;
+      margin-top: 6px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .empty-hint {
+      display: inline-block;
+      margin-top: 4px;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .btn-edit-row {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* EMERGENCY BANNER */
+    .emergency-box {
+      background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .emergency-box h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .emergency-box ul { padding-left: 18px; font-size: 13px; }
+    .emergency-box li { margin-bottom: 4px; }
+
+    /* BOTTOM NAV MOBILE */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 50;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+    }
+    @media (min-width: 768px) {
+      .bottom-nav { display: none; }
+      body { padding-bottom: 30px; }
+    }
+    .bnav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+    .bnav-item.active { color: var(--navy); }
+    .bnav-icon { font-size: 18px; }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .modal h3 { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .modal p.sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .form-group textarea { min-height: 68px; resize: vertical; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-secondary { background: #e2e8f0; color: #334155; }
+    .btn-primary { background: var(--navy); color: #fff; }
+
+    /* LOADING & TOAST */
+    .loader {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .toast {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 200;
+      display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="badge-djp"><span class="dot-gold"></span> BUILDING MANAGEMENT KPDJP</div>
+      <button id="btnToggleBM" class="btn-bm" onclick="openBMLogin()">🔐 Edit BM</button>
+    </div>
+    <div class="hero-content">
+      <h1>Buku Saku Informasi Gedung KPDJP</h1>
+      <p>Panduan resmi pegawai & tamu • Jl. Jend. Gatot Subroto No. 40–42, Senayan, Jakarta Selatan</p>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari unit kerja, lantai, mushola, klinik, lift, atau nomor ekstensi..." oninput="renderCurrentTab()">
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- STATUS BAR MODE EDIT BM -->
+    <div id="bmBanner" class="bm-bar">
+      <div>✏️ <strong>Mode Edit BM Aktif:</strong> <span id="bmEmailLabel"></span> — Klik tombol <strong>Edit</strong> pada kartu untuk memperbarui Google Sheet.</div>
+      <button class="btn btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="logoutBM()">Keluar Mode Edit</button>
+    </div>
+
+    <!-- TOP NAVIGATION TABS -->
+    <nav class="nav-tabs" id="topTabs">
+      <button class="tab-btn active" data-tab="profil" onclick="switchTab('profil')">🏢 4 Gedung & Kawasan</button>
+      <button class="tab-btn" data-tab="lantai" onclick="switchTab('lantai')">🗂️ Direktori Lantai</button>
+      <button class="tab-btn" data-tab="fasilitas" onclick="switchTab('fasilitas')">🕌 Fasilitas Umum</button>
+      <button class="tab-btn" data-tab="kontak" onclick="switchTab('kontak')">📞 Kontak & Helpdesk</button>
+      <button class="tab-btn" data-tab="k3" onclick="switchTab('k3')">🚨 Darurat & K3</button>
+    </nav>
+
+    <!-- CONTENT AREA -->
+    <div id="appContent">
+      <div class="loader">Memuat data Buku Saku Gedung KPDJP...</div>
+    </div>
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="bnav-item active" data-tab="profil" onclick="switchTab('profil')">
+      <span class="bnav-icon">🏢</span><span>Gedung</span>
+    </button>
+    <button class="bnav-item" data-tab="lantai" onclick="switchTab('lantai')">
+      <span class="bnav-icon">🗂️</span><span>Lantai</span>
+    </button>
+    <button class="bnav-item" data-tab="fasilitas" onclick="switchTab('fasilitas')">
+      <span class="bnav-icon">🕌</span><span>Fasilitas</span>
+    </button>
+    <button class="bnav-item" data-tab="kontak" onclick="switchTab('kontak')">
+      <span class="bnav-icon">📞</span><span>Kontak</span>
+    </button>
+    <button class="bnav-item" data-tab="k3" onclick="switchTab('k3')">
+      <span class="bnav-icon">🚨</span><span>Darurat</span>
+    </button>
+  </nav>
+
+  <!-- MODAL LOGIN EMAIL BM -->
+  <div id="modalLogin" class="modal-backdrop">
+    <div class="modal">
+      <h3>Login Pengelola BM KPDJP</h3>
+      <p class="sub">Masukkan email resmi pengelola Building Management dan PIN keamanan untuk mengedit isi buku saku langsung ke Google Sheet.</p>
+      <div class="form-group">
+        <label>Email Pengelola BM</label>
+        <input type="email" id="inputBmEmail" placeholder="contoh: bmkpdjp22@gmail.com">
+      </div>
+      <div class="form-group">
+        <label>PIN Keamanan BM</label>
+        <input type="password" id="inputBmPin" placeholder="Masukkan PIN">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('modalLogin')">Batal</button>
+        <button class="btn btn-primary" id="btnSubmitLogin" onclick="submitBMLogin()">Aktifkan Mode Edit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT BARIS DATA -->
+  <div id="modalEdit" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="editModalTitle">Edit Data Buku Saku</h3>
+      <p class="sub" id="editModalSub">Perubahan akan langsung tersimpan ke Google Sheet Master.</p>
+      <div id="editFormFields"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('modalEdit')">Batal</button>
+        <button class="btn btn-primary" id="btnSaveRow" onclick="saveRowChanges()">💾 Simpan ke Sheet</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // GANTI URL DI BAWAH DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+    // =========================================================================
+    const APPS_SCRIPT_URL = "PASTE_URL_WEB_APP_APPS_SCRIPT_ANDA_DI_SINI";
+
+    let db = null;
+    let currentTab = "profil";
+    let selectedBuilding = "SEMUA";
+    let bmSession = JSON.parse(localStorage.getItem("kpdjp_bm_session") || "null");
+    let activeEditContext = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateBMUI();
+      fetchBookData();
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    async function fetchBookData() {
+      const container = document.getElementById("appContent");
+      if (APPS_SCRIPT_URL.includes("PASTE_URL")) {
+        container.innerHTML = `<div class="card"><strong>Konfigurasi Diperlukan:</strong> Tempel URL Web App Google Apps Script Anda pada variabel <code>APPS_SCRIPT_URL</code> di dalam file <code>index.html</code>.</div>`;
+        return;
+      }
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        const data = await res.json();
+        if (data.status === "success") {
+          db = data;
+          renderCurrentTab();
+        } else {
+          container.innerHTML = `<div class="card">Gagal memuat data: ${data.message}</div>`;
+        }
+      } catch (err) {
+        container.innerHTML = `<div class="card">Tidak dapat terhubung ke server Apps Script. Pastikan deployment disetel ke "Siapa saja (Anyone)".</div>`;
+      }
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      selectedBuilding = "SEMUA";
+      document.querySelectorAll(".tab-btn, .bnav-item").forEach(el => {
+        el.classList.toggle("active", el.dataset.tab === tab);
+      });
+      renderCurrentTab();
+    }
+
+    function setBuildingFilter(b) {
+      selectedBuilding = b;
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      if (!db) return;
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const container = document.getElementById("appContent");
+
+      // Jika user mengetik pencarian, tampilkan hasil pencarian global lintas kategori
+      if (q.length >= 2) {
+        renderGlobalSearch(q, container);
+        return;
+      }
+
+      if (currentTab === "profil") renderProfil(container);
+      else if (currentTab === "lantai") renderLantai(container);
+      else if (currentTab === "fasilitas") renderFasilitas(container);
+      else if (currentTab === "kontak") renderKontak(container);
+      else if (currentTab === "k3") renderK3(container);
+    }
+
+    // 1. RENDER PROFIL 4 GEDUNG & KAWASAN
+    function renderProfil(container) {
+      const rows = db.profil.rows || [];
+      let totalLantai = 0, totalLuas = 0, totalParkir = 0;
+
+      rows.forEach(r => {
+        totalLantai += Number(r.cells[2]) || 0;
+        totalLuas += Number(String(r.cells[3]).replace(/[^0-9]/g, "")) || 0;
+        totalParkir += (Number(r.cells[7]) || 0) + (Number(r.cells[8]) || 0);
+      });
+
+      let html = `
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Gedung Utama</div><div class="stat-val">${rows.length} Gedung</div><div class="stat-sub">Kompleks KPDJP Senayan</div></div>
+          <div class="stat-card"><div class="stat-label">Total Lantai</div><div class="stat-val">${totalLantai} Lantai</div><div class="stat-sub">Termasuk SB, B1 & B2</div></div>
+          <div class="stat-card"><div class="stat-label">Total Luas GFA</div><div class="stat-val">${totalLuas.toLocaleString('id-ID')} m²</div><div class="stat-sub">Lahan Total 33.228 m²</div></div>
+          <div class="stat-card"><div class="stat-label">Kapasitas Parkir</div><div class="stat-val">${totalParkir.toLocaleString('id-ID')} SRP</div><div class="stat-sub">737 Mobil • 2.110 Motor</div></div>
+        </div>
+        <div class="grid-cards">
+      `;
+
+      rows.forEach((row, idx) => {
+        const c = row.cells;
+        const kapPenghuni = c[4] ? `${c[4]} Orang` : `<span class="empty-hint">Belum diisi</span>`;
+        html += `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">${c[1]}</div>
+                <div class="item-sub">${c[9]}</div>
+              </div>
+              <span class="pill">${c[2]} Lantai</span>
+            </div>
+            <div class="item-desc">${c[10]}</div>
+            <div class="meta-list">
+              <div class="meta-item"><span>Luas Bangunan</span><strong>${c[3]} m²</strong></div>
+              <div class="meta-item"><span>Kapasitas Penghuni</span><strong>${kapPenghuni}</strong></div>
+              <div class="meta-item"><span>Lift Penumpang / Servis</span><strong>${c[5]} Penumpang • ${c[6]} Servis</strong></div>
+              <div class="meta-item"><span>Parkir Mobil / Motor</span><strong>${c[7]} Mobil • ${c[8]} Motor</strong></div>
+            </div>
+            ${bmSession ? `<button class="btn-edit-row" onclick="openEditModal('profil', ${idx})">✏️ Edit Data Gedung</button>` : ""}
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+
+      if (db.profil.extra && db.profil.extra.length) {
+        html += `<h3 style="margin:20px 0 10px;font-size:15px;color:var(--navy);">Informasi Kawasan & Kebijakan Umum</h3><div class="list-stack">`;
+        db.profil.extra.forEach(ex => {
+          html += `
+            <div class="item-row">
+              <div class="item-main">
+                <div class="item-title">${ex.title} — <span style="color:#1d4ed8;">${ex.spec}</span></div>
+                <div class="item-desc">${ex.note}</div>
+                <div class="item-sub">📍 ${ex.location} • ☎️ ${ex.contact}</div>
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // 2. RENDER DIREKTORI LANTAI
+    function renderLantai(container) {
+      const buildings = ["SEMUA", "Gedung Mar'ie Muhammad", "Gedung Cakti", "Gedung Buddhi", "Gedung Bhakti"];
+      let html = `<div class="filter-row">`;
+      buildings.forEach(b => {
+        const label = b === "SEMUA" ? "Semua Gedung" : b.replace("Gedung ", "Gd. ");
+        html += `<button class="chip ${selectedBuilding === b ? 'active' : ''}" onclick="setBuildingFilter('${b.replace(/'/g, "\\'")}')">${label}</button>`;
+      });
+      html += `</div><div class="list-stack">`;
+
+      db.lantai.rows.forEach((row, idx) => {
+        const c = row.cells;
+        if (selectedBuilding !== "SEMUA" && c[1] !== selectedBuilding) return;
+
+        const fungsi = c[3] ? c[3] : `<span class="empty-hint">Peruntukan lantai belum diisi</span>`;
+        const ext = c[4] ? `<div class="ext-badge">☎️ ${c[4]}</div>` : `<span class="empty-hint" style="margin-left:6px;">No. Ext belum diisi</span>`;
+
+        html += `
+          <div class="item-row">
+            <div class="item-main">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="pill">${c[1].replace("Gedung ", "Gd. ")}</span>
+                <span class="item-title">${c[2]}</span>
+              </div>
+              <div class="item-desc" style="margin-top:6px;"><strong>Peruntukan:</strong> ${fungsi}</div>
+              <div class="item-sub">🏢 Fasilitas: ${c[5] || "-"} • 🔐 Akses: ${c[6] || "-"}</div>
+              ${ext}
+            </div>
+            ${bmSession ? `<button class="btn-edit-row" onclick="openEditModal('lantai', ${idx})">✏️ Edit</button>` : ""}
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    // 3. RENDER FASILITAS UMUM
+    function renderFasilitas(container) {
+      let html = `<div class="list-stack">`;
+      db.fasilitas.rows.forEach((row, idx) => {
+        const c = row.cells;
+        const lokasi = c[4] ? `${c[3]} (${c[4]})` : `${c[3]} — <span class="empty-hint">Lantai belum diisi</span>`;
+        html += `
+          <div class="item-row">
+            <div class="item-main">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="pill gold">${c[1]}</span>
+                <span class="pill green">${c[7] || "Umum"}</span>
+              </div>
+              <div class="item-title" style="margin-top:6px;">${c[2]}</div>
+              <div class="item-desc">📍 ${lokasi}</div>
+              <div class="item-sub">🕒 ${c[6] || "-"} ${c[5] ? `• Kapasitas/Unit: <strong>${c[5]}</strong>` : ""}</div>
+              ${c[8] ? `<div class="item-sub" style="color:#334155;margin-top:4px;">ℹ️ ${c[8]}</div>` : ""}
+            </div>
+            ${bmSession ? `<button class="btn-edit-row" onclick="openEditModal('fasilitas', ${idx})">✏️ Edit</button>` : ""}
+          </div>
+        `;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    // 4. RENDER KONTAK DARURAT & HELPDESK
+    function renderKontak(container) {
+      let html = `<div class="list-stack">`;
+      db.kontak.rows.forEach((row, idx) => {
+        const c = row.cells;
+        const isExt = c[1].toLowerCase().includes("eksternal");
+        const nomor = [c[4], c[5]].filter(v => v && v !== "-").join(" | ");
+        html += `
+          <div class="item-row">
+            <div class="item-main">
+              <span class="pill ${isExt ? 'red' : ''}">${c[1]}</span>
+              <div class="item-title" style="margin-top:6px;">${c[2]}</div>
+              <div class="item-sub">📍 ${c[3]} • 🕒 ${c[6]}</div>
+              <div class="item-desc">${c[7]}</div>
+              ${nomor ? `<div class="ext-badge">📞 ${nomor}</div>` : `<span class="empty-hint">Nomor belum diisi</span>`}
+            </div>
+            ${bmSession ? `<button class="btn-edit-row" onclick="openEditModal('kontak', ${
