@@ -36,7 +36,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* HERO HEADER */
     .hero {
       background: linear-gradient(145deg, #091b33 0%, var(--navy) 52%, var(--navy-light) 100%);
       color: #fff;
@@ -59,7 +58,6 @@
       align-items: center;
       gap: 7px;
       background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(6px);
       padding: 5px 11px;
       border-radius: 999px;
       font-size: 11px;
@@ -72,8 +70,8 @@
       background: var(--gold);
       box-shadow: 0 0 8px var(--gold);
     }
-    .top-actions { display: flex; gap: 6px; align-items: center; }
-    .btn-bm, .btn-refresh {
+    .btn-bm {
+      display: none;
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.28);
@@ -82,16 +80,17 @@
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
       align-items: center;
       gap: 5px;
       transition: 0.2s;
     }
+    .btn-bm.visible { display: inline-flex; }
     .btn-bm.active {
       background: var(--gold);
       color: var(--navy);
       border-color: var(--gold);
     }
+
     .hero-content { max-width: 1120px; margin: 0 auto; }
     .hero h1 { font-size: 20px; font-weight: 800; line-height: 1.22; margin-bottom: 4px; }
     .hero p { font-size: 12px; color: rgba(255, 255, 255, 0.84); margin-bottom: 13px; }
@@ -147,14 +146,23 @@
       flex-wrap: wrap;
     }
 
-    /* TABS */
+    /* BARIS TAB + TOMBOL REFRESH SEJAJAR DI KANAN */
+    .tab-bar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
     .nav-tabs {
       display: flex;
       gap: 7px;
       overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 12px;
+      padding-bottom: 2px;
       scrollbar-width: none;
+      flex: 1;
+      min-width: 0;
     }
     .nav-tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
@@ -175,8 +183,24 @@
       border-color: var(--navy);
       box-shadow: 0 4px 12px rgba(15, 41, 74, 0.2);
     }
+    .btn-refresh {
+      white-space: nowrap;
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid #dbe3ee;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.05);
+      flex-shrink: 0;
+    }
+    .btn-refresh:hover { background: #f8fafc; }
 
-    /* STATS */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -200,7 +224,6 @@
     .stat-val { font-size: 18px; font-weight: 800; color: var(--navy); margin-top: 2px; }
     .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* BUILDING CARDS */
     .grid-cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 768px) { .grid-cards { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
 
@@ -251,7 +274,6 @@
     .meta-item span { display: block; color: var(--muted); font-size: 10px; font-weight: 600; }
     .meta-item strong { color: var(--text); font-weight: 700; font-size: 12px; }
 
-    /* FILTER CHIPS */
     .filter-row {
       display: flex;
       gap: 6px;
@@ -274,7 +296,6 @@
     }
     .chip.active { background: var(--navy-light); color: #fff; border-color: var(--navy-light); }
 
-    /* DIRECTORY GRID (2 KOLOM DI HP AGAR LEBIH RINGKAS & MENARIK) */
     .dir-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -321,6 +342,7 @@
       color: #1e293b;
       margin-top: 5px;
       line-height: 1.42;
+      white-space: pre-line;
     }
     .dir-meta {
       margin-top: 7px;
@@ -343,21 +365,6 @@
       padding-top: 4px;
     }
 
-    .list-stack { display: flex; flex-direction: column; gap: 10px; }
-    .item-row {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--navy-light);
-      border-radius: 14px;
-      padding: 12px 13px;
-      box-shadow: var(--shadow);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .item-main { flex: 1; min-width: 0; }
-    .item-title { font-size: 14px; font-weight: 800; color: var(--navy); }
     .item-desc { font-size: 12px; color: #334155; margin-top: 3px; white-space: pre-line; }
     .item-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
@@ -410,7 +417,6 @@
     .emergency-box ul { padding-left: 16px; font-size: 12px; }
     .emergency-box li { margin-bottom: 4px; }
 
-    /* BOTTOM NAV MOBILE */
     .bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -447,7 +453,6 @@
     }
     .bnav-icon { font-size: 17px; line-height: 1.1; }
 
-    /* MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -529,10 +534,7 @@
   <header class="hero">
     <div class="hero-top">
       <div class="badge-djp"><span class="dot-gold"></span> BUILDING MANAGEMENT KPDJP</div>
-      <div class="top-actions">
-        <button class="btn-refresh" onclick="fetchBookData(true)" title="Muat ulang data terbaru dari Sheet">🔄 Refresh</button>
-        <button id="btnToggleBM" class="btn-bm" onclick="openBMLogin()">🔐 Edit BM</button>
-      </div>
+      <button id="btnToggleBM" class="btn-bm" onclick="openBMLogin()">🔐 Mode Edit BM</button>
     </div>
     <div class="hero-content">
       <h1>Buku Saku Informasi Gedung KPDJP</h1>
@@ -555,13 +557,17 @@
       <span id="updatedAtText"></span>
     </div>
 
-    <nav class="nav-tabs" id="topTabs">
-      <button class="tab-btn active" data-tab="profil" onclick="switchTab('profil')">🏢 4 Gedung</button>
-      <button class="tab-btn" data-tab="lantai" onclick="switchTab('lantai')">🗂️ Lantai</button>
-      <button class="tab-btn" data-tab="fasilitas" onclick="switchTab('fasilitas')">🕌 Fasilitas</button>
-      <button class="tab-btn" data-tab="kontak" onclick="switchTab('kontak')">📞 Kontak</button>
-      <button class="tab-btn" data-tab="k3" onclick="switchTab('k3')">🚨 Darurat & K3</button>
-    </nav>
+    <!-- BARIS TAB SEJAJAR DENGAN TOMBOL REFRESH DI KANAN -->
+    <div class="tab-bar-row">
+      <nav class="nav-tabs" id="topTabs">
+        <button class="tab-btn active" data-tab="profil" onclick="switchTab('profil')">🏢 4 Gedung</button>
+        <button class="tab-btn" data-tab="lantai" onclick="switchTab('lantai')">🗂️ Lantai</button>
+        <button class="tab-btn" data-tab="fasilitas" onclick="switchTab('fasilitas')">🕌 Fasilitas</button>
+        <button class="tab-btn" data-tab="kontak" onclick="switchTab('kontak')">📞 Kontak</button>
+        <button class="tab-btn" data-tab="k3" onclick="switchTab('k3')">🚨 Darurat & K3</button>
+      </nav>
+      <button class="btn-refresh" onclick="fetchBookData(true)" title="Muat ulang data terbaru dari Sheet">🔄 Refresh</button>
+    </div>
 
     <div id="appContent">
       <div class="loader">Memuat data Buku Saku Gedung KPDJP...</div>
@@ -590,10 +596,10 @@
   <div id="modalLogin" class="modal-backdrop">
     <div class="modal">
       <h3>Login Pengelola BM KPDJP</h3>
-      <p class="sub">Masukkan email pengelola BM yang terdaftar dan password <strong>KapalApi</strong> untuk mengedit seluruh teks langsung ke Google Sheet.</p>
+      <p class="sub">Verifikasi email pengelola BM dan password untuk mengaktifkan Mode Edit.</p>
       <div class="form-group">
         <label>Email Pengelola BM</label>
-        <input type="email" id="inputBmEmail" placeholder="contoh: edisusanto.bm@gmail.com">
+        <input type="email" id="inputBmEmail" placeholder="contoh: bmkpdjp22@gmail.com">
       </div>
       <div class="form-group">
         <label>Password BM</label>
@@ -632,7 +638,26 @@
     let bmSession = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
     let activeEditContext = null;
 
+    // Mode edit hanya ditampilkan jika web dibuka dengan parameter email di URL (?email=... atau ?bm=...)
+    function getUrlEmailParam() {
+      const params = new URLSearchParams(window.location.search);
+      return (params.get("email") || params.get("bm") || "").trim().toLowerCase();
+    }
+
+    function canShowEditAccess() {
+      const urlEmail = getUrlEmailParam();
+      return Boolean(urlEmail || (bmSession && bmSession.email));
+    }
+
+    function isEditActive() {
+      return Boolean(bmSession && bmSession.email);
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
+      const urlEmail = getUrlEmailParam();
+      if (urlEmail && (!bmSession || bmSession.email !== urlEmail)) {
+        document.getElementById("inputBmEmail").value = urlEmail;
+      }
       updateBMUI();
 
       const cachedRaw = localStorage.getItem(CACHE_STORAGE_KEY);
@@ -641,7 +666,7 @@
           const cachedObj = JSON.parse(cachedRaw);
           if (cachedObj && cachedObj.data && cachedObj.data.status === "success") {
             db = cachedObj.data;
-            document.getElementById("syncStatusText").textContent = "⚡ Cache lokal aktif (sinkronisasi...)";
+            document.getElementById("syncStatusText").textContent = "✓ Tersinkronisasi dengan Google Sheet";
             if (db.updatedAt) document.getElementById("updatedAtText").textContent = "Update: " + db.updatedAt;
             renderCurrentTab();
           }
@@ -679,7 +704,9 @@
       const statusEl = document.getElementById("syncStatusText");
 
       try {
-        statusEl.textContent = forceRefresh ? "🔄 Menyegarkan data..." : "⏳ Sinkronisasi data...";
+        if (!db || forceRefresh) {
+          statusEl.textContent = forceRefresh ? "🔄 Menyegarkan data..." : "⏳ Sinkronisasi data...";
+        }
         const url = APPS_SCRIPT_URL + (forceRefresh ? (APPS_SCRIPT_URL.includes("?") ? "&refresh=1" : "?refresh=1") : "");
         const res = await fetch(url, { method: "GET", cache: "no-store" });
         const data = await res.json();
@@ -687,7 +714,7 @@
         if (data.status === "success") {
           db = data;
           saveLocalCache(data);
-          statusEl.textContent = "✅ Tersinkronisasi dengan Google Sheet";
+          statusEl.textContent = "✓ Tersinkronisasi dengan Google Sheet";
           if (data.updatedAt) document.getElementById("updatedAtText").textContent = "Update: " + data.updatedAt;
           renderCurrentTab();
           if (forceRefresh) showToast("Data berhasil diperbarui dari Google Sheet.");
@@ -743,7 +770,7 @@
     }
 
     function editBtnHtml(sectionKey, idx, label = "✏️ Edit") {
-      if (!bmSession) return "";
+      if (!isEditActive()) return "";
       return `<button class="btn-edit-row" onclick="openEditModal('${sectionKey}', ${idx})">${label}</button>`;
     }
 
@@ -786,10 +813,7 @@
               <div class="meta-item"><span>Lift Penumpang / Servis</span><strong>${esc(c[5])} Penumpang • ${esc(c[6])} Servis</strong></div>
               <div class="meta-item"><span>Parkir Mobil / Motor</span><strong>${esc(c[7])} Mobil • ${esc(c[8])} Motor</strong></div>
             </div>
-            <div class="dir-footer">
-              <span></span>
-              ${editBtnHtml("profil_row", idx, "✏️ Edit Gedung")}
-            </div>
+            ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("profil_row", idx, "✏️ Edit Gedung")}</div>` : ""}
           </div>
         `;
       });
@@ -812,10 +836,7 @@
                   <span>☎️ ${esc(c[7])}</span>
                 </div>
               </div>
-              <div class="dir-footer">
-                <span></span>
-                ${editBtnHtml("profil_extra", idx)}
-              </div>
+              ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("profil_extra", idx)}</div>` : ""}
             </div>
           `;
         });
@@ -894,10 +915,7 @@
                 ${c[8] ? `<span>ℹ️ ${esc(c[8])}</span>` : ""}
               </div>
             </div>
-            <div class="dir-footer">
-              <span></span>
-              ${editBtnHtml("fasilitas_row", idx)}
-            </div>
+            ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("fasilitas_row", idx)}</div>` : ""}
           </div>
         `;
       });
@@ -968,10 +986,7 @@
                 ${c[6] ? `<span>ℹ️ ${esc(c[6])}</span>` : ""}
               </div>
             </div>
-            <div class="dir-footer">
-              <span></span>
-              ${editBtnHtml("k3_row", idx)}
-            </div>
+            ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("k3_row", idx)}</div>` : ""}
           </div>
         `;
       });
@@ -993,10 +1008,7 @@
                   <span>🕒 Inspeksi: ${esc(c[4])} • ${esc(c[5])}</span>
                 </div>
               </div>
-              <div class="dir-footer">
-                <span></span>
-                ${editBtnHtml("k3_extra", idx)}
-              </div>
+              ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("k3_extra", idx)}</div>` : ""}
             </div>
           `;
         });
@@ -1043,10 +1055,7 @@
               <div class="dir-title">${esc(title)}</div>
               <div class="dir-purpose">${esc(body)}</div>
             </div>
-            <div class="dir-footer">
-              <span></span>
-              ${editBtnHtml(m.key, m.idx)}
-            </div>
+            ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml(m.key, m.idx)}</div>` : ""}
           </div>
         `;
       });
@@ -1058,25 +1067,30 @@
       const btn = document.getElementById("btnToggleBM");
       const bar = document.getElementById("bmBanner");
       const lbl = document.getElementById("bmEmailLabel");
-      if (bmSession && bmSession.email) {
+      const showBtn = canShowEditAccess();
+
+      btn.classList.toggle("visible", showBtn);
+
+      if (isEditActive()) {
         btn.classList.add("active");
         btn.textContent = "✏️ Mode Edit BM";
         bar.classList.add("show");
         lbl.textContent = bmSession.email;
       } else {
         btn.classList.remove("active");
-        btn.textContent = "🔐 Edit BM";
+        btn.textContent = "🔐 Mode Edit BM";
         bar.classList.remove("show");
         lbl.textContent = "";
       }
     }
 
     function openBMLogin() {
-      if (bmSession) {
+      if (!canShowEditAccess()) return;
+      if (isEditActive()) {
         logoutBM();
         return;
       }
-      document.getElementById("inputBmEmail").value = (bmSession && bmSession.email) || "";
+      document.getElementById("inputBmEmail").value = getUrlEmailParam() || (bmSession && bmSession.email) || "";
       document.getElementById("inputBmPin").value = "";
       document.getElementById("modalLogin").classList.add("open");
     }
@@ -1144,10 +1158,7 @@
     }
 
     function openEditModal(sectionKey, idx) {
-      if (!bmSession) {
-        openBMLogin();
-        return;
-      }
+      if (!isEditActive()) return;
       const found = getTargetRecord(sectionKey, idx);
       if (!found || !found.item) return;
 
@@ -1189,7 +1200,7 @@
     }
 
     async function saveRowChanges() {
-      if (!activeEditContext || !bmSession) return;
+      if (!activeEditContext || !isEditActive()) return;
       const btn = document.getElementById("btnSaveRow");
       const inputs = document.querySelectorAll("#editFormFields [data-col]");
       const updates = [];
