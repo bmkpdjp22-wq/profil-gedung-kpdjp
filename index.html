@@ -10,19 +10,20 @@
     :root {
       --navy: #0f294a;
       --navy-light: #1e4273;
+      --accent: #0284c7;
       --gold: #eab308;
       --gold-soft: #fef9c3;
-      --bg: #f1f5f9;
+      --bg: #eef2f7;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --green: #16a34a;
+      --green: #15803d;
       --green-soft: #dcfce7;
       --red: #dc2626;
       --red-soft: #fee2e2;
       --radius: 16px;
-      --shadow: 0 4px 20px rgba(15, 41, 74, 0.07);
+      --shadow: 0 6px 20px rgba(15, 41, 74, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,21 +31,23 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 84px;
+      line-height: 1.45;
+      padding-bottom: 86px;
+      -webkit-tap-highlight-color: transparent;
     }
 
+    /* HERO HEADER */
     .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      background: linear-gradient(145deg, #091b33 0%, var(--navy) 52%, var(--navy-light) 100%);
       color: #fff;
-      padding: 20px 16px 26px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      box-shadow: 0 10px 25px rgba(15, 41, 74, 0.2);
+      padding: 18px 14px 24px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 12px 28px rgba(9, 27, 51, 0.22);
     }
     .hero-top {
-      max-width: 1180px;
-      margin: 0 auto 14px;
+      max-width: 1120px;
+      margin: 0 auto 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -54,32 +57,34 @@
     .badge-djp {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: rgba(255, 255, 255, 0.14);
-      padding: 6px 12px;
+      backdrop-filter: blur(6px);
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.35px;
     }
     .dot-gold {
       width: 8px; height: 8px;
       border-radius: 50%;
       background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
     }
-    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .top-actions { display: flex; gap: 6px; align-items: center; }
     .btn-bm, .btn-refresh {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.14);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 7px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: 0.2s;
     }
     .btn-bm.active {
@@ -87,46 +92,46 @@
       color: var(--navy);
       border-color: var(--gold);
     }
-    .hero-content { max-width: 1180px; margin: 0 auto; }
-    .hero h1 { font-size: 22px; font-weight: 800; line-height: 1.25; margin-bottom: 4px; }
-    .hero p { font-size: 13px; color: rgba(255, 255, 255, 0.85); margin-bottom: 14px; }
+    .hero-content { max-width: 1120px; margin: 0 auto; }
+    .hero h1 { font-size: 20px; font-weight: 800; line-height: 1.22; margin-bottom: 4px; }
+    .hero p { font-size: 12px; color: rgba(255, 255, 255, 0.84); margin-bottom: 13px; }
 
-    .search-box { position: relative; max-width: 1180px; margin: 0 auto; }
+    .search-box { position: relative; max-width: 1120px; margin: 0 auto; }
     .search-box input {
       width: 100%;
-      padding: 13px 16px 13px 42px;
+      padding: 12px 14px 12px 40px;
       border-radius: 14px;
       border: none;
-      font-size: 14px;
+      font-size: 13px;
       font-family: inherit;
       background: #fff;
       color: var(--text);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.14);
       outline: none;
     }
     .search-icon {
       position: absolute;
-      left: 14px;
+      left: 13px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--muted);
-      font-size: 16px;
+      font-size: 15px;
     }
 
-    .container { max-width: 1180px; margin: 0 auto; padding: 16px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 14px; }
 
     .bm-bar {
       display: none;
-      background: var(--gold-soft);
-      border: 1px solid #fde047;
-      color: #854d0e;
-      padding: 10px 14px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      font-size: 13px;
+      background: linear-gradient(90deg, #fef9c3 0%, #fef08a 100%);
+      border: 1px solid #facc15;
+      color: #713f12;
+      padding: 10px 12px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      font-size: 12px;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .bm-bar.show { display: flex; }
@@ -142,57 +147,67 @@
       flex-wrap: wrap;
     }
 
+    /* TABS */
     .nav-tabs {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
       scrollbar-width: none;
     }
     .nav-tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
       white-space: nowrap;
-      padding: 9px 15px;
+      padding: 8px 13px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid #dbe3ee;
       background: #fff;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
+      transition: 0.18s;
     }
-    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.2);
+    }
 
+    /* STATS */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 9px;
+      margin-bottom: 14px;
     }
     @media (min-width: 768px) {
-      .stats-grid { grid-template-columns: repeat(4, 1fr); }
-      .hero h1 { font-size: 28px; }
+      .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .hero h1 { font-size: 27px; }
+      .hero p { font-size: 13px; }
     }
     .stat-card {
       background: var(--card);
-      padding: 14px;
-      border-radius: var(--radius);
+      padding: 12px 13px;
+      border-radius: 15px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--navy-light);
     }
-    .stat-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-    .stat-val { font-size: 20px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .stat-label { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-val { font-size: 18px; font-weight: 800; color: var(--navy); margin-top: 2px; }
     .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .grid-cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 768px) { .grid-cards { grid-template-columns: repeat(2, 1fr); } }
+    /* BUILDING CARDS */
+    .grid-cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 768px) { .grid-cards { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
 
     .card {
       background: var(--card);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 14px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
     }
@@ -200,20 +215,22 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
-    .card-title { font-size: 16px; font-weight: 800; color: var(--navy); }
+    .card-title { font-size: 15px; font-weight: 800; color: var(--navy); }
+
     .pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
       border-radius: 999px;
-      background: #e0e7ff;
-      color: #1e40af;
+      background: #e0f2fe;
+      color: #0369a1;
       white-space: nowrap;
-      display: inline-block;
+      letter-spacing: 0.2px;
     }
+    .pill.slate { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
     .pill.green { background: var(--green-soft); color: var(--green); }
     .pill.red { background: var(--red-soft); color: var(--red); }
     .pill.gold { background: var(--gold-soft); color: #854d0e; }
@@ -221,109 +238,133 @@
     .meta-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 7px;
       margin: 10px 0;
       font-size: 12px;
     }
-    .meta-item { background: #f8fafc; padding: 8px 10px; border-radius: 10px; }
-    .meta-item span { display: block; color: var(--muted); font-size: 11px; }
-    .meta-item strong { color: var(--text); font-weight: 700; }
+    .meta-item {
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      padding: 7px 9px;
+      border-radius: 10px;
+    }
+    .meta-item span { display: block; color: var(--muted); font-size: 10px; font-weight: 600; }
+    .meta-item strong { color: var(--text); font-weight: 700; font-size: 12px; }
 
+    /* FILTER CHIPS */
     .filter-row {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
     }
+    .filter-row::-webkit-scrollbar { display: none; }
     .chip {
-      padding: 6px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #dbe3ee;
       background: #fff;
-      font-size: 12px;
-      font-weight: 600;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
     .chip.active { background: var(--navy-light); color: #fff; border-color: var(--navy-light); }
 
-    /* TABEL DIREKTORI LANTAI MENARIK */
-    .table-wrap {
-      background: var(--card);
-      border-radius: var(--radius);
+    /* DIRECTORY GRID (2 KOLOM DI HP AGAR LEBIH RINGKAS & MENARIK) */
+    .dir-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .dir-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    }
+    @media (min-width: 1024px) {
+      .dir-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+
+    .dir-card {
+      background: #fff;
       border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px 13px;
       box-shadow: var(--shadow);
-      overflow-x: auto;
-      max-height: 72vh;
-      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
     }
-    table.dir-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 860px;
-      font-size: 13px;
+    .dir-card.basement { border-left-color: #64748b; }
+    .dir-card.lobby { border-left-color: var(--gold); }
+
+    .dir-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    table.dir-table thead th {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: var(--navy);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      padding: 12px 14px;
-      text-align: left;
-      border-bottom: 2px solid var(--gold);
+    .dir-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-top: 2px;
     }
-    table.dir-table tbody tr {
-      border-bottom: 1px solid var(--border);
-      transition: background 0.15s ease;
-    }
-    table.dir-table tbody tr:nth-child(even) {
-      background: #f8fafc;
-    }
-    table.dir-table tbody tr:hover {
-      background: #eff6ff;
-    }
-    table.dir-table tbody td {
-      padding: 12px 14px;
-      vertical-align: top;
+    .dir-purpose {
+      font-size: 12px;
       color: #1e293b;
+      margin-top: 5px;
+      line-height: 1.42;
     }
-    .col-no {
-      width: 52px;
-      text-align: center !important;
-      font-weight: 700;
-      color: var(--muted) !important;
+    .dir-meta {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
-    .col-gedung { width: 175px; }
-    .col-lantai { width: 165px; font-weight: 700; color: var(--navy) !important; }
-    .col-peruntukan { min-width: 220px; }
-    .col-fasilitas { min-width: 210px; font-size: 12px; color: #334155 !important; }
-    .col-ext { width: 145px; }
-    .col-aksi { width: 84px; text-align: center !important; }
+    .dir-meta span { display: block; }
+
+    .dir-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
 
     .list-stack { display: flex; flex-direction: column; gap: 10px; }
     .item-row {
       background: #fff;
       border: 1px solid var(--border);
+      border-left: 4px solid var(--navy-light);
       border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.04);
+      padding: 12px 13px;
+      box-shadow: var(--shadow);
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
     }
-    .item-main { flex: 1; }
-    .item-title { font-size: 14px; font-weight: 700; color: var(--navy); }
-    .item-desc { font-size: 13px; color: #334155; margin-top: 3px; white-space: pre-line; }
-    .item-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .item-main { flex: 1; min-width: 0; }
+    .item-title { font-size: 14px; font-weight: 800; color: var(--navy); }
+    .item-desc { font-size: 12px; color: #334155; margin-top: 3px; white-space: pre-line; }
+    .item-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
     .ext-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       background: #eff6ff;
       color: #1d4ed8;
       border: 1px solid #bfdbfe;
@@ -331,15 +372,16 @@
       font-weight: 700;
       padding: 4px 9px;
       border-radius: 8px;
-      white-space: nowrap;
+      cursor: pointer;
     }
     .empty-hint {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       background: #dcfce7;
       color: #15803d;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
       border-radius: 6px;
     }
 
@@ -347,8 +389,8 @@
       background: var(--gold);
       color: var(--navy);
       border: none;
-      padding: 6px 10px;
-      border-radius: 9px;
+      padding: 5px 10px;
+      border-radius: 8px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
@@ -357,26 +399,29 @@
     }
 
     .emergency-box {
-      background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+      background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%);
       color: #fff;
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(185, 28, 28, 0.22);
     }
-    .emergency-box h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
-    .emergency-box ul { padding-left: 18px; font-size: 13px; }
+    .emergency-box h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+    .emergency-box ul { padding-left: 16px; font-size: 12px; }
     .emergency-box li { margin-bottom: 4px; }
 
+    /* BOTTOM NAV MOBILE */
     .bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 4px;
+      padding: 7px 4px 9px;
       z-index: 50;
-      box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+      box-shadow: 0 -6px 20px rgba(15, 41, 74, 0.08);
     }
     @media (min-width: 768px) {
       .bottom-nav { display: none; }
@@ -388,24 +433,29 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       font-size: 10px;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
-      padding: 4px 6px;
+      padding: 4px 8px;
+      border-radius: 10px;
     }
-    .bnav-item.active { color: var(--navy); }
-    .bnav-icon { font-size: 18px; }
+    .bnav-item.active {
+      color: var(--navy);
+      background: #eff6ff;
+    }
+    .bnav-icon { font-size: 17px; line-height: 1.1; }
 
+    /* MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.62);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 100;
     }
     .modal-backdrop.open { display: flex; }
@@ -416,34 +466,34 @@
       max-height: 88vh;
       overflow-y: auto;
       border-radius: 20px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 20px 40px rgba(0,0,0,0.25);
     }
-    .modal h3 { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
-    .modal p.sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .modal h3 { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .modal p.sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .form-group { margin-bottom: 11px; }
+    .form-group label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 4px; color: #334155; }
     .form-group input, .form-group textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       font-family: inherit;
       font-size: 13px;
     }
-    .form-group textarea { min-height: 68px; resize: vertical; }
+    .form-group textarea { min-height: 66px; resize: vertical; }
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
     .btn {
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: 10px;
       border: none;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
     }
     .btn-secondary { background: #e2e8f0; color: #334155; }
@@ -451,25 +501,25 @@
 
     .loader {
       text-align: center;
-      padding: 48px 16px;
+      padding: 44px 16px;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
     }
     .toast {
       position: fixed;
-      top: 16px;
-      right: 16px;
+      top: 14px;
+      right: 14px;
       background: var(--navy);
       color: #fff;
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-radius: 12px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
       z-index: 200;
       display: none;
-      max-width: 340px;
+      max-width: 320px;
     }
     .toast.show { display: block; }
   </style>
@@ -489,15 +539,15 @@
       <p>Panduan resmi pegawai & tamu • Jl. Jend. Gatot Subroto No. 40–42, Senayan, Jakarta Selatan</p>
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Cari unit kerja, lantai, mushola, klinik, lift, atau nomor ekstensi..." oninput="renderCurrentTab()">
+        <input type="text" id="searchInput" placeholder="Cari lantai, unit kerja, mushola, klinik, lift, atau ext..." oninput="renderCurrentTab()">
       </div>
     </div>
   </header>
 
   <main class="container">
     <div id="bmBanner" class="bm-bar">
-      <div>✏️ <strong>Mode Edit BM Aktif:</strong> <span id="bmEmailLabel"></span> — Klik tombol <strong>Edit</strong> pada item manapun untuk mengubah teks langsung ke Google Sheet.</div>
-      <button class="btn btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="logoutBM()">Keluar Mode Edit</button>
+      <div>✏️ <strong>Mode Edit BM Aktif:</strong> <span id="bmEmailLabel"></span> — Klik <strong>Edit</strong> pada item manapun untuk mengubah teks.</div>
+      <button class="btn btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="logoutBM()">Keluar</button>
     </div>
 
     <div class="sync-info">
@@ -506,10 +556,10 @@
     </div>
 
     <nav class="nav-tabs" id="topTabs">
-      <button class="tab-btn active" data-tab="profil" onclick="switchTab('profil')">🏢 4 Gedung & Kawasan</button>
-      <button class="tab-btn" data-tab="lantai" onclick="switchTab('lantai')">🗂️ Direktori Lantai</button>
-      <button class="tab-btn" data-tab="fasilitas" onclick="switchTab('fasilitas')">🕌 Fasilitas Umum</button>
-      <button class="tab-btn" data-tab="kontak" onclick="switchTab('kontak')">📞 Kontak & Helpdesk</button>
+      <button class="tab-btn active" data-tab="profil" onclick="switchTab('profil')">🏢 4 Gedung</button>
+      <button class="tab-btn" data-tab="lantai" onclick="switchTab('lantai')">🗂️ Lantai</button>
+      <button class="tab-btn" data-tab="fasilitas" onclick="switchTab('fasilitas')">🕌 Fasilitas</button>
+      <button class="tab-btn" data-tab="kontak" onclick="switchTab('kontak')">📞 Kontak</button>
       <button class="tab-btn" data-tab="k3" onclick="switchTab('k3')">🚨 Darurat & K3</button>
     </nav>
 
@@ -536,6 +586,7 @@
     </button>
   </nav>
 
+  <!-- MODAL LOGIN EMAIL BM + PASSWORD KapalApi -->
   <div id="modalLogin" class="modal-backdrop">
     <div class="modal">
       <h3>Login Pengelola BM KPDJP</h3>
@@ -555,6 +606,7 @@
     </div>
   </div>
 
+  <!-- MODAL EDIT TEKS -->
   <div id="modalEdit" class="modal-backdrop">
     <div class="modal">
       <h3 id="editModalTitle">Edit Teks Buku Saku</h3>
@@ -589,8 +641,8 @@
           const cachedObj = JSON.parse(cachedRaw);
           if (cachedObj && cachedObj.data && cachedObj.data.status === "success") {
             db = cachedObj.data;
-            document.getElementById("syncStatusText").textContent = "⚡ Ditampilkan dari cache lokal (memperbarui...)";
-            if (db.updatedAt) document.getElementById("updatedAtText").textContent = "Update Sheet: " + db.updatedAt;
+            document.getElementById("syncStatusText").textContent = "⚡ Cache lokal aktif (sinkronisasi...)";
+            if (db.updatedAt) document.getElementById("updatedAtText").textContent = "Update: " + db.updatedAt;
             renderCurrentTab();
           }
         } catch (_) {}
@@ -603,7 +655,14 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 3500);
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function copyText(val) {
+      if (!val || val === "-") return;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(val).then(() => showToast("Disalin: " + val)).catch(() => {});
+      }
     }
 
     function saveLocalCache(dataObj) {
@@ -620,7 +679,7 @@
       const statusEl = document.getElementById("syncStatusText");
 
       try {
-        statusEl.textContent = forceRefresh ? "🔄 Menyegarkan data dari Google Sheet..." : "⏳ Sinkronisasi data...";
+        statusEl.textContent = forceRefresh ? "🔄 Menyegarkan data..." : "⏳ Sinkronisasi data...";
         const url = APPS_SCRIPT_URL + (forceRefresh ? (APPS_SCRIPT_URL.includes("?") ? "&refresh=1" : "?refresh=1") : "");
         const res = await fetch(url, { method: "GET", cache: "no-store" });
         const data = await res.json();
@@ -629,7 +688,7 @@
           db = data;
           saveLocalCache(data);
           statusEl.textContent = "✅ Tersinkronisasi dengan Google Sheet";
-          if (data.updatedAt) document.getElementById("updatedAtText").textContent = "Update Sheet: " + data.updatedAt;
+          if (data.updatedAt) document.getElementById("updatedAtText").textContent = "Update: " + data.updatedAt;
           renderCurrentTab();
           if (forceRefresh) showToast("Data berhasil diperbarui dari Google Sheet.");
         } else {
@@ -637,7 +696,7 @@
           if (!db) container.innerHTML = `<div class="card">Gagal memuat data: ${esc(data.message)}</div>`;
         }
       } catch (err) {
-        statusEl.textContent = "⚠️ Mode offline / gagal terhubung ke Apps Script";
+        statusEl.textContent = "⚠️ Gagal terhubung ke Apps Script";
         if (!db) {
           container.innerHTML = `<div class="card">Tidak dapat terhubung ke server Apps Script. Pastikan deployment disetel ke "Siapa saja (Anyone)".</div>`;
         }
@@ -727,7 +786,10 @@
               <div class="meta-item"><span>Lift Penumpang / Servis</span><strong>${esc(c[5])} Penumpang • ${esc(c[6])} Servis</strong></div>
               <div class="meta-item"><span>Parkir Mobil / Motor</span><strong>${esc(c[7])} Mobil • ${esc(c[8])} Motor</strong></div>
             </div>
-            ${editBtnHtml("profil_row", idx, "✏️ Edit Data Gedung")}
+            <div class="dir-footer">
+              <span></span>
+              ${editBtnHtml("profil_row", idx, "✏️ Edit Gedung")}
+            </div>
           </div>
         `;
       });
@@ -736,17 +798,24 @@
 
       const extra = (db.profil && db.profil.extra) || [];
       if (extra.length) {
-        html += `<h3 style="margin:20px 0 10px;font-size:15px;color:var(--navy);">Informasi Kawasan & Kebijakan Umum</h3><div class="list-stack">`;
+        html += `<h3 style="margin:18px 0 9px;font-size:14px;font-weight:800;color:var(--navy);">Informasi Kawasan & Kebijakan Umum</h3><div class="dir-grid">`;
         extra.forEach((ex, idx) => {
           const c = ex.cells || [];
           html += `
-            <div class="item-row">
-              <div class="item-main">
-                <div class="item-title">${esc(c[1])} — <span style="color:#1d4ed8;">${esc(c[3])}</span></div>
-                <div class="item-desc">${esc(c[9])}</div>
-                <div class="item-sub">📍 ${esc(c[5])} • ☎️ ${esc(c[7])}</div>
+            <div class="dir-card">
+              <div>
+                <div class="dir-title">${esc(c[1])}</div>
+                <div style="margin-top:4px;"><span class="pill">${esc(c[3])}</span></div>
+                <div class="dir-purpose">${esc(c[9])}</div>
+                <div class="dir-meta">
+                  <span>📍 ${esc(c[5])}</span>
+                  <span>☎️ ${esc(c[7])}</span>
+                </div>
               </div>
-              ${editBtnHtml("profil_extra", idx)}
+              <div class="dir-footer">
+                <span></span>
+                ${editBtnHtml("profil_extra", idx)}
+              </div>
             </div>
           `;
         });
@@ -756,7 +825,6 @@
       container.innerHTML = html;
     }
 
-    // 2. DIREKTORI LANTAI DALAM FORMAT TABEL MENARIK
     function renderLantai(container) {
       const buildings = ["SEMUA", "Gedung Mar'ie Muhammad", "Gedung Cakti", "Gedung Buddhi", "Gedung Bhakti"];
       let html = `<div class="filter-row">`;
@@ -764,83 +832,72 @@
         const label = b === "SEMUA" ? "Semua Gedung" : b.replace("Gedung ", "Gd. ");
         html += `<button class="chip ${selectedBuilding === b ? "active" : ""}" onclick="setBuildingFilter('${b.replace(/'/g, "\\'")}')">${label}</button>`;
       });
+      html += `</div><div class="dir-grid">`;
+
+      (db.lantai.rows || []).forEach((row, idx) => {
+        const c = row.cells;
+        if (selectedBuilding !== "SEMUA" && c[1] !== selectedBuilding) return;
+
+        const floorName = String(c[2] || "");
+        const isBasement = /basement|semibasement|\bb\d|\bsb\b/i.test(floorName);
+        const isLobby = /lobby/i.test(floorName);
+        const toneClass = isBasement ? "basement" : (isLobby ? "lobby" : "");
+        const pillClass = isBasement ? "pill slate" : (isLobby ? "pill gold" : "pill");
+
+        const fungsi = c[3] ? esc(c[3]) : `<span class="empty-hint">Peruntukan belum diisi</span>`;
+        const extHtml = c[4]
+          ? `<button class="ext-badge" onclick="copyText('${esc(c[4]).replace(/'/g, "\\'")}')">☎️ ${esc(c[4])}</button>`
+          : `<span class="empty-hint">Ext belum diisi</span>`;
+
+        html += `
+          <div class="dir-card ${toneClass}">
+            <div>
+              <div class="dir-top">
+                <span class="${pillClass}">${esc(c[1].replace("Gedung ", "Gd. "))}</span>
+              </div>
+              <div class="dir-title">${esc(floorName)}</div>
+              <div class="dir-purpose">${fungsi}</div>
+              <div class="dir-meta">
+                <span>🏢 ${esc(c[5] || "-")}</span>
+                <span>🔐 ${esc(c[6] || "-")}</span>
+              </div>
+            </div>
+            <div class="dir-footer">
+              ${extHtml}
+              ${editBtnHtml("lantai_row", idx)}
+            </div>
+          </div>
+        `;
+      });
+
       html += `</div>`;
-
-      const rows = (db.lantai && db.lantai.rows) || [];
-      const filtered = rows.filter(r => selectedBuilding === "SEMUA" || r.cells[1] === selectedBuilding);
-
-      html += `
-        <div class="table-wrap">
-          <table class="dir-table">
-            <thead>
-              <tr>
-                <th class="col-no">No</th>
-                <th class="col-gedung">Gedung</th>
-                <th class="col-lantai">Lantai</th>
-                <th class="col-peruntukan">Peruntukan / Unit Kerja</th>
-                <th class="col-fasilitas">Fasilitas & Akses</th>
-                <th class="col-ext">No. Ext</th>
-                ${bmSession ? `<th class="col-aksi">Aksi</th>` : ""}
-              </tr>
-            </thead>
-            <tbody>
-      `;
-
-      if (!filtered.length) {
-        html += `<tr><td colspan="${bmSession ? 7 : 6}" style="text-align:center;padding:24px;color:var(--muted);">Tidak ada data lantai untuk filter ini.</td></tr>`;
-      } else {
-        filtered.forEach((row, i) => {
-          const realIdx = rows.indexOf(row);
-          const c = row.cells;
-          const gedungShort = String(c[1] || "").replace("Gedung ", "Gd. ");
-          const fungsi = c[3]
-            ? esc(c[3])
-            : `<span class="empty-hint">Peruntukan belum diisi</span>`;
-          const fasilitas = c[5] || "-";
-          const akses = c[6] || "-";
-          const ext = c[4]
-            ? `<span class="ext-badge">☎️ ${esc(c[4])}</span>`
-            : `<span class="empty-hint">Belum diisi</span>`;
-
-          html += `
-            <tr>
-              <td class="col-no">${i + 1}</td>
-              <td class="col-gedung"><span class="pill">${esc(gedungShort)}</span></td>
-              <td class="col-lantai">${esc(c[2])}</td>
-              <td class="col-peruntukan">${fungsi}</td>
-              <td class="col-fasilitas">
-                <div>🏢 ${esc(fasilitas)}</div>
-                <div style="margin-top:4px;color:var(--muted);font-size:11px;">🔐 ${esc(akses)}</div>
-              </td>
-              <td class="col-ext">${ext}</td>
-              ${bmSession ? `<td class="col-aksi">${editBtnHtml("lantai_row", realIdx)}</td>` : ""}
-            </tr>
-          `;
-        });
-      }
-
-      html += `</tbody></table></div>`;
       container.innerHTML = html;
     }
 
     function renderFasilitas(container) {
-      let html = `<div class="list-stack">`;
+      let html = `<div class="dir-grid">`;
       (db.fasilitas.rows || []).forEach((row, idx) => {
         const c = row.cells;
-        const lokasi = c[4] ? `${esc(c[3])} (${esc(c[4])})` : `${esc(c[3])} — <span class="empty-hint">Lantai belum diisi</span>`;
+        const lokasi = c[4] ? `${esc(c[3])} • ${esc(c[4])}` : `${esc(c[3])} • Lantai belum diisi`;
         html += `
-          <div class="item-row">
-            <div class="item-main">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="dir-card">
+            <div>
+              <div class="dir-top">
                 <span class="pill gold">${esc(c[1])}</span>
                 <span class="pill green">${esc(c[7] || "Umum")}</span>
               </div>
-              <div class="item-title" style="margin-top:6px;">${esc(c[2])}</div>
-              <div class="item-desc">📍 ${lokasi}</div>
-              <div class="item-sub">🕒 ${esc(c[6] || "-")} ${c[5] ? `• Kapasitas/Unit: <strong>${esc(c[5])}</strong>` : ""}</div>
-              ${c[8] ? `<div class="item-sub" style="color:#334155;margin-top:4px;">ℹ️ ${esc(c[8])}</div>` : ""}
+              <div class="dir-title">${esc(c[2])}</div>
+              <div class="dir-purpose">📍 ${lokasi}</div>
+              <div class="dir-meta">
+                <span>🕒 ${esc(c[6] || "-")}</span>
+                ${c[5] ? `<span>📊 Kapasitas/Unit: <strong>${esc(c[5])}</strong></span>` : ""}
+                ${c[8] ? `<span>ℹ️ ${esc(c[8])}</span>` : ""}
+              </div>
             </div>
-            ${editBtnHtml("fasilitas_row", idx)}
+            <div class="dir-footer">
+              <span></span>
+              ${editBtnHtml("fasilitas_row", idx)}
+            </div>
           </div>
         `;
       });
@@ -849,21 +906,32 @@
     }
 
     function renderKontak(container) {
-      let html = `<div class="list-stack">`;
+      let html = `<div class="dir-grid">`;
       (db.kontak.rows || []).forEach((row, idx) => {
         const c = row.cells;
         const isExt = String(c[1] || "").toLowerCase().includes("eksternal");
         const nomor = [c[4], c[5]].filter(v => v && v !== "-").join(" | ");
+        const badgeHtml = nomor
+          ? `<button class="ext-badge" onclick="copyText('${esc(nomor).replace(/'/g, "\\'")}')">📞 ${esc(nomor)}</button>`
+          : `<span class="empty-hint">Nomor belum diisi</span>`;
+
         html += `
-          <div class="item-row">
-            <div class="item-main">
-              <span class="pill ${isExt ? "red" : ""}">${esc(c[1])}</span>
-              <div class="item-title" style="margin-top:6px;">${esc(c[2])}</div>
-              <div class="item-sub">📍 ${esc(c[3])} • 🕒 ${esc(c[6])}</div>
-              <div class="item-desc">${esc(c[7])}</div>
-              ${nomor ? `<div class="ext-badge" style="margin-top:6px;">📞 ${esc(nomor)}</div>` : `<span class="empty-hint">Nomor belum diisi</span>`}
+          <div class="dir-card ${isExt ? "basement" : ""}">
+            <div>
+              <div class="dir-top">
+                <span class="pill ${isExt ? "red" : ""}">${esc(c[1])}</span>
+              </div>
+              <div class="dir-title">${esc(c[2])}</div>
+              <div class="dir-purpose">${esc(c[7])}</div>
+              <div class="dir-meta">
+                <span>📍 ${esc(c[3])}</span>
+                <span>🕒 ${esc(c[6])}</span>
+              </div>
             </div>
-            ${editBtnHtml("kontak_row", idx)}
+            <div class="dir-footer">
+              ${badgeHtml}
+              ${editBtnHtml("kontak_row", idx)}
+            </div>
           </div>
         `;
       });
@@ -877,25 +945,33 @@
           <h3>🚨 Panduan Singkat Tanggap Darurat Kawasan KPDJP</h3>
           <ul>
             <li><strong>Tetap tenang</strong> & jangan gunakan lift saat terjadi kebakaran atau gempa bumi.</li>
-            <li><strong>Gunakan tangga darurat</strong> menuju titik kumpul aman sesuai arahan petugas Floor Warden / Security.</li>
-            <li><strong>Segera hubungi Posko / Emergency Call</strong> Building Management KPDJP untuk evakuasi & medis.</li>
+            <li><strong>Gunakan tangga darurat</strong> menuju titik kumpul aman sesuai arahan Floor Warden / Security.</li>
+            <li><strong>Segera hubungi Posko / Emergency Call</strong> Building Management KPDJP.</li>
           </ul>
         </div>
-        <div class="list-stack">
+        <div class="dir-grid">
       `;
 
       (db.k3.rows || []).forEach((row, idx) => {
         const c = row.cells;
         html += `
-          <div class="item-row">
-            <div class="item-main">
-              <span class="pill red">${esc(c[1])}</span>
-              <div class="item-title" style="margin-top:6px;">${esc(c[2])}</div>
-              <div class="item-desc">${esc(c[3])}</div>
-              <div class="item-sub">📍 Titik Kumpul: <strong>${esc(c[4])}</strong> • 📞 ${esc(c[5])}</div>
-              ${c[6] ? `<div class="item-sub" style="color:#334155;">ℹ️ ${esc(c[6])}</div>` : ""}
+          <div class="dir-card basement">
+            <div>
+              <div class="dir-top">
+                <span class="pill red">${esc(c[1])}</span>
+              </div>
+              <div class="dir-title">${esc(c[2])}</div>
+              <div class="dir-purpose">${esc(c[3])}</div>
+              <div class="dir-meta">
+                <span>📍 Titik Kumpul: <strong>${esc(c[4])}</strong></span>
+                <span>📞 ${esc(c[5])}</span>
+                ${c[6] ? `<span>ℹ️ ${esc(c[6])}</span>` : ""}
+              </div>
             </div>
-            ${editBtnHtml("k3_row", idx)}
+            <div class="dir-footer">
+              <span></span>
+              ${editBtnHtml("k3_row", idx)}
+            </div>
           </div>
         `;
       });
@@ -904,17 +980,23 @@
 
       const extra = (db.k3 && db.k3.extra) || [];
       if (extra.length) {
-        html += `<h3 style="margin:20px 0 10px;font-size:15px;color:var(--navy);">Sistem Proteksi Kebakaran & Sarana K3</h3><div class="list-stack">`;
+        html += `<h3 style="margin:18px 0 9px;font-size:14px;font-weight:800;color:var(--navy);">Sistem Proteksi Kebakaran & Sarana K3</h3><div class="dir-grid">`;
         extra.forEach((ex, idx) => {
           const c = ex.cells || [];
           html += `
-            <div class="item-row">
-              <div class="item-main">
-                <div class="item-title">${esc(c[1])}</div>
-                <div class="item-desc">📍 ${esc(c[2])} • 📊 Jumlah/Unit: <strong>${esc(c[3])}</strong></div>
-                <div class="item-sub">🕒 Inspeksi: ${esc(c[4])} • ${esc(c[5])}</div>
+            <div class="dir-card">
+              <div>
+                <div class="dir-title">${esc(c[1])}</div>
+                <div class="dir-purpose">📍 ${esc(c[2])}</div>
+                <div class="dir-meta">
+                  <span>📊 Jumlah/Unit: <strong>${esc(c[3])}</strong></span>
+                  <span>🕒 Inspeksi: ${esc(c[4])} • ${esc(c[5])}</span>
+                </div>
               </div>
-              ${editBtnHtml("k3_extra", idx)}
+              <div class="dir-footer">
+                <span></span>
+                ${editBtnHtml("k3_extra", idx)}
+              </div>
             </div>
           `;
         });
@@ -950,18 +1032,21 @@
         return;
       }
 
-      let html = `<div class="item-sub" style="margin-bottom:10px;">Ditemukan <strong>${matches.length}</strong> hasil untuk "<strong>${esc(q)}</strong>"</div><div class="list-stack">`;
+      let html = `<div class="item-sub" style="margin-bottom:10px;">Ditemukan <strong>${matches.length}</strong> hasil untuk "<strong>${esc(q)}</strong>"</div><div class="dir-grid">`;
       matches.forEach(m => {
         const title = m.cells[1] || m.cells[2] || "Informasi";
         const body = m.cells.slice(2).filter(Boolean).join(" • ");
         html += `
-          <div class="item-row">
-            <div class="item-main">
+          <div class="dir-card">
+            <div>
               <span class="pill">${esc(m.tag)}</span>
-              <div class="item-title" style="margin-top:6px;">${esc(title)}</div>
-              <div class="item-desc">${esc(body)}</div>
+              <div class="dir-title">${esc(title)}</div>
+              <div class="dir-purpose">${esc(body)}</div>
             </div>
-            ${editBtnHtml(m.key, m.idx)}
+            <div class="dir-footer">
+              <span></span>
+              ${editBtnHtml(m.key, m.idx)}
+            </div>
           </div>
         `;
       });
@@ -1138,7 +1223,7 @@
           if (data.data && data.data.status === "success") {
             db = data.data;
             saveLocalCache(db);
-            if (db.updatedAt) document.getElementById("updatedAtText").textContent = "Update Sheet: " + db.updatedAt;
+            if (db.updatedAt) document.getElementById("updatedAtText").textContent = "Update: " + db.updatedAt;
           } else {
             await fetchBookData(true);
           }
