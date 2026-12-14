@@ -569,9 +569,29 @@
     button:focus-visible, input:focus-visible { outline: 3px solid var(--djp-gold); outline-offset: 2px; }
     @media (min-width: 768px) { .hero h1 { font-size: 42px; } .skyline i { width: 64px; } .skyline { opacity: .4; } }
     body.ubah-teks :is(.badge-djp,.hero h1,.hero p,#searchInput,.tab-btn,.bnav-item,.btn-refresh,.stat-card div,.meta-item span,#appContent h3,.emergency-box li) { outline: 2px dashed var(--djp-gold); outline-offset: 1px; cursor: text; }
+
+    .side { display: none; }
+    @media (min-width: 900px) {
+      body { padding-left: 260px; padding-bottom: 30px; }
+      .side { display: block; position: fixed; inset: 0 auto 0 0; width: 260px; overflow-y: auto; padding: 0 13px 20px; z-index: 60; background: linear-gradient(180deg, #06142a, #102a52); border-right: 3px solid var(--djp-gold); }
+      .side-head { padding: 22px 6px 16px; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.14); }
+      .side-head b { display: block; color: var(--djp-gold); font-size: 16px; }
+      .side-head span { color: #dbe6f6; font-size: 12px; }
+      .side-item, .side-sub { display: flex; width: 100%; justify-content: space-between; align-items: center; border: 1px solid transparent; background: none; color: #fff; font: 700 13px 'Plus Jakarta Sans', sans-serif; padding: 12px 13px; border-radius: 10px; cursor: pointer; text-align: left; margin-bottom: 4px; }
+      .side-item i { font-style: normal; font-size: 9px; }
+      .side-item:hover, .side-sub:hover { background: rgba(255,255,255,.09); }
+      .side-item.active { background: rgba(245,184,0,.14); border-color: rgba(245,184,0,.55); color: var(--djp-gold); }
+      .side-sub { font-size: 12px; font-weight: 600; padding: 8px 13px 8px 30px; color: #c9d8ee; }
+      .side-sub.active { color: var(--djp-gold); background: rgba(255,255,255,.08); }
+      .nav-tabs, .filter-row, .bottom-nav { display: none; }
+      .tab-bar-row { justify-content: flex-end; }
+    }
+    @media (max-width: 899px) { .bottom-nav { display: flex; } body { padding-bottom: 86px; } }
   </style>
 </head>
 <body>
+
+  <aside class="side" id="sideNav"></aside>
 
   <header class="hero">
     <div class="hero-top">
@@ -627,6 +647,9 @@
     </button>
     <button class="bnav-item" data-tab="fasilitas" onclick="switchTab('fasilitas')">
       <span class="bnav-icon">🕌</span><span>Fasilitas</span>
+    </button>
+    <button class="bnav-item" data-tab="lift" onclick="switchTab('lift')">
+      <span class="bnav-icon">🛗</span><span>Lift</span>
     </button>
     <button class="bnav-item" data-tab="kontak" onclick="switchTab('kontak')">
       <span class="bnav-icon">📞</span><span>Kontak</span>
@@ -854,6 +877,14 @@
       else if (currentTab === "fasilitas") renderFasilitas(container);
       else if (currentTab === "kontak") renderKontak(container);
       else if (currentTab === "k3") renderK3(container);
+      else if (currentTab === "lift") renderLift(container);
+
+      // Pilihan gedung untuk layar HP (di komputer ada di menu samping)
+      if (TAB_BERGEDUNG.includes(currentTab)) {
+        container.insertAdjacentHTML("afterbegin", `<div class="filter-row">${["SEMUA", ...daftarGedung()].map(g =>
+          `<button class="chip ${selectedBuilding === g ? "active" : ""}" data-gedung="${esc(g)}" data-menu="${currentTab}">${esc(namaPendek(g))}</button>`).join("")}</div>`);
+      }
+      renderSide();
     }
 
     function editBtnHtml(sectionKey, idx, label = "✏️ Edit") {
@@ -891,6 +922,7 @@
       rows.forEach((row, idx) => {
         const c = row.cells;
         const nama = getField(sec, c, ["nama gedung"], 1);
+        if (!cocokGedung(nama)) return;
         const jmlLantai = getField(sec, c, ["jumlah lantai", "lantai"], 2);
         const luas = getField(sec, c, ["luas"], 3);
         const kap = getField(sec, c, ["kapasitas"], 4);
@@ -961,23 +993,12 @@
       const sec = db.lantai || {};
       const rows = sec.rows || [];
 
-      const uniqueBuildings = ["SEMUA"];
-      rows.forEach(r => {
-        const g = getField(sec, r.cells, ["gedung"], 1);
-        if (g && !uniqueBuildings.includes(g)) uniqueBuildings.push(g);
-      });
-
-      let html = `<div class="filter-row">`;
-      uniqueBuildings.forEach(b => {
-        const label = b === "SEMUA" ? "Semua Gedung" : b.replace("Gedung ", "Gd. ");
-        html += `<button class="chip ${selectedBuilding === b ? "active" : ""}" onclick="setBuildingFilter('${b.replace(/'/g, "\\'")}')">${esc(label)}</button>`;
-      });
-      html += `</div><div class="dir-grid">`;
+      let html = `<div class="dir-grid">`;
 
       rows.forEach((row, idx) => {
         const c = row.cells;
         const gedung = getField(sec, c, ["gedung"], 1);
-        if (selectedBuilding !== "SEMUA" && gedung !== selectedBuilding) return;
+        if (!cocokGedung(gedung)) return;
 
         const floorName = getField(sec, c, ["lantai"], 2);
         const peruntukan = getField(sec, c, ["peruntukan", "unit kerja", "fungsi"], 3);
@@ -1028,6 +1049,7 @@
         const kat = getField(sec, c, ["kategori", "jenis"], 1);
         const nama = getField(sec, c, ["nama fasilitas", "fasilitas"], 2);
         const gedung = getField(sec, c, ["gedung", "lokasi"], 3);
+        if (!cocokGedung(gedung)) return;
         const lantai = getField(sec, c, ["lantai", "area"], 4);
         const kap = getField(sec, c, ["kapasitas", "jumlah"], 5);
         const jam = getField(sec, c, ["jam", "operasional", "waktu"], 6);
@@ -1438,7 +1460,7 @@
 
     /* ===== UBAH TEKS (judul, menu, label) ===== */
     const TEKS_KEY = "kpdjp_teks_web_v1";
-    const TEKS_SELECTOR = ".badge-djp,.hero h1,.hero p,.tab-btn,.bnav-item,.btn-refresh,.stat-card div,.meta-item span,#appContent h3,.emergency-box li";
+    const TEKS_SELECTOR = ".side-label,.side-head b,.side-head span,.badge-djp,.hero h1,.hero p,.tab-btn,.bnav-item,.btn-refresh,.stat-card div,.meta-item span,#appContent h3,.emergency-box li";
     let teksWeb = JSON.parse(localStorage.getItem(TEKS_KEY) || "{}");
     let modeUbahTeks = false;
 
@@ -1527,6 +1549,64 @@
       terapkanTeks();
       muatTeks();
     });
+
+    /* ===== MENU SAMPING + FILTER GEDUNG ===== */
+    const TAB_BERGEDUNG = ["profil", "lantai", "fasilitas", "lift"];
+    const MENU = [["profil", "🏢 Gedung"], ["lantai", "🗂️ Lantai"], ["fasilitas", "🕌 Fasilitas"], ["lift", "🛗 Lift"], ["kontak", "📞 Kontak"], ["k3", "🚨 Darurat & K3"]];
+    let menuTerbuka = "profil";
+
+    function daftarGedung() {
+      const sec = (db && db.profil) || {};
+      return (sec.rows || []).map(r => getField(sec, r.cells, ["nama gedung"], 1)).filter(Boolean);
+    }
+    function namaPendek(g) { return g === "SEMUA" ? "Semua Gedung" : g.replace("Gedung ", "Gd. "); }
+    function cocokGedung(teks) {
+      if (selectedBuilding === "SEMUA") return true;
+      const t = String(teks || "").toLowerCase();
+      return t.includes(selectedBuilding.replace(/gedung /i, "").toLowerCase()) || /semua|seluruh/.test(t);
+    }
+
+    function renderSide() {
+      document.getElementById("sideNav").innerHTML =
+        `<div class="side-head"><b>BUKU SAKU GEDUNG</b><span>Building Management KPDJP</span></div>` +
+        MENU.map(([tab, label]) => {
+          const punyaSub = TAB_BERGEDUNG.includes(tab);
+          const buka = punyaSub && menuTerbuka === tab;
+          return `<button class="side-item ${currentTab === tab ? "active" : ""}" data-menu="${tab}"><span class="side-label">${label}</span>${punyaSub ? `<i>${buka ? "▲" : "▼"}</i>` : ""}</button>` +
+            (buka ? ["SEMUA", ...daftarGedung()].map(g =>
+              `<button class="side-sub ${currentTab === tab && selectedBuilding === g ? "active" : ""}" data-menu="${tab}" data-gedung="${esc(g)}">${esc(namaPendek(g))}</button>`).join("") : "");
+        }).join("");
+      terapkanTeks();
+    }
+
+    document.addEventListener("click", e => {
+      const el = e.target.closest("[data-menu]");
+      if (!el) return;
+      const tab = el.dataset.menu;
+      const gedung = el.dataset.gedung;
+      menuTerbuka = (!gedung && menuTerbuka === tab) ? "" : tab;
+      document.getElementById("searchInput").value = "";
+      switchTab(tab);
+      if (gedung) setBuildingFilter(gedung);
+    });
+
+    function renderLift(container) {
+      const sec = db.profil || {};
+      let html = `<div class="dir-grid">`;
+      (sec.rows || []).forEach((row, idx) => {
+        const c = row.cells;
+        const nama = getField(sec, c, ["nama gedung"], 1);
+        if (!cocokGedung(nama)) return;
+        html += `<div class="card"><div class="card-title">${esc(nama)}</div>
+          <div class="meta-list">
+            <div class="meta-item"><span>Lift Penumpang</span><strong>${esc(getField(sec, c, ["lift penumpang", "penumpang"], 5) || "-")}</strong></div>
+            <div class="meta-item"><span>Lift Servis</span><strong>${esc(getField(sec, c, ["lift servis", "servis"], 6) || "-")}</strong></div>
+          </div>${editBtnHtml("profil_row", idx)}</div>`;
+      });
+      container.innerHTML = html + `</div>`;
+    }
+
+    document.addEventListener("DOMContentLoaded", renderSide);
   </script>
 </body>
 </html>
