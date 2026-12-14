@@ -695,6 +695,8 @@
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwcaHqvekqDZY2zNCSP1akmZ3JL6zCb_SJ3uiZSDvEqewhiT_1gd6K4NfKL5xIvDQuu/exec";
+    // TEMPEL alamat /exec dari script-teks (ubah teks & kolom tambahan) di antara tanda kutip:
+    const TEKS_SCRIPT_URL = "";
     const CACHE_STORAGE_KEY = "kpdjp_buku_saku_cache_v2";
     const SESSION_STORAGE_KEY = "kpdjp_bm_session_v1";
 
@@ -1476,7 +1478,7 @@
         .filter(x => x[0]);
       if (JSON.stringify(extra) !== JSON.stringify(activeEditContext.extraAwal)) {
         const nilai = extra.length ? JSON.stringify(extra) : "";
-        let ok = false;
+        let ok = false, sebab = "";
         try {
           if (nilai.length <= 2000) {
             const d = await kirimTeks({ action: "save_teks", email: bmSession.email, password: bmSession.password, kunci: activeEditContext.extraKey, nilai });
@@ -1484,11 +1486,11 @@
               teksWeb = d.teks;
               localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
               ok = true;
-            }
+            } else sebab = d.message || "";
           }
         } catch (_) {}
         if (!ok) {
-          showToast(nilai.length > 2000 ? "Isian tambahan terlalu panjang." : "Kolom tambahan belum tersimpan. Cek kode tambahan Apps Script.");
+          showToast(nilai.length > 2000 ? "Isian tambahan terlalu panjang." : !TEKS_SCRIPT_URL ? "Alamat script teks belum diisi di index.html." : "Belum tersimpan. " + (sebab || "Cek deployment script teks."));
           btn.disabled = false;
           btn.textContent = "💾 Simpan ke Sheet";
           return;
@@ -1562,7 +1564,7 @@
     }
 
     async function kirimTeks(body) {
-      const res = await fetch(APPS_SCRIPT_URL, {
+      const res = await fetch(TEKS_SCRIPT_URL || APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(body)
@@ -1607,7 +1609,7 @@
       try {
         const data = await kirimTeks({ action: "save_teks", email: bmSession.email, password: bmSession.password, kunci, nilai: nilai.trim() });
         if (data.status !== "success" || !data.teks) {
-          showToast("Belum tersimpan. Pastikan kode tambahan Apps Script sudah di-deploy.");
+          showToast(!TEKS_SCRIPT_URL ? "Alamat script teks belum diisi di index.html." : (data.message || "Belum tersimpan."));
           return;
         }
         teksWeb = data.teks;
