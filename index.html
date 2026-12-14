@@ -662,6 +662,54 @@
     .extra-row { display: flex; gap: 6px; }
     .meta-list .x-item { margin: 0; }
     .x-item strong { color: var(--djp-blue); }
+
+    /* Otomatis Rapi di HP & Web */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .container { width: 100%; }
+    .card, .dir-card, .bldg-toolbar, .emergency-box {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .meta-list {
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    }
+    .ext-badge {
+      max-width: 100%;
+      white-space: normal;
+      text-align: left;
+      line-height: 1.3;
+    }
+    @media (max-width: 899px) {
+      .hero { padding: 16px 14px 22px; }
+      .hero h1 { font-size: 26px; }
+      .search-box input { padding: 12px 12px 12px 38px; font-size: 15px; }
+      .container { padding: 12px 10px 18px; }
+      .card { padding: 13px; border-radius: 12px; }
+      .card-title { font-size: 17px; }
+      .dir-card { padding: 11px 12px; border-radius: 12px; }
+      .dir-title { font-size: 16px; }
+      .bldg-filter-pills {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .bldg-pill-btn {
+        white-space: normal;
+        text-align: center;
+        padding: 8px 8px;
+        line-height: 1.25;
+      }
+      .tab-btn { padding: 8px 11px; font-size: 11.5px; }
+      .btn-refresh { padding: 7px 11px; font-size: 11px; }
+    }
+    @media (min-width: 900px) {
+      .side { width: 272px; }
+      body { padding-left: 272px; }
+      .container { padding: 18px 22px 28px; }
+      .meta-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
   </style>
 </head>
 <body>
@@ -719,8 +767,11 @@
   </main>
 
   <nav class="bottom-nav">
-    <button class="bnav-item active" data-tab="profil" onclick="switchTab('profil')">
-      <span class="bnav-icon">🏢</span><span>Gedung</span>
+    <button class="bnav-item active" data-tab="umum" onclick="switchTab('umum')">
+      <span class="bnav-icon">📋</span><span>Umum</span>
+    </button>
+    <button class="bnav-item" data-tab="gd_mm" onclick="openDirectBuilding('Gedung Mar\'ie Muhammad', 'gd_mm')">
+      <span class="bnav-icon">🏢</span><span>Gd. MM</span>
     </button>
     <button class="bnav-item" data-tab="lantai" onclick="switchTab('lantai')">
       <span class="bnav-icon">🗂️</span><span>Lantai</span>
