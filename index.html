@@ -574,7 +574,7 @@
 
   <header class="hero">
     <div class="hero-top">
-      <div class="badge-djp"><span class="dot-gold"></span> BUILDING MANAGEMENT KPDJP</div>
+      <div class="badge-djp" role="button" tabindex="0" onclick="openBadgeLogin()" onkeydown="if(event.key==='Enter')openBadgeLogin()"><span class="dot-gold"></span> BUILDING MANAGEMENT KPDJP</div>
       <button id="btnToggleBM" class="btn-bm" onclick="openBMLogin()">🔐 Mode Edit BM</button>
     </div>
     <div class="skyline" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -590,7 +590,7 @@
 
   <main class="container">
     <div id="bmBanner" class="bm-bar">
-      <div>✏️ <strong>Mode Edit BM Aktif:</strong> <span id="bmEmailLabel"></span> — Klik <strong>Edit</strong> pada item manapun untuk mengubah teks.</div>
+      <div>✏️ <strong>Mode Edit BM Aktif.</strong><span id="bmEmailLabel"></span> Klik <strong>Edit</strong> pada item manapun untuk mengubah teks.</div>
       <button class="btn btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="pauseEditMode()">Mode Lihat</button>
       <button class="btn btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="logoutBM()">Keluar</button>
     </div>
@@ -638,11 +638,7 @@
   <div id="modalLogin" class="modal-backdrop">
     <div class="modal">
       <h3>Login Pengelola BM KPDJP</h3>
-      <p class="sub">Verifikasi email pengelola BM dan password untuk mengaktifkan Mode Edit.</p>
-      <div class="form-group">
-        <label>Email Pengelola BM</label>
-        <input type="email" id="inputBmEmail" placeholder="Email BM">
-      </div>
+      <p class="sub">Masukkan password BM untuk mengaktifkan Mode Edit.</p>
       <div class="form-group">
         <label>Password BM</label>
         <input type="password" id="inputBmPin" placeholder="Masukkan password BM">
@@ -1235,7 +1231,7 @@
         btn.classList.add("active");
         btn.textContent = "✏️ Mode Edit BM";
         bar.classList.add("show");
-        lbl.textContent = bmSession.email;
+        lbl.textContent = "";
       } else {
         btn.classList.remove("active");
         btn.textContent = "🔐 Mode Edit BM";
@@ -1244,8 +1240,19 @@
       }
     }
 
-    function openBMLogin() {
-      if (!hasBmEditButton()) return;
+    // Klik tulisan BUILDING MANAGEMENT KPDJP: minta password (jika belum masuk)
+    function openBadgeLogin() {
+      if (hasBmSession()) {
+        editModePaused = false;
+        updateBMUI();
+        renderCurrentTab();
+        return;
+      }
+      openBMLogin(true);
+    }
+
+    function openBMLogin(fromBadge) {
+      if (!fromBadge && !hasBmEditButton()) return;
       if (isEditActive()) {
         pauseEditMode();
         return;
@@ -1256,10 +1263,9 @@
         renderCurrentTab();
         return;
       }
-      const activeEmail = (bmSession && bmSession.email) || linkEmail;
-      document.getElementById("inputBmEmail").value = activeEmail;
       document.getElementById("inputBmPin").value = "";
       document.getElementById("modalLogin").classList.add("open");
+      document.getElementById("inputBmPin").focus();
     }
 
     function pauseEditMode() {
@@ -1274,14 +1280,9 @@
     }
 
     async function submitBMLogin() {
-      const email = document.getElementById("inputBmEmail").value.trim().toLowerCase();
       const password = document.getElementById("inputBmPin").value.trim();
       const btn = document.getElementById("btnSubmitLogin");
-
-      if (!isBmEmail(email)) {
-        showToast("Email bukan email resmi pengelola BM KPDJP.");
-        return;
-      }
+      if (btn.disabled) return;
       if (!password) {
         showToast("Masukkan password BM.");
         return;
@@ -1291,23 +1292,31 @@
       btn.textContent = "Memverifikasi...";
 
       try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "verify_bm", email, password })
-        });
-        const data = await res.json();
+        // Email tidak ditampilkan: dicocokkan otomatis dari daftar email BM
+        const emails = isBmEmail(linkEmail) ? [linkEmail, ...KNOWN_BM_EMAILS.filter(e => e !== linkEmail)] : KNOWN_BM_EMAILS;
+        let data = null;
+        for (const email of emails) {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "verify_bm", email, password })
+          });
+          data = await res.json();
+          if (data.status === "success") {
+            bmSession = { email, password };
+            break;
+          }
+        }
         if (data.status === "success") {
-          bmSession = { email, password };
           editModePaused = false;
           cleanUrl();
           localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(bmSession));
           closeModal("modalLogin");
           updateBMUI();
           renderCurrentTab();
-          showToast(data.message || "Mode Edit BM aktif.");
+          showToast("Mode Edit BM aktif.");
         } else {
-          showToast(data.message || "Login gagal.");
+          showToast(data.message || "Password salah.");
         }
       } catch (err) {
         showToast("Gagal terhubung ke server Apps Script.");
