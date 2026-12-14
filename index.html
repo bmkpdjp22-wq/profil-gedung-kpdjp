@@ -568,6 +568,7 @@
     .dir-card { border-left-width: 6px; }
     button:focus-visible, input:focus-visible { outline: 3px solid var(--djp-gold); outline-offset: 2px; }
     @media (min-width: 768px) { .hero h1 { font-size: 42px; } .skyline i { width: 64px; } .skyline { opacity: .4; } }
+    body.ubah-teks :is(.badge-djp,.hero h1,.hero p,#searchInput,.tab-btn,.bnav-item,.btn-refresh,.stat-card div,.meta-item span,#appContent h3,.emergency-box li) { outline: 2px dashed var(--djp-gold); outline-offset: 1px; cursor: text; }
   </style>
 </head>
 <body>
@@ -592,6 +593,7 @@
     <div id="bmBanner" class="bm-bar">
       <div>✏️ <strong>Mode Edit BM Aktif.</strong><span id="bmEmailLabel"></span> Klik <strong>Edit</strong> pada item manapun untuk mengubah teks.</div>
       <button class="btn btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="pauseEditMode()">Mode Lihat</button>
+      <button class="btn btn-primary" id="btnUbahTeks" style="padding:5px 10px;font-size:11px;" onclick="toggleUbahTeks()">Ubah Teks</button>
       <button class="btn btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="logoutBM()">Keluar</button>
     </div>
 
@@ -1270,6 +1272,7 @@
 
     function pauseEditMode() {
       editModePaused = true;
+      toggleUbahTeks(false);
       updateBMUI();
       renderCurrentTab();
       showToast("Beralih ke Mode Lihat (tombol Mode Edit BM tetap tersedia).");
@@ -1432,6 +1435,98 @@
         btn.textContent = "💾 Simpan ke Sheet";
       }
     }
+
+    /* ===== UBAH TEKS (judul, menu, label) ===== */
+    const TEKS_KEY = "kpdjp_teks_web_v1";
+    const TEKS_SELECTOR = ".badge-djp,.hero h1,.hero p,.tab-btn,.bnav-item,.btn-refresh,.stat-card div,.meta-item span,#appContent h3,.emergency-box li";
+    let teksWeb = JSON.parse(localStorage.getItem(TEKS_KEY) || "{}");
+    let modeUbahTeks = false;
+
+    function terapkanTeks() {
+      document.querySelectorAll(TEKS_SELECTOR).forEach(el => {
+        const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = w.nextNode())) {
+          if (n.asli === undefined) n.asli = n.nodeValue.trim();
+          if (!n.asli) continue;
+          const baru = Object.prototype.hasOwnProperty.call(teksWeb, n.asli) ? teksWeb[n.asli] : n.asli;
+          if (n.nodeValue.trim() !== baru) n.nodeValue = baru;
+        }
+      });
+      const cari = document.getElementById("searchInput");
+      if (!cari.dataset.asli) cari.dataset.asli = cari.placeholder;
+      cari.placeholder = teksWeb[cari.dataset.asli] || cari.dataset.asli;
+    }
+
+    function toggleUbahTeks(paksa) {
+      modeUbahTeks = paksa !== undefined ? paksa : !modeUbahTeks;
+      document.body.classList.toggle("ubah-teks", modeUbahTeks);
+      document.getElementById("btnUbahTeks").textContent = modeUbahTeks ? "Selesai Ubah Teks" : "Ubah Teks";
+      if (modeUbahTeks) showToast("Klik teks bergaris putus-putus untuk mengubahnya.");
+    }
+
+    async function kirimTeks(body) {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(body)
+      });
+      return res.json();
+    }
+
+    async function muatTeks() {
+      try {
+        const data = await kirimTeks({ action: "get_teks" });
+        if (data.status === "success" && data.teks) {
+          teksWeb = data.teks;
+          localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
+          terapkanTeks();
+        }
+      } catch (_) {}
+    }
+
+    document.addEventListener("click", async e => {
+      if (!modeUbahTeks || !isEditActive()) return;
+      const el = e.target.closest(TEKS_SELECTOR + ",#searchInput");
+      if (!el) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      let kunci;
+      if (el.id === "searchInput") {
+        kunci = el.dataset.asli;
+      } else {
+        const semua = [];
+        const w = document.createTreeWalker(e.target, NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = w.nextNode())) if (n.asli) semua.push(n);
+        semua.sort((a, b) => b.asli.length - a.asli.length);
+        if (!semua.length) return;
+        kunci = semua[0].asli;
+      }
+
+      const nilai = prompt("Teks baru (kosongkan untuk kembali ke teks awal):", teksWeb[kunci] || kunci);
+      if (nilai === null) return;
+      try {
+        const data = await kirimTeks({ action: "save_teks", email: bmSession.email, password: bmSession.password, kunci, nilai: nilai.trim() });
+        if (data.status !== "success" || !data.teks) {
+          showToast("Belum tersimpan. Pastikan kode tambahan Apps Script sudah di-deploy.");
+          return;
+        }
+        teksWeb = data.teks;
+        localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
+        terapkanTeks();
+        showToast("Teks disimpan.");
+      } catch (_) {
+        showToast("Gagal terhubung ke Apps Script.");
+      }
+    }, true);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      new MutationObserver(terapkanTeks).observe(document.getElementById("appContent"), { childList: true });
+      terapkanTeks();
+      muatTeks();
+    });
   </script>
 </body>
 </html>
