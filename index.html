@@ -2,10 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buku Saku Informasi Gedung KPDJP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --djp-blue: #0a2240;
@@ -546,15 +546,38 @@
       max-width: 320px;
     }
     .toast.show { display: block; }
+
+    /* ===== Tampilan baru ===== */
+    :root { --bg: #f3f6fa; --radius: 14px; }
+    .hero { position: relative; overflow: hidden; border-radius: 0; border-bottom: 6px solid var(--djp-gold); padding: 22px 16px 30px; background: linear-gradient(180deg, #06142a, #12386a); box-shadow: none; }
+    .hero-top, .hero-content { position: relative; z-index: 1; }
+    .hero h1, .card-title, .dir-title, .stat-val { font-family: 'Barlow Semi Condensed', 'Plus Jakarta Sans', sans-serif; }
+    .hero h1 { font-size: 30px; font-weight: 700; max-width: 620px; line-height: 1.08; margin-bottom: 8px; }
+    .skyline { position: absolute; right: max(12px, calc((100% - 1120px) / 2)); bottom: 0; display: flex; align-items: flex-end; gap: 8px; opacity: .22; }
+    .skyline i { width: 42px; border-radius: 4px 4px 0 0; background: repeating-linear-gradient(180deg, transparent 0 8px, #ffd95e 8px 12px), #6f96cc; }
+    .skyline i:nth-child(1) { height: 150px; } .skyline i:nth-child(2) { height: 92px; }
+    .skyline i:nth-child(3) { height: 118px; } .skyline i:nth-child(4) { height: 70px; }
+    .search-box { margin: 0; max-width: 620px; }
+    .search-box input { padding-top: 14px; padding-bottom: 14px; font-size: 16px; }
+    .tab-btn { border-radius: 10px; padding: 10px 15px; }
+    .card-title { font-size: 19px; } .dir-title { font-size: 17px; } .stat-val { font-size: 25px; }
+    .stat-card { border: 0; background: var(--djp-blue); }
+    .stat-card .stat-val { color: var(--djp-gold); }
+    .stat-card .stat-label, .stat-card .stat-sub { color: #c9d8ee; text-transform: none; }
+    .card { border-top: 6px solid var(--djp-gold); padding: 16px; }
+    .dir-card { border-left-width: 6px; }
+    button:focus-visible, input:focus-visible { outline: 3px solid var(--djp-gold); outline-offset: 2px; }
+    @media (min-width: 768px) { .hero h1 { font-size: 42px; } .skyline i { width: 64px; } .skyline { opacity: .4; } }
   </style>
 </head>
 <body>
 
   <header class="hero">
     <div class="hero-top">
-      <div class="badge-djp" onclick="handleBadgeClick()" title="Klik untuk akses BM"><span class="dot-gold"></span> BUILDING MANAGEMENT KPDJP</div>
+      <div class="badge-djp"><span class="dot-gold"></span> BUILDING MANAGEMENT KPDJP</div>
       <button id="btnToggleBM" class="btn-bm" onclick="openBMLogin()">🔐 Mode Edit BM</button>
     </div>
+    <div class="skyline" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="hero-content">
       <h1>Buku Saku Informasi Gedung KPDJP</h1>
       <p>Panduan resmi pegawai & tamu • Jl. Jend. Gatot Subroto No. 40–42, Senayan, Jakarta Selatan</p>
@@ -569,6 +592,7 @@
     <div id="bmBanner" class="bm-bar">
       <div>✏️ <strong>Mode Edit BM Aktif:</strong> <span id="bmEmailLabel"></span> — Klik <strong>Edit</strong> pada item manapun untuk mengubah teks.</div>
       <button class="btn btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="pauseEditMode()">Mode Lihat</button>
+      <button class="btn btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="logoutBM()">Keluar</button>
     </div>
 
     <div class="sync-info">
@@ -610,14 +634,14 @@
     </button>
   </nav>
 
-  <!-- MODAL LOGIN EMAIL BM + PASSWORD KapalApi -->
+  <!-- MODAL LOGIN BM -->
   <div id="modalLogin" class="modal-backdrop">
     <div class="modal">
       <h3>Login Pengelola BM KPDJP</h3>
       <p class="sub">Verifikasi email pengelola BM dan password untuk mengaktifkan Mode Edit.</p>
       <div class="form-group">
         <label>Email Pengelola BM</label>
-        <input type="email" id="inputBmEmail" placeholder="contoh: bmkpdjp22@gmail.com">
+        <input type="email" id="inputBmEmail" placeholder="Email BM">
       </div>
       <div class="form-group">
         <label>Password BM</label>
@@ -649,7 +673,6 @@
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwcaHqvekqDZY2zNCSP1akmZ3JL6zCb_SJ3uiZSDvEqewhiT_1gd6K4NfKL5xIvDQuu/exec";
     const CACHE_STORAGE_KEY = "kpdjp_buku_saku_cache_v2";
     const SESSION_STORAGE_KEY = "kpdjp_bm_session_v1";
-    const BM_UNLOCK_KEY = "kpdjp_bm_unlocked_v1";
 
     const KNOWN_BM_EMAILS = [
       "bmkpdjp22@gmail.com",
@@ -661,81 +684,55 @@
     let currentTab = "profil";
     let selectedBuilding = "SEMUA";
     let bmSession = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
-    let bmUnlocked = localStorage.getItem(BM_UNLOCK_KEY) === "1";
     let editModePaused = false;
     let activeEditContext = null;
-    let badgeClickCount = 0;
 
     function isBmEmail(email) {
       const clean = String(email || "").trim().toLowerCase();
       return Boolean(clean) && KNOWN_BM_EMAILS.includes(clean);
     }
 
-    function extractEmailFromUrl() {
-      const params = new URLSearchParams(window.location.search);
-      let raw = (params.get("email") || params.get("bm") || params.get("user") || "").trim().toLowerCase();
-      if (!raw && window.location.hash) {
-        const h = decodeURIComponent(window.location.hash.replace(/^#/, "")).trim().toLowerCase();
-        if (h.includes("@")) {
-          raw = h.replace(/^(email=|bm=)/, "");
-        } else if (h === "bm" || h === "edit") {
-          bmUnlocked = true;
-          localStorage.setItem(BM_UNLOCK_KEY, "1");
-        }
-      }
-      return raw;
+    // Email dari link khusus BM, mis. ?email=alamat@email.com (dibaca sekali saat halaman dibuka)
+    const linkEmail = (() => {
+      const p = new URLSearchParams(window.location.search);
+      return (p.get("email") || p.get("bm") || "").trim().toLowerCase();
+    })();
+
+    function hasBmSession() {
+      return Boolean(bmSession && bmSession.password && isBmEmail(bmSession.email));
     }
 
-    function getActiveBmEmail() {
-      const rawUrlEmail = extractEmailFromUrl();
-      if (rawUrlEmail) {
-        if (isBmEmail(rawUrlEmail)) {
-          bmUnlocked = true;
-          localStorage.setItem(BM_UNLOCK_KEY, "1");
-          return rawUrlEmail;
-        }
-        return "";
-      }
-      if (bmSession && isBmEmail(bmSession.email)) {
-        return bmSession.email.trim().toLowerCase();
-      }
-      return "";
-    }
-
+    // Tombol edit hanya ada untuk perangkat BM yang sudah masuk, atau yang membuka link khusus BM
     function hasBmEditButton() {
-      return Boolean(getActiveBmEmail() || bmUnlocked);
+      return hasBmSession() || isBmEmail(linkEmail);
     }
 
     function isEditActive() {
-      return Boolean((getActiveBmEmail() || (bmSession && isBmEmail(bmSession.email))) && bmSession && bmSession.password && !editModePaused);
+      return hasBmSession() && !editModePaused;
     }
 
-    // Klik badge BUILDING MANAGEMENT KPDJP 3x untuk membuka form login BM jika sedang tidak pakai query email
-    function handleBadgeClick() {
-      badgeClickCount++;
-      if (badgeClickCount >= 3 || hasBmEditButton()) {
-        bmUnlocked = true;
-        localStorage.setItem(BM_UNLOCK_KEY, "1");
-        updateBMUI();
-        openBMLogin();
-      }
+    function cleanUrl() {
+      history.replaceState(null, "", window.location.pathname);
+    }
+
+    function logoutBM() {
+      bmSession = null;
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      cleanUrl();
+      location.reload();
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      const rawUrlEmail = extractEmailFromUrl();
-      if (rawUrlEmail && !isBmEmail(rawUrlEmail)) {
+      if (linkEmail && !isBmEmail(linkEmail)) {
         bmSession = null;
-        bmUnlocked = false;
         localStorage.removeItem(SESSION_STORAGE_KEY);
-        localStorage.removeItem(BM_UNLOCK_KEY);
-      } else {
-        const activeEmail = getActiveBmEmail();
-        if (activeEmail) {
-          document.getElementById("inputBmEmail").value = activeEmail;
-        } else if (bmSession && isBmEmail(bmSession.email)) {
-          document.getElementById("inputBmEmail").value = bmSession.email;
-        }
       }
+      localStorage.removeItem("kpdjp_bm_unlocked_v1");
+      document.getElementById("inputBmPin").addEventListener("keydown", e => {
+        if (e.key === "Enter") submitBMLogin();
+      });
+      if (hasBmSession()) cleanUrl();
+      else if (isBmEmail(linkEmail)) openBMLogin();
 
       updateBMUI();
 
@@ -1254,7 +1251,12 @@
         return;
       }
       editModePaused = false;
-      const activeEmail = getActiveBmEmail() || (bmSession && bmSession.email) || "";
+      if (hasBmSession()) {
+        updateBMUI();
+        renderCurrentTab();
+        return;
+      }
+      const activeEmail = (bmSession && bmSession.email) || linkEmail;
       document.getElementById("inputBmEmail").value = activeEmail;
       document.getElementById("inputBmPin").value = "";
       document.getElementById("modalLogin").classList.add("open");
@@ -1297,10 +1299,9 @@
         const data = await res.json();
         if (data.status === "success") {
           bmSession = { email, password };
-          bmUnlocked = true;
           editModePaused = false;
+          cleanUrl();
           localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(bmSession));
-          localStorage.setItem(BM_UNLOCK_KEY, "1");
           closeModal("modalLogin");
           updateBMUI();
           renderCurrentTab();
