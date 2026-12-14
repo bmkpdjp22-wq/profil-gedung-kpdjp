@@ -587,6 +587,9 @@
       .tab-bar-row { justify-content: flex-end; }
     }
     @media (max-width: 899px) { .bottom-nav { display: flex; } body { padding-bottom: 86px; } }
+    .x-item { font-size: 12px; background: #f8fafc; border: 1px solid #e8eef5; border-radius: 10px; padding: 7px 9px; margin: 5px 0; white-space: pre-line; }
+    .x-item span { display: block; color: var(--muted); font-size: 10px; font-weight: 600; }
+    .extra-row { display: flex; gap: 6px; }
   </style>
 </head>
 <body>
@@ -950,6 +953,7 @@
               <div class="meta-item"><span>Lift Penumpang / Servis</span><strong>${esc(liftP)} Penumpang • ${esc(liftS)} Servis</strong></div>
               <div class="meta-item"><span>Parkir Mobil / Motor</span><strong>${esc(pMobil)} Mobil • ${esc(pMotor)} Motor</strong></div>
             </div>
+            ${extraHtml("profil_row", idx)}
             ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("profil_row", idx, "✏️ Edit Gedung")}</div>` : ""}
           </div>
         `;
@@ -979,7 +983,8 @@
                   ${kontak ? `<span>☎️ ${esc(kontak)}</span>` : ""}
                 </div>
               </div>
-              ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("profil_extra", idx)}</div>` : ""}
+              ${extraHtml("profil_extra", idx)}
+            ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("profil_extra", idx)}</div>` : ""}
             </div>
           `;
         });
@@ -1029,6 +1034,7 @@
                 <span>🔐 ${esc(akses || "-")}</span>
               </div>
             </div>
+            ${extraHtml("lantai_row", idx)}
             <div class="dir-footer">
               ${extHtml}
               ${editBtnHtml("lantai_row", idx)}
@@ -1072,6 +1078,7 @@
                 ${ket ? `<span>ℹ️ ${esc(ket)}</span>` : ""}
               </div>
             </div>
+            ${extraHtml("fasilitas_row", idx)}
             ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("fasilitas_row", idx)}</div>` : ""}
           </div>
         `;
@@ -1112,6 +1119,7 @@
                 <span>🕒 ${esc(jam)}</span>
               </div>
             </div>
+            ${extraHtml("kontak_row", idx)}
             <div class="dir-footer">
               ${badgeHtml}
               ${editBtnHtml("kontak_row", idx)}
@@ -1160,6 +1168,7 @@
                 ${ket ? `<span>ℹ️ ${esc(ket)}</span>` : ""}
               </div>
             </div>
+            ${extraHtml("k3_row", idx)}
             ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("k3_row", idx)}</div>` : ""}
           </div>
         `;
@@ -1188,7 +1197,8 @@
                   <span>🕒 Inspeksi: ${esc(inspeksi)} ${ket ? `• ${esc(ket)}` : ""}</span>
                 </div>
               </div>
-              ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("k3_extra", idx)}</div>` : ""}
+              ${extraHtml("k3_extra", idx)}
+            ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("k3_extra", idx)}</div>` : ""}
             </div>
           `;
         });
@@ -1235,6 +1245,7 @@
               <div class="dir-title">${esc(title)}</div>
               <div class="dir-purpose">${esc(body)}</div>
             </div>
+            ${extraHtml(m.key, m.idx)}
             ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml(m.key, m.idx)}</div>` : ""}
           </div>
         `;
@@ -1351,6 +1362,36 @@
       }
     }
 
+    function nomorKolom(sec, kata, cadangan) {
+      const map = (sec && sec.colMap) || {};
+      for (const k of kata) {
+        const h = map[k] !== undefined ? k : Object.keys(map).find(x => x.includes(k));
+        if (h !== undefined) return map[h];
+      }
+      return cadangan;
+    }
+    function kunciExtra(sectionKey, item, section) {
+      const menu = currentTab === "lift" && sectionKey === "profil_row" ? "lift" : sectionKey;
+      return `extra|${menu}|${item.sheetName || section.sheetName}|${item.rowIndex}`;
+    }
+    function bacaExtra(kunci) {
+      try { return JSON.parse(teksWeb[kunci] || "[]"); } catch (_) { return []; }
+    }
+    function extraHtml(sectionKey, idx) {
+      const t = getTargetRecord(sectionKey, idx);
+      if (!t || !t.item) return "";
+      return bacaExtra(kunciExtra(sectionKey, t.item, t.section))
+        .map(x => `<div class="x-item"><span>${esc(x[0])}</span><strong>${esc(x[1] || "-")}</strong></div>`).join("");
+    }
+    function tambahKolom(label = "", nilai = "") {
+      const div = document.createElement("div");
+      div.className = "extra-row form-group";
+      div.innerHTML = `<input class="x-label" placeholder="Nama kolom, mis. Merek" value="${esc(label)}">
+        <input class="x-nilai" placeholder="Isi" value="${esc(nilai)}">
+        <button type="button" class="btn btn-secondary" aria-label="Hapus kolom" onclick="this.parentNode.remove()">✕</button>`;
+      document.getElementById("extraFields").appendChild(div);
+    }
+
     function getTargetRecord(sectionKey, idx) {
       if (!db) return null;
       if (sectionKey === "profil_row") return { section: db.profil, item: db.profil.rows[idx] };
@@ -1386,7 +1427,11 @@
       const formWrap = document.getElementById("editFormFields");
       let fieldsHtml = "";
 
-      for (let c = 1; c < cells.length; c++) {
+      let kolom = cells.map((_, c) => c).slice(1);
+      if (currentTab === "lift" && sectionKey === "profil_row") {
+        kolom = [nomorKolom(section, ["lift penumpang", "penumpang"], 5), nomorKolom(section, ["lift servis", "servis"], 6)];
+      }
+      for (const c of kolom) {
         const label = headers[c] || `Kolom ${c + 1}`;
         const val = cells[c] || "";
         const useTextarea = String(val).length > 55 || /catatan|keterangan|peruntukan|prosedur|deskripsi|langkah/i.test(label);
@@ -1401,7 +1446,11 @@
         `;
       }
 
-      formWrap.innerHTML = fieldsHtml;
+      activeEditContext.extraKey = kunciExtra(sectionKey, item, section);
+      activeEditContext.extraAwal = bacaExtra(activeEditContext.extraKey);
+      formWrap.innerHTML = fieldsHtml + `<div id="extraFields"></div>
+        <button type="button" class="btn btn-secondary" onclick="tambahKolom()">+ Tambah kolom isian</button>`;
+      activeEditContext.extraAwal.forEach(x => tambahKolom(x[0], x[1]));
       document.getElementById("modalEdit").classList.add("open");
     }
 
@@ -1420,6 +1469,31 @@
 
       btn.disabled = true;
       btn.textContent = "Menyimpan...";
+
+      // Kolom tambahan disimpan di tab "Teks Web"
+      const extra = [...document.querySelectorAll("#extraFields .extra-row")]
+        .map(r => [r.querySelector(".x-label").value.trim(), r.querySelector(".x-nilai").value.trim()])
+        .filter(x => x[0]);
+      if (JSON.stringify(extra) !== JSON.stringify(activeEditContext.extraAwal)) {
+        const nilai = extra.length ? JSON.stringify(extra) : "";
+        let ok = false;
+        try {
+          if (nilai.length <= 2000) {
+            const d = await kirimTeks({ action: "save_teks", email: bmSession.email, password: bmSession.password, kunci: activeEditContext.extraKey, nilai });
+            if (d.status === "success" && d.teks) {
+              teksWeb = d.teks;
+              localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
+              ok = true;
+            }
+          }
+        } catch (_) {}
+        if (!ok) {
+          showToast(nilai.length > 2000 ? "Isian tambahan terlalu panjang." : "Kolom tambahan belum tersimpan. Cek kode tambahan Apps Script.");
+          btn.disabled = false;
+          btn.textContent = "💾 Simpan ke Sheet";
+          return;
+        }
+      }
 
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
@@ -1502,6 +1576,7 @@
         if (data.status === "success" && data.teks) {
           teksWeb = data.teks;
           localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
+          renderCurrentTab();
           terapkanTeks();
         }
       } catch (_) {}
@@ -1601,7 +1676,7 @@
           <div class="meta-list">
             <div class="meta-item"><span>Lift Penumpang</span><strong>${esc(getField(sec, c, ["lift penumpang", "penumpang"], 5) || "-")}</strong></div>
             <div class="meta-item"><span>Lift Servis</span><strong>${esc(getField(sec, c, ["lift servis", "servis"], 6) || "-")}</strong></div>
-          </div>${editBtnHtml("profil_row", idx)}</div>`;
+          </div>${extraHtml("profil_row", idx)}${editBtnHtml("profil_row", idx)}</div>`;
       });
       container.innerHTML = html + `</div>`;
     }
