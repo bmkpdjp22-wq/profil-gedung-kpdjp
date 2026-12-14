@@ -760,7 +760,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwcaHqvekqDZY2zNCSP1akmZ3JL6zCb_SJ3uiZSDvEqewhiT_1gd6K4NfKL5xIvDQuu/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyQDTWZI2M9vfAmy9SlPhcykgOogS43APWO0H0ElqvGuQ3z5ndnr9R5tZKY8wUvXoXAvQ/exec";
     const TEKS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_6wH67u4TUbBaq2etvgvxD3LYxlIy7Gg-jyKB0oB1FKuMdJNcj_8saBqQ8eiCwsavcA/exec";
     const CACHE_STORAGE_KEY = "kpdjp_buku_saku_cache_v2";
     const SESSION_STORAGE_KEY = "kpdjp_bm_session_v1";
@@ -1187,8 +1187,8 @@
           <div class="card" style="margin-bottom:14px;">
             <div class="card-title">Kelistrikan & Genset — ${esc(namaGedung)}</div>
             <div class="item-desc" style="margin-top:6px;">${kelistrikanSheet ? esc(kelistrikanSheet) : `<span class="empty-hint">Data kapasitas listrik / genset dapat ditambahkan lewat Edit Gedung (+ Tambah kolom isian) atau kolom sheet</span>`}</div>
-            ${extraHtml("profil_row", bldgIdx)}
-            ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("profil_row", bldgIdx, "✏️ Edit / Tambah Data")}</div>` : ""}
+            ${bldgIdx >= 0 ? extraHtml("profil_row", bldgIdx) : ""}
+            ${bldgIdx >= 0 && isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("profil_row", bldgIdx, "✏️ Edit / Tambah Data")}</div>` : ""}
           </div>
         `;
         if (extraProfil.length) {
@@ -2123,4 +2123,3 @@
   </script>
 </body>
 </html>
-```[cite: 1, 3, 4]
