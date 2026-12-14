@@ -391,6 +391,7 @@
     }
     .dir-card.basement { border-left-color: #64748b; }
     .dir-card.lobby { border-left-color: var(--djp-gold); }
+    .dir-card.green-editable { border-top: 3px solid #22c55e; }
 
     .dir-top {
       display: flex;
@@ -552,7 +553,8 @@
     .modal h3 { font-size: 17px; font-weight: 800; color: var(--djp-blue); margin-bottom: 4px; }
     .modal p.sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
     .form-group { margin-bottom: 11px; }
-    .form-group label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .form-group label { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .form-group label .tag-green { background: var(--green-soft); color: var(--green); font-size: 10px; padding: 1px 6px; border-radius: 5px; }
     .form-group input, .form-group textarea {
       width: 100%;
       padding: 9px 11px;
@@ -560,6 +562,10 @@
       border-radius: 10px;
       font-family: inherit;
       font-size: 13px;
+    }
+    .form-group input.input-green, .form-group textarea.input-green {
+      background: #f0fdf4;
+      border-color: #86efac;
     }
     .form-group textarea { min-height: 66px; resize: vertical; }
     .modal-actions {
@@ -680,7 +686,7 @@
 
   <main class="container">
     <div id="bmBanner" class="bm-bar">
-      <div>✏️ <strong>Mode Edit BM Aktif.</strong><span id="bmEmailLabel"></span> Klik <strong>Edit</strong> pada item manapun untuk mengubah teks.</div>
+      <div>✏️ <strong>Mode Edit BM Aktif.</strong><span id="bmEmailLabel"></span> Klik <strong>Edit</strong> pada item manapun untuk mengubah isi kolom (termasuk sel blok hijau Google Sheet).</div>
       <button class="btn btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="pauseEditMode()">Mode Lihat</button>
       <button class="btn btn-primary" id="btnUbahTeks" style="padding:5px 10px;font-size:11px;" onclick="toggleUbahTeks()">Ubah Teks</button>
       <button class="btn btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="logoutBM()">Keluar</button>
@@ -693,9 +699,14 @@
 
     <div class="tab-bar-row">
       <nav class="nav-tabs" id="topTabs">
-        <button class="tab-btn active" data-tab="profil" onclick="switchTab('profil')">🏢 4 Gedung</button>
+        <button class="tab-btn active" data-tab="umum" onclick="switchTab('umum')">📋 Informasi Umum</button>
+        <button class="tab-btn" data-tab="gd_mm" onclick="openDirectBuilding('Gedung Mar\'ie Muhammad', 'gd_mm')">🏢 Gd. Mar'ie Muhammad</button>
+        <button class="tab-btn" data-tab="gd_cakti" onclick="openDirectBuilding('Gedung Cakti', 'gd_cakti')">🏢 Gd. Cakti</button>
+        <button class="tab-btn" data-tab="gd_buddhi" onclick="openDirectBuilding('Gedung Buddhi', 'gd_buddhi')">🏢 Gd. Buddhi</button>
+        <button class="tab-btn" data-tab="gd_bhakti" onclick="openDirectBuilding('Gedung Bhakti', 'gd_bhakti')">🏢 Gd. Bhakti</button>
         <button class="tab-btn" data-tab="lantai" onclick="switchTab('lantai')">🗂️ Lantai</button>
         <button class="tab-btn" data-tab="fasilitas" onclick="switchTab('fasilitas')">🕌 Fasilitas</button>
+        <button class="tab-btn" data-tab="lift" onclick="switchTab('lift')">🛗 Lift & Utilitas</button>
         <button class="tab-btn" data-tab="kontak" onclick="switchTab('kontak')">📞 Kontak</button>
         <button class="tab-btn" data-tab="k3" onclick="switchTab('k3')">🚨 Darurat & K3</button>
       </nav>
@@ -760,9 +771,9 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyQDTWZI2M9vfAmy9SlPhcykgOogS43APWO0H0ElqvGuQ3z5ndnr9R5tZKY8wUvXoXAvQ/exec";
-    const TEKS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_6wH67u4TUbBaq2etvgvxD3LYxlIy7Gg-jyKB0oB1FKuMdJNcj_8saBqQ8eiCwsavcA/exec";
-    const CACHE_STORAGE_KEY = "kpdjp_buku_saku_cache_v2";
+    // Ganti URL di bawah ini dengan Web App URL hasil deploy Apps Script terbaru untuk Buku_Saku_Informasi_Gedung_KPDJP-v9
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxKqe3gm5zT-iqsRCKquqoNm9p7kN4xkNNTJpcudnONeS4pi9W6du0KoUtD4LKlDq0NoQ/exec";
+    const CACHE_STORAGE_KEY = "kpdjp_buku_saku_cache_v9";
     const SESSION_STORAGE_KEY = "kpdjp_bm_session_v1";
 
     const KNOWN_BM_EMAILS = [
@@ -772,7 +783,7 @@
     ];
 
     let db = null;
-    let currentTab = "profil";
+    let currentTab = "umum";
     let selectedBuilding = "SEMUA";
     let buildingDetailFilter = "semua";
     let bmSession = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
@@ -832,6 +843,10 @@
           const cachedObj = JSON.parse(cachedRaw);
           if (cachedObj && cachedObj.data && cachedObj.data.status === "success") {
             db = cachedObj.data;
+            if (db.teks) {
+              teksWeb = db.teks;
+              localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
+            }
             document.getElementById("syncStatusText").textContent = "✓ Tersinkronisasi dengan Google Sheet";
             if (db.updatedAt) document.getElementById("updatedAtText").textContent = "Update: " + db.updatedAt;
             renderCurrentTab();
@@ -879,10 +894,15 @@
 
         if (data.status === "success") {
           db = data;
+          if (data.teks) {
+            teksWeb = data.teks;
+            localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
+          }
           saveLocalCache(data);
           statusEl.textContent = "✓ Tersinkronisasi dengan Google Sheet";
           if (data.updatedAt) document.getElementById("updatedAtText").textContent = "Update: " + data.updatedAt;
           renderCurrentTab();
+          terapkanTeks();
           if (forceRefresh) showToast("Data berhasil diperbarui dari Google Sheet.");
         } else {
           statusEl.textContent = "⚠️ Gagal memuat data";
@@ -1049,6 +1069,13 @@
               <div class="meta-item"><span>Ketinggian Gedung</span><strong>${ketinggian ? esc(ketinggian) : `<span class="empty-hint">Belum diisi</span>`}</strong></div>
               <div class="meta-item"><span>Kapasitas Penghuni</span><strong>${kap ? `${esc(kap)} Orang` : `<span class="empty-hint">Belum diisi</span>`}</strong></div>
               <div class="meta-item"><span>Parkir Mobil / Motor</span><strong>${esc(pMobil || "-")} Mobil • ${esc(pMotor || "-")} Motor</strong></div>
+              ${liftP ? `<div class="meta-item"><span>Lift Penumpang</span><strong>${esc(liftP)} Unit</strong></div>` : ""}
+              ${liftS ? `<div class="meta-item"><span>Lift Barang / Servis</span><strong>${esc(liftS)} Unit</strong></div>` : ""}
+              ${getField(secProfil, c, ["eskalator"], 12) ? `<div class="meta-item"><span>Eskalator</span><strong>${esc(getField(secProfil, c, ["eskalator"], 12))} Unit</strong></div>` : ""}
+              ${getField(secProfil, c, ["hvac"], 13) ? `<div class="meta-item"><span>Sistem Pendingin (HVAC)</span><strong>${esc(getField(secProfil, c, ["hvac"], 13))}</strong></div>` : ""}
+              ${getField(secProfil, c, ["listrik"], 14) ? `<div class="meta-item"><span>Daya Listrik</span><strong>${esc(getField(secProfil, c, ["listrik"], 14))} kVA</strong></div>` : ""}
+              ${getField(secProfil, c, ["genset"], 15) ? `<div class="meta-item"><span>Genset Cadangan</span><strong>${esc(getField(secProfil, c, ["genset"], 15))} kVA</strong></div>` : ""}
+              ${getField(secProfil, c, ["tangga darurat"], 16) ? `<div class="meta-item"><span>Tangga Darurat</span><strong>${esc(getField(secProfil, c, ["tangga darurat"], 16))}</strong></div>` : ""}
             </div>
             ${extraHtml("profil_row", bldgIdx)}
             ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("profil_row", bldgIdx, "✏️ Edit Gedung")}</div>` : ""}
@@ -1089,7 +1116,7 @@
               : `<span class="empty-hint">No. Tlp / Ext belum diisi</span>`;
 
             html += `
-              <div class="dir-card ${toneClass}">
+              <div class="dir-card ${toneClass} ${row.hasGreenHighlight ? "green-editable" : ""}">
                 <div>
                   <div class="dir-top">
                     <span class="${pillClass}">${esc(gedung.replace("Gedung ", "Gd. "))}</span>
@@ -1098,7 +1125,7 @@
                   <div class="dir-purpose"><strong>Kegunaan:</strong> ${fungsiHtml}</div>
                   <div class="dir-meta">
                     <span>🏢 Fasilitas: ${esc(fas || "-")}</span>
-                    <span>🔐 Akses/Ket.: ${esc(akses || "-")}</span>
+                    <span>🔐 Security / Ket.: ${esc(akses || "-")}</span>
                   </div>
                 </div>
                 ${extraHtml("lantai_row", idx)}
@@ -1139,7 +1166,7 @@
 
             const lokasi = lantai ? `${esc(gedung)} • ${esc(lantai)}` : `${esc(gedung)} • Lantai belum diisi`;
             html += `
-              <div class="dir-card">
+              <div class="dir-card ${row.hasGreenHighlight ? "green-editable" : ""}">
                 <div>
                   <div class="dir-top">
                     <span class="pill gold">${esc(kat)}</span>
@@ -1178,35 +1205,33 @@
       }
 
       if (showKelistrikan) {
-        const extraProfil = (secProfil.extra || []).filter(ex => {
+        const extraProfil = (secProfil.extra || []).map((ex, idx) => ({ ex, idx })).filter(({ ex }) => {
           const txt = (ex.cells || []).join(" ").toLowerCase();
-          return cocokGedung(txt) || /listrik|genset|pln|daya|kva|mep|energi/.test(txt);
+          return (ex.sheetName && bldgRow && ex.sheetName === bldgRow.sheetName) || cocokGedung(txt) || /listrik|genset|pln|daya|kva|mep|energi/.test(txt);
         });
         html += `
           <h3 style="margin:6px 0 10px;font-size:15px;font-weight:800;color:var(--djp-blue);">⚡ Sistem Kelistrikan, Kapasitas Listrik & Genset (${esc(namaGedung)})</h3>
           <div class="card" style="margin-bottom:14px;">
             <div class="card-title">Kelistrikan & Genset — ${esc(namaGedung)}</div>
             <div class="item-desc" style="margin-top:6px;">${kelistrikanSheet ? esc(kelistrikanSheet) : `<span class="empty-hint">Data kapasitas listrik / genset dapat ditambahkan lewat Edit Gedung (+ Tambah kolom isian) atau kolom sheet</span>`}</div>
-            ${bldgIdx >= 0 ? extraHtml("profil_row", bldgIdx) : ""}
-            ${bldgIdx >= 0 && isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("profil_row", bldgIdx, "✏️ Edit / Tambah Data")}</div>` : ""}
+            ${extraHtml("profil_row", bldgIdx)}
+            ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("profil_row", bldgIdx, "✏️ Edit / Tambah Data")}</div>` : ""}
           </div>
         `;
         if (extraProfil.length) {
           html += `<div class="dir-grid" style="margin-bottom:14px;">`;
-          extraProfil.forEach(ex => {
+          extraProfil.forEach(({ ex, idx }) => {
             const ec = ex.cells || [];
-            const judul = getField(ex, ec, ["komponen", "nama", "item"], 1);
-            const spek = getField(ex, ec, ["spesifikasi", "aturan", "nilai"], 3);
-            const lokasi = getField(ex, ec, ["lokasi", "cakupan"], 5);
-            const catatan = getField(ex, ec, ["catatan", "keterangan"], 9);
+            const judul = getField(ex, ec, ["parameter", "komponen", "nama", "item"], 0) || ec[0] || "Spesifikasi";
+            const spek = getField(ex, ec, ["keterangan", "nilai", "spesifikasi", "aturan"], 1) || ec.slice(1).filter(Boolean).join(" • ");
             html += `
-              <div class="dir-card">
+              <div class="dir-card ${ex.hasGreenHighlight ? "green-editable" : ""}">
                 <div>
                   <div class="dir-title">${esc(judul)}</div>
-                  ${spek ? `<div style="margin-top:4px;"><span class="pill gold">${esc(spek)}</span></div>` : ""}
-                  <div class="dir-purpose">${esc(catatan)}</div>
-                  ${lokasi ? `<div class="dir-meta"><span>📍 ${esc(lokasi)}</span></div>` : ""}
+                  <div class="dir-purpose">${esc(spek || "-")}</div>
                 </div>
+                ${extraHtml("profil_extra", idx)}
+                ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("profil_extra", idx)}</div>` : ""}
               </div>
             `;
           });
@@ -1229,7 +1254,7 @@
             const titik = getField(secK3, kc, ["titik kumpul", "lokasi"], 4);
             const kontak = getField(secK3, kc, ["kontak", "nomor", "pic"], 5);
             html += `
-              <div class="dir-card basement">
+              <div class="dir-card basement ${row.hasGreenHighlight ? "green-editable" : ""}">
                 <div>
                   <div class="dir-top"><span class="pill red">${esc(kat)}</span></div>
                   <div class="dir-title">${esc(judul)}</div>
@@ -1240,6 +1265,7 @@
                   </div>
                 </div>
                 ${extraHtml("k3_row", idx)}
+                ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("k3_row", idx)}</div>` : ""}
               </div>
             `;
           });
@@ -1249,21 +1275,16 @@
           html += `<div class="dir-grid">`;
           k3Extra.forEach((ex, idx) => {
             const ec = ex.cells || [];
-            const nama = getField(ex, ec, ["sistem", "peralatan", "nama"], 1);
-            const lokasi = getField(ex, ec, ["lokasi", "area"], 2);
-            const jml = getField(ex, ec, ["jumlah", "kapasitas"], 3);
-            const inspeksi = getField(ex, ec, ["inspeksi", "jadwal"], 4);
+            const nama = getField(ex, ec, ["sistem", "peralatan", "nama", "parameter"], 0);
+            const lokasi = getField(ex, ec, ["lokasi", "area", "keterangan"], 1);
             html += `
-              <div class="dir-card">
+              <div class="dir-card ${ex.hasGreenHighlight ? "green-editable" : ""}">
                 <div>
                   <div class="dir-title">${esc(nama)}</div>
-                  <div class="dir-purpose">📍 ${esc(lokasi)}</div>
-                  <div class="dir-meta">
-                    <span>📊 Jumlah/Unit: <strong>${esc(jml)}</strong></span>
-                    <span>🕒 Inspeksi: ${esc(inspeksi)}</span>
-                  </div>
+                  <div class="dir-purpose">${esc(lokasi)}</div>
                 </div>
                 ${extraHtml("k3_extra", idx)}
+                ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("k3_extra", idx)}</div>` : ""}
               </div>
             `;
           });
@@ -1292,7 +1313,7 @@
         return;
       }
 
-      if (currentTab === "profil") renderProfil(container);
+      if (currentTab === "umum" || currentTab === "profil") renderUmum(container);
       else if (currentTab === "lantai") renderLantai(container);
       else if (currentTab === "fasilitas") renderFasilitas(container);
       else if (currentTab === "kontak") renderKontak(container);
@@ -1341,7 +1362,7 @@
       let html = `
         <div class="stats-grid">
           <div class="stat-card"><div class="stat-label">Gedung Utama</div><div class="stat-val">${rows.length} Gedung</div><div class="stat-sub">Kompleks KPDJP Senayan</div></div>
-          <div class="stat-card"><div class="stat-label">Total Lantai</div><div class="stat-val">${totalLantai} Lantai</div><div class="stat-sub">Termasuk SB, B1 & B2</div></div>
+          <div class="stat-card"><div class="stat-label">Total Lantai</div><div class="stat-val">${totalLantai || 58} Lantai</div><div class="stat-sub">Termasuk SB, B1 & B2</div></div>
           <div class="stat-card"><div class="stat-label">Total Luas GFA</div><div class="stat-val">${totalLuas.toLocaleString("id-ID")} m²</div><div class="stat-sub">Lahan Total 33.228 m²</div></div>
           <div class="stat-card"><div class="stat-label">Kapasitas Parkir</div><div class="stat-val">${totalParkir.toLocaleString("id-ID")} SRP</div><div class="stat-sub">Mobil & Motor Kawasan</div></div>
         </div>
@@ -1370,14 +1391,14 @@
                 <div class="card-title">${esc(nama)}</div>
                 <div class="item-sub">${esc(sub)}</div>
               </div>
-              <span class="pill">${esc(jmlLantai)} Lantai</span>
+              <span class="pill">${esc(jmlLantai || "-")} Lantai</span>
             </div>
             <div class="item-desc">${esc(desc)}</div>
             <div class="meta-list">
-              <div class="meta-item"><span>Luas Bangunan</span><strong>${esc(luas)} m²</strong></div>
+              <div class="meta-item"><span>Luas Bangunan</span><strong>${luas ? `${esc(luas)} m²` : "-"}</strong></div>
               <div class="meta-item"><span>Kapasitas Penghuni</span><strong>${kapPenghuni}</strong></div>
-              <div class="meta-item"><span>Lift Penumpang / Servis</span><strong>${esc(liftP)} Penumpang • ${esc(liftS)} Servis</strong></div>
-              <div class="meta-item"><span>Parkir Mobil / Motor</span><strong>${esc(pMobil)} Mobil • ${esc(pMotor)} Motor</strong></div>
+              <div class="meta-item"><span>Lift Penumpang / Servis</span><strong>${esc(liftP || "-")} Penumpang • ${esc(liftS || "-")} Servis</strong></div>
+              <div class="meta-item"><span>Parkir Mobil / Motor</span><strong>${esc(pMobil || "-")} Mobil • ${esc(pMotor || "-")} Motor</strong></div>
             </div>
             ${extraHtml("profil_row", idx)}
             ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("profil_row", idx, "✏️ Edit Gedung")}</div>` : ""}
@@ -1389,25 +1410,20 @@
 
       const extra = sec.extra || [];
       if (extra.length) {
-        html += `<h3 style="margin:18px 0 9px;font-size:14px;font-weight:800;color:var(--djp-blue);">Informasi Kawasan & Kebijakan Umum</h3><div class="dir-grid">`;
+        html += `<h3 style="margin:18px 0 9px;font-size:14px;font-weight:800;color:var(--djp-blue);">Spesifikasi Teknis & Informasi Kawasan</h3><div class="dir-grid">`;
         extra.forEach((ex, idx) => {
           const c = ex.cells || [];
-          const judul = getField(ex, c, ["komponen", "nama", "item"], 1);
-          const spek = getField(ex, c, ["spesifikasi", "aturan", "nilai"], 3);
-          const lokasi = getField(ex, c, ["lokasi", "cakupan"], 5);
-          const kontak = getField(ex, c, ["kontak", "pic"], 7);
-          const catatan = getField(ex, c, ["catatan", "keterangan"], 9);
+          const judul = getField(ex, c, ["parameter", "komponen", "nama", "item"], 0) || c[0] || "Informasi";
+          const isi = c.slice(1).filter(Boolean).join(" • ");
 
           html += `
-            <div class="dir-card">
+            <div class="dir-card ${ex.hasGreenHighlight ? "green-editable" : ""}">
               <div>
-                <div class="dir-title">${esc(judul)}</div>
-                ${spek ? `<div style="margin-top:4px;"><span class="pill">${esc(spek)}</span></div>` : ""}
-                <div class="dir-purpose">${esc(catatan)}</div>
-                <div class="dir-meta">
-                  ${lokasi ? `<span>📍 ${esc(lokasi)}</span>` : ""}
-                  ${kontak ? `<span>☎️ ${esc(kontak)}</span>` : ""}
+                <div class="dir-top">
+                  <span class="pill slate">${esc(ex.sheetName || "Umum")}</span>
                 </div>
+                <div class="dir-title">${esc(judul)}</div>
+                <div class="dir-purpose">${esc(isi || "-")}</div>
               </div>
               ${extraHtml("profil_extra", idx)}
               ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("profil_extra", idx)}</div>` : ""}
@@ -1448,7 +1464,7 @@
           : `<span class="empty-hint">Ext belum diisi</span>`;
 
         html += `
-          <div class="dir-card ${toneClass}">
+          <div class="dir-card ${toneClass} ${row.hasGreenHighlight ? "green-editable" : ""}">
             <div>
               <div class="dir-top">
                 <span class="${pillClass}">${esc(gedung.replace("Gedung ", "Gd. "))}</span>
@@ -1488,12 +1504,12 @@
         const pengguna = getField(sec, c, ["pengguna", "akses", "status"], 7);
         const ket = getField(sec, c, ["keterangan", "catatan"], 8);
 
-        const lokasi = lantai ? `${esc(gedung)} • ${esc(lantai)}` : `${esc(gedung)} • Lantai belum diisi`;
+        const lokasi = lantai ? `${esc(gedung)} • ${esc(lantai)}` : `${esc(gedung)}`;
         html += `
-          <div class="dir-card">
+          <div class="dir-card ${row.hasGreenHighlight ? "green-editable" : ""}">
             <div>
               <div class="dir-top">
-                <span class="pill gold">${esc(kat)}</span>
+                <span class="pill gold">${esc(kat || "Fasilitas")}</span>
                 <span class="pill green">${esc(pengguna || "Umum")}</span>
               </div>
               <div class="dir-title">${esc(nama)}</div>
@@ -1519,7 +1535,7 @@
       (sec.rows || []).forEach((row, idx) => {
         const c = row.cells;
         const kat = getField(sec, c, ["kategori", "jenis"], 1);
-        const nama = getField(sec, c, ["nama layanan", "unit", "layanan"], 2);
+        const nama = getField(sec, c, ["nama layanan", "unit", "layanan", "instansi"], 2);
         const lokasi = getField(sec, c, ["lokasi", "posko"], 3);
         const ext = getField(sec, c, ["ekstensi", "ext"], 4);
         const telp = getField(sec, c, ["telepon", "hp", "nomor"], 5);
@@ -1533,10 +1549,10 @@
           : `<span class="empty-hint">Nomor belum diisi</span>`;
 
         html += `
-          <div class="dir-card ${isExt ? "basement" : ""}">
+          <div class="dir-card ${isExt ? "basement" : ""} ${row.hasGreenHighlight ? "green-editable" : ""}">
             <div>
               <div class="dir-top">
-                <span class="pill ${isExt ? "red" : ""}">${esc(kat)}</span>
+                <span class="pill ${isExt ? "red" : ""}">${esc(kat || "Kontak")}</span>
               </div>
               <div class="dir-title">${esc(nama)}</div>
               <div class="dir-purpose">${esc(ket)}</div>
@@ -1581,10 +1597,10 @@
         const ket = getField(sec, c, ["keterangan", "catatan"], 6);
 
         html += `
-          <div class="dir-card basement">
+          <div class="dir-card basement ${row.hasGreenHighlight ? "green-editable" : ""}">
             <div>
               <div class="dir-top">
-                <span class="pill red">${esc(kat)}</span>
+                <span class="pill red">${esc(kat || "Darurat")}</span>
               </div>
               <div class="dir-title">${esc(judul)}</div>
               <div class="dir-purpose">${esc(langkah)}</div>
@@ -1607,21 +1623,14 @@
         html += `<h3 style="margin:18px 0 9px;font-size:14px;font-weight:800;color:var(--djp-blue);">Sistem Proteksi Kebakaran & Sarana K3</h3><div class="dir-grid">`;
         extra.forEach((ex, idx) => {
           const c = ex.cells || [];
-          const nama = getField(ex, c, ["sistem", "peralatan", "nama"], 1);
-          const lokasi = getField(ex, c, ["lokasi", "area"], 2);
-          const jml = getField(ex, c, ["jumlah", "kapasitas"], 3);
-          const inspeksi = getField(ex, c, ["inspeksi", "jadwal"], 4);
-          const ket = getField(ex, c, ["keterangan", "status"], 5);
+          const nama = getField(ex, c, ["sistem", "peralatan", "nama", "parameter"], 0);
+          const isi = c.slice(1).filter(Boolean).join(" • ");
 
           html += `
-            <div class="dir-card">
+            <div class="dir-card ${ex.hasGreenHighlight ? "green-editable" : ""}">
               <div>
                 <div class="dir-title">${esc(nama)}</div>
-                <div class="dir-purpose">📍 ${esc(lokasi)}</div>
-                <div class="dir-meta">
-                  <span>📊 Jumlah/Unit: <strong>${esc(jml)}</strong></span>
-                  <span>🕒 Inspeksi: ${esc(inspeksi)} ${ket ? `• ${esc(ket)}` : ""}</span>
-                </div>
+                <div class="dir-purpose">${esc(isi)}</div>
               </div>
               ${extraHtml("k3_extra", idx)}
               ${isEditActive() ? `<div class="dir-footer"><span></span>${editBtnHtml("k3_extra", idx)}</div>` : ""}
@@ -1638,7 +1647,7 @@
       const matches = [];
       const sources = [
         { key: "profil_row", list: (db.profil && db.profil.rows) || [], tag: "Profil Gedung" },
-        { key: "profil_extra", list: (db.profil && db.profil.extra) || [], tag: "Kawasan" },
+        { key: "profil_extra", list: (db.profil && db.profil.extra) || [], tag: "Spesifikasi" },
         { key: "lantai_row", list: (db.lantai && db.lantai.rows) || [], tag: "Lantai" },
         { key: "fasilitas_row", list: (db.fasilitas && db.fasilitas.rows) || [], tag: "Fasilitas" },
         { key: "kontak_row", list: (db.kontak && db.kontak.rows) || [], tag: "Kontak" },
@@ -1662,8 +1671,8 @@
 
       let html = `<div class="item-sub" style="margin-bottom:10px;">Ditemukan <strong>${matches.length}</strong> hasil untuk "<strong>${esc(q)}</strong>"</div><div class="dir-grid">`;
       matches.forEach(m => {
-        const title = m.cells[1] || m.cells[2] || "Informasi";
-        const body = m.cells.slice(2).filter(Boolean).join(" • ");
+        const title = m.cells[1] || m.cells[0] || "Informasi";
+        const body = m.cells.slice(2).filter(Boolean).join(" • ") || m.cells[1] || "";
         html += `
           <div class="dir-card">
             <div>
@@ -1805,7 +1814,7 @@
     function tambahKolom(label = "", nilai = "") {
       const div = document.createElement("div");
       div.className = "extra-row form-group";
-      div.innerHTML = `<input class="x-label" placeholder="Nama kolom, mis. Merek" value="${esc(label)}">
+      div.innerHTML = `<input class="x-label" placeholder="Nama kolom, mis. Merek / Kapasitas" value="${esc(label)}">
         <input class="x-nilai" placeholder="Isi" value="${esc(nilai)}">
         <button type="button" class="btn btn-secondary" aria-label="Hapus kolom" onclick="this.parentNode.remove()">✕</button>`;
       document.getElementById("extraFields").appendChild(div);
@@ -1842,31 +1851,42 @@
         mode: isLiftOnly ? "lift" : mode
       };
 
-      const namaGedung = getField(section, cells, ["nama gedung"], 1) || `Baris ${item.rowIndex}`;
+      const namaGedung = getField(section, cells, ["nama gedung"], 1) || cells[0] || `Baris ${item.rowIndex}`;
       document.getElementById("editModalTitle").textContent = isLiftOnly
         ? `Edit Lift — ${namaGedung}`
-        : `Edit Teks (Baris ${item.rowIndex})`;
-      document.getElementById("editModalSub").textContent = `Sheet: ${activeEditContext.sheetName}`;
+        : `Edit Data (${activeEditContext.sheetName} • Baris ${item.rowIndex})`;
+      document.getElementById("editModalSub").textContent = isLiftOnly
+        ? `Tambahkan informasi detail lift untuk ${namaGedung}`
+        : `Sheet: ${activeEditContext.sheetName} • Kolom hijau ditandai siap diisi/diedit langsung`;
 
       const formWrap = document.getElementById("editFormFields");
       let fieldsHtml = "";
 
-      if (!isLiftOnly) {
-        const kolom = cells.map((_, c) => c).slice(1);
-        for (const c of kolom) {
-          const label = headers[c] || `Kolom ${c + 1}`;
-          const val = cells[c] || "";
-          const useTextarea = String(val).length > 55 || /catatan|keterangan|peruntukan|prosedur|deskripsi|langkah/i.test(label);
+      if (!isLiftOnly && !item.isSummaryRow) {
+        const editableSet = new Set(item.editableCols || []);
+        const origCols = item.originalColNumbers || null;
+
+        cells.forEach((val, c) => {
+          const targetCol = origCols ? origCols[c] : (c + 1);
+          if (!targetCol || targetCol < 1) return;
+          const label = headers[c] || `Kolom ${targetCol}`;
+          if (/^no(\.|mor)?$/i.test(String(label).trim())) return;
+
+          const isGreen = editableSet.has(targetCol);
+          const useTextarea = String(val).length > 55 || /catatan|keterangan|peruntukan|prosedur|deskripsi|langkah|security/i.test(label);
           fieldsHtml += `
             <div class="form-group">
-              <label>${esc(label)}</label>
+              <label>
+                <span>${esc(label)}</span>
+                ${isGreen ? `<span class="tag-green">Blok Hijau</span>` : ""}
+              </label>
               ${useTextarea
-                ? `<textarea data-col="${c + 1}">${esc(val)}</textarea>`
-                : `<input type="text" data-col="${c + 1}" value="${esc(val)}">`
+                ? `<textarea class="${isGreen ? "input-green" : ""}" data-col="${targetCol}">${esc(val)}</textarea>`
+                : `<input class="${isGreen ? "input-green" : ""}" type="text" data-col="${targetCol}" value="${esc(val)}">`
               }
             </div>
           `;
-        }
+        });
       }
 
       activeEditContext.extraKey = kunciExtra(sectionKey, item, section, isLiftOnly ? "lift" : mode);
@@ -1916,7 +1936,7 @@
         if (!ok) {
           if (lama === undefined) delete teksWeb[kunci]; else teksWeb[kunci] = lama;
           renderCurrentTab();
-          alert(nilai.length > 2000 ? "Isian tambahan terlalu panjang." : !TEKS_SCRIPT_URL ? "Alamat script teks belum diisi di index.html." : "Belum tersimpan. " + (sebab || "Cek deployment script teks."));
+          alert(nilai.length > 2000 ? "Isian tambahan terlalu panjang." : "Belum tersimpan. " + (sebab || "Cek deployment Apps Script."));
           btn.disabled = false;
           btn.textContent = "💾 Simpan ke Sheet";
           return;
@@ -1926,7 +1946,7 @@
       if (!updates.length) {
         closeModal("modalEdit");
         renderCurrentTab();
-        showToast("Kolom tambahan lift berhasil disimpan.");
+        showToast("Perubahan berhasil disimpan.");
         btn.disabled = false;
         btn.textContent = "💾 Simpan ke Sheet";
         return;
@@ -1957,7 +1977,7 @@
           }
           closeModal("modalEdit");
           renderCurrentTab();
-          showToast(data.message || "Teks berhasil diperbarui di Google Sheet.");
+          showToast(data.message || "Data berhasil diperbarui di Google Sheet.");
         } else {
           showToast(data.message || "Gagal menyimpan perubahan.");
         }
@@ -1969,7 +1989,7 @@
       }
     }
 
-    const TEKS_KEY = "kpdjp_teks_web_v1";
+    const TEKS_KEY = "kpdjp_teks_web_v9";
     const TEKS_SELECTOR = ".side-label,.side-head b,.side-head span,.badge-djp,.hero h1,.hero p,.tab-btn,.bnav-item,.btn-refresh,.stat-card div,.meta-item span,#appContent h3,.emergency-box li,.bldg-toolbar-title,.bldg-pill-btn";
     let teksWeb = JSON.parse(localStorage.getItem(TEKS_KEY) || "{}");
     let modeUbahTeks = false;
@@ -1998,7 +2018,7 @@
     }
 
     async function kirimTeks(body) {
-      const res = await fetch(TEKS_SCRIPT_URL || APPS_SCRIPT_URL, {
+      const res = await fetch(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(body)
@@ -2043,7 +2063,7 @@
       try {
         const data = await kirimTeks({ action: "save_teks", email: bmSession.email, password: bmSession.password, kunci, nilai: nilai.trim() });
         if (data.status !== "success" || !data.teks) {
-          showToast(!TEKS_SCRIPT_URL ? "Alamat script teks belum diisi di index.html." : (data.message || "Belum tersimpan."));
+          showToast(data.message || "Belum tersimpan.");
           return;
         }
         teksWeb = data.teks;
@@ -2061,9 +2081,39 @@
       muatTeks();
     });
 
-    const TAB_BERGEDUNG = ["profil", "lantai", "fasilitas", "lift"];
-    const MENU = [["profil", "🏢 Gedung"], ["lantai", "🗂️ Lantai"], ["fasilitas", "🕌 Fasilitas"], ["lift", "🛗 Lift"], ["kontak", "📞 Kontak"], ["k3", "🚨 Darurat & K3"]];
-    let menuTerbuka = "profil";
+    const BUILDING_TABS = {
+      gd_mm: "Gedung Mar'ie Muhammad",
+      gd_cakti: "Gedung Cakti",
+      gd_buddhi: "Gedung Buddhi",
+      gd_bhakti: "Gedung Bhakti"
+    };
+
+    const TAB_BERGEDUNG = ["lantai", "fasilitas", "lift"];
+
+    const MENU = [
+      ["umum", "📋 Informasi Umum"],
+      ["gd_mm", "🏢 Gd. Mar'ie Muhammad"],
+      ["gd_cakti", "🏢 Gd. Cakti"],
+      ["gd_buddhi", "🏢 Gd. Buddhi"],
+      ["gd_bhakti", "🏢 Gd. Bhakti"],
+      ["lantai", "🗂️ Direktori Lantai"],
+      ["fasilitas", "🕌 Fasilitas Umum"],
+      ["lift", "🛗 Lift & Utilitas"],
+      ["kontak", "📞 Kontak Darurat"],
+      ["k3", "🚨 Darurat & K3"]
+    ];
+    let menuTerbuka = "";
+
+    function openDirectBuilding(buildingName, tabKey) {
+      currentTab = tabKey;
+      selectedBuilding = buildingName;
+      buildingDetailFilter = "semua";
+      document.querySelectorAll(".tab-btn, .bnav-item").forEach(el => {
+        el.classList.toggle("active", el.dataset.tab === tabKey);
+      });
+      updateBMUI();
+      renderCurrentTab();
+    }
 
     function daftarGedung() {
       const sec = (db && db.profil) || {};
@@ -2085,9 +2135,13 @@
         MENU.map(([tab, label]) => {
           const punyaSub = TAB_BERGEDUNG.includes(tab);
           const buka = punyaSub && menuTerbuka === tab;
-          return `<button class="side-item ${currentTab === tab ? "active" : ""}" data-menu="${tab}"><span class="side-label">${label}</span>${punyaSub ? `<i>${buka ? "▲" : "▼"}</i>` : ""}</button>` +
+          return `<button class="side-item ${currentTab === tab ? "active" : ""}" data-menu="${tab}">
+              <span class="side-label">${label}</span>
+              ${punyaSub ? `<i>${buka ? "▲" : "▼"}</i>` : ""}
+            </button>` +
             (buka ? ["SEMUA", ...daftarGedung()].map(g =>
-              `<button class="side-sub ${currentTab === tab && selectedBuilding === g ? "active" : ""}" data-menu="${tab}" data-gedung="${esc(g)}">${esc(namaPendek(g))}</button>`).join("") : "");
+              `<button class="side-sub ${currentTab === tab && selectedBuilding === g ? "active" : ""}" data-menu="${tab}" data-gedung="${esc(g)}">${esc(namaPendek(g))}</button>`
+            ).join("") : "");
         }).join("");
       terapkanTeks();
     }
@@ -2097,11 +2151,29 @@
       if (!el) return;
       const tab = el.dataset.menu;
       const gedung = el.dataset.gedung;
-      menuTerbuka = (!gedung && menuTerbuka === tab) ? "" : tab;
       document.getElementById("searchInput").value = "";
+
+      if (BUILDING_TABS[tab]) {
+        menuTerbuka = "";
+        openDirectBuilding(BUILDING_TABS[tab], tab);
+        return;
+      }
+
+      menuTerbuka = (!gedung && menuTerbuka === tab) ? "" : tab;
       switchTab(tab);
       if (gedung) setBuildingFilter(gedung);
     });
+
+    function renderUmum(container) {
+      renderProfil(container);
+      const wrap = document.createElement("div");
+      wrap.style.marginTop = "18px";
+      wrap.innerHTML = `<h3 style="margin:0 0 10px;font-size:15px;font-weight:800;color:var(--djp-blue);">🕌 Fasilitas Umum & Layanan Kawasan KPDJP</h3>`;
+      const fasBox = document.createElement("div");
+      renderFasilitas(fasBox);
+      wrap.appendChild(fasBox);
+      container.appendChild(wrap);
+    }
 
     function renderLift(container) {
       const sec = db.profil || {};
@@ -2110,11 +2182,31 @@
         const c = row.cells;
         const nama = getField(sec, c, ["nama gedung"], 1);
         if (!cocokGedung(nama)) return;
-        html += `<div class="card"><div class="card-title">${esc(nama)}</div>
+        const liftP = getField(sec, c, ["lift penumpang", "penumpang"], 5) || "-";
+        const catLiftP = getField(sec, c, ["catatan lift penumpang"], 17);
+        const liftS = getField(sec, c, ["lift servis", "servis"], 6) || "-";
+        const catLiftS = getField(sec, c, ["catatan lift servis"], 18);
+        const eskalator = getField(sec, c, ["eskalator"], 12);
+        const hvac = getField(sec, c, ["hvac"], 13);
+        const listrik = getField(sec, c, ["listrik"], 14);
+        const genset = getField(sec, c, ["genset"], 15);
+        const tangga = getField(sec, c, ["tangga darurat"], 16);
+
+        html += `<div class="card">
+          <div class="card-header">
+            <div class="card-title">${esc(nama)}</div>
+            <span class="pill">Lift & MEP</span>
+          </div>
           <div class="meta-list">
-            <div class="meta-item"><span>Lift Penumpang</span><strong>${esc(getField(sec, c, ["lift penumpang", "penumpang"], 5) || "-")}</strong></div>
-            <div class="meta-item"><span>Lift Servis</span><strong>${esc(getField(sec, c, ["lift servis", "servis"], 6) || "-")}</strong></div>
-          </div>${extraHtml("profil_row", idx, "lift")}${editBtnHtml("profil_row", idx, "✏️ Edit Lift", "lift")}</div>`;
+            <div class="meta-item"><span>Lift Penumpang</span><strong>${esc(liftP)} Unit ${catLiftP ? `(${esc(catLiftP)})` : ""}</strong></div>
+            <div class="meta-item"><span>Lift Barang / Servis</span><strong>${esc(liftS)} Unit ${catLiftS ? `(${esc(catLiftS)})` : ""}</strong></div>
+            ${eskalator ? `<div class="meta-item"><span>Eskalator</span><strong>${esc(eskalator)} Unit</strong></div>` : ""}
+            ${hvac ? `<div class="meta-item"><span>Sistem Pendingin (HVAC)</span><strong>${esc(hvac)}</strong></div>` : ""}
+            ${listrik ? `<div class="meta-item"><span>Daya Listrik</span><strong>${esc(listrik)} kVA</strong></div>` : ""}
+            ${genset ? `<div class="meta-item"><span>Genset Cadangan</span><strong>${esc(genset)} kVA</strong></div>` : ""}
+            ${tangga ? `<div class="meta-item"><span>Tangga Darurat</span><strong>${esc(tangga)}</strong></div>` : ""}
+          </div>
+          ${extraHtml("profil_row", idx, "lift")}${editBtnHtml("profil_row", idx, "✏️ Edit Lift & Utilitas", "lift")}</div>`;
       });
       container.innerHTML = html + `</div>`;
     }
