@@ -590,6 +590,8 @@
     .x-item { font-size: 12px; background: #f8fafc; border: 1px solid #e8eef5; border-radius: 10px; padding: 7px 9px; margin: 5px 0; white-space: pre-line; }
     .x-item span { display: block; color: var(--muted); font-size: 10px; font-weight: 600; }
     .extra-row { display: flex; gap: 6px; }
+    .meta-list .x-item { margin: 0; }
+    .x-item strong { color: var(--djp-blue); }
   </style>
 </head>
 <body>
@@ -889,7 +891,16 @@
         container.insertAdjacentHTML("afterbegin", `<div class="filter-row">${["SEMUA", ...daftarGedung()].map(g =>
           `<button class="chip ${selectedBuilding === g ? "active" : ""}" data-gedung="${esc(g)}" data-menu="${currentTab}">${esc(namaPendek(g))}</button>`).join("")}</div>`);
       }
+      rapikanExtra(container);
       renderSide();
+    }
+
+    function rapikanExtra(container) {
+      container.querySelectorAll(".card, .dir-card").forEach(kartu => {
+        const kotak = kartu.querySelectorAll(".x-item");
+        const susunan = kartu.querySelector(".meta-list");
+        if (susunan) kotak.forEach(k => susunan.appendChild(k));
+      });
     }
 
     function editBtnHtml(sectionKey, idx, label = "✏️ Edit") {
@@ -1479,9 +1490,13 @@
       if (JSON.stringify(extra) !== JSON.stringify(activeEditContext.extraAwal)) {
         const nilai = extra.length ? JSON.stringify(extra) : "";
         let ok = false, sebab = "";
+        const kunci = activeEditContext.extraKey;
+        const lama = teksWeb[kunci];
+        teksWeb[kunci] = nilai;
+        renderCurrentTab();
         try {
           if (nilai.length <= 2000) {
-            const d = await kirimTeks({ action: "save_teks", email: bmSession.email, password: bmSession.password, kunci: activeEditContext.extraKey, nilai });
+            const d = await kirimTeks({ action: "save_teks", email: bmSession.email, password: bmSession.password, kunci, nilai });
             if (d.status === "success" && d.teks) {
               teksWeb = d.teks;
               localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
@@ -1490,7 +1505,9 @@
           }
         } catch (_) {}
         if (!ok) {
-          showToast(nilai.length > 2000 ? "Isian tambahan terlalu panjang." : !TEKS_SCRIPT_URL ? "Alamat script teks belum diisi di index.html." : "Belum tersimpan. " + (sebab || "Cek deployment script teks."));
+          if (lama === undefined) delete teksWeb[kunci]; else teksWeb[kunci] = lama;
+          renderCurrentTab();
+          alert(nilai.length > 2000 ? "Isian tambahan terlalu panjang." : !TEKS_SCRIPT_URL ? "Alamat script teks belum diisi di index.html." : "Belum tersimpan. " + (sebab || "Cek deployment script teks."));
           btn.disabled = false;
           btn.textContent = "💾 Simpan ke Sheet";
           return;
