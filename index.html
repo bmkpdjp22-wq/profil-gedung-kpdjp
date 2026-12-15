@@ -571,6 +571,7 @@
     }
 
     async function fetchData(forceRefresh = false) {
+      const statusEl = document.getElementById('statusText');
       if (forceRefresh) {
         setStatus('Mengambil data terbaru dari server...');
       }
@@ -675,7 +676,7 @@
       const names = Object.keys(appData.sheets);
 
       navList.innerHTML = names.map(name => `
-        <li class="nav-item ${name === activeSheet ? 'active' : ''}" onclick="selectSheet('${name.replace(/'/g, "\\'")}')">
+        <li class="nav-item ${name === activeSheet ? 'active' : ''}" onclick="selectSheet('${name.replace(/'/g, "\'")}')">
           <span>${name}</span>
           <span style="font-size:11px; opacity:0.8;">${appData.sheets[name].rows.length}</span>
         </li>
@@ -715,6 +716,7 @@
       let headers = [];
 
       if (query) {
+        // Pencarian lintas seluruh tab gedung & direktori
         Object.keys(appData.sheets).forEach(sName => {
           const sheetObj = appData.sheets[sName];
           sheetObj.rows.forEach(r => {
@@ -760,7 +762,7 @@
 
         const editBtnHtml = admin ? `
           <div class="edit-controls">
-            <button class="btn-edit-small" onclick="openEditModal('${item.sheetName.replace(/'/g, "\\'")}', ${r._rowIndex})">✏️ Edit Baris</button>
+            <button class="btn-edit-small" onclick="openEditModal('${item.sheetName.replace(/'/g, "\'")}', ${r._rowIndex})">✏️ Edit Baris</button>
           </div>
         ` : '';
 
