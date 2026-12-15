@@ -618,7 +618,7 @@
     .toast.show { display: block; }
 
     button:focus-visible, input:focus-visible { outline: 3px solid var(--djp-gold); outline-offset: 2px; }
-    body.ubah-teks :is(.badge-djp,.hero h1,.hero p,#searchInput,.tab-btn,.bnav-item,.btn-refresh,.stat-card div,.meta-item span,#appContent h3,.emergency-box li,.bldg-toolbar-title,.bldg-pill-btn) {
+    body.ubah-teks :is(.badge-djp,.hero h1,.hero p,#searchInput,.tab-btn,.bnav-item,.btn-refresh,.stat-card div,.meta-item span,.meta-item strong,#appContent h3,.emergency-box li,.bldg-toolbar-title,.bldg-pill-btn) {
       outline: 2px dashed var(--djp-gold);
       outline-offset: 1px;
       cursor: text;
@@ -1577,6 +1577,7 @@
           `<button class="chip ${selectedBuilding === g ? "active" : ""}" data-gedung="${esc(g)}" data-menu="${currentTab}">${esc(namaPendek(g))}</button>`).join("")}</div>`);
       }
       rapikanExtra(container);
+      terapkanTeks();
       renderSide();
     }
 
@@ -2267,7 +2268,7 @@
     }
 
     const TEKS_KEY = "kpdjp_teks_web_v9";
-    const TEKS_SELECTOR = ".side-label,.side-head b,.side-head span,.badge-djp,.hero h1,.hero p,.tab-btn,.bnav-item,.btn-refresh,.stat-card div,.meta-item span,#appContent h3,.emergency-box li,.bldg-toolbar-title,.bldg-pill-btn";
+    const TEKS_SELECTOR = ".side-label,.side-head b,.side-head span,.badge-djp,.hero h1,.hero p,.tab-btn,.bnav-item,.btn-refresh,.stat-card div,.meta-item span,.meta-item strong,#appContent h3,.emergency-box li,.bldg-toolbar-title,.bldg-pill-btn";
     let teksWeb = JSON.parse(localStorage.getItem(TEKS_KEY) || "{}");
     let modeUbahTeks = false;
 
@@ -2327,9 +2328,15 @@
         kunci = el.dataset.asli;
       } else {
         const semua = [];
-        const w = document.createTreeWalker(e.target, NodeFilter.SHOW_TEXT);
+        const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
         let n;
-        while ((n = w.nextNode())) if (n.asli) semua.push(n);
+        while ((n = w.nextNode())) {
+          const t = n.nodeValue.trim();
+          if (t) {
+            if (n.asli === undefined) n.asli = t;
+            semua.push(n);
+          }
+        }
         semua.sort((a, b) => b.asli.length - a.asli.length);
         if (!semua.length) return;
         kunci = semua[0].asli;
