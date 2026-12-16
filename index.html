@@ -2568,27 +2568,52 @@
       showToast("Perubahan berhasil disimpan di web.");
     }
 
-    const TEKS_KEY = "kpdjp_teks_web_v9";
+    const TEKS_KEY = "kpdjp_teks_web_v10";
     const TEKS_SELECTOR = ".side-label,.side-head b,.side-head span,.side-sub,.badge-djp,.hero h1,.hero p,.tab-btn,.bnav-item,.btn-refresh,.stat-card span,.stat-card div,.meta-item span,.meta-item strong,.x-item span,.x-item strong,#appContent h3,.emergency-box li,.bldg-toolbar-title,.bldg-pill-btn,.infog-sec-title,.infog-sec-badge,.chart-name,.chart-val,.chart-sub-metrics span,.chart-legend span,.card-title,.item-sub,.item-desc,.pill,.tag-chip,.floor-code-pill,.dir-title,.dir-purpose,.mini-badge,.ext-badge,.empty-hint,.bldg-quick-action,.chip";
     let teksWeb = JSON.parse(localStorage.getItem(TEKS_KEY) || "{}");
     let modeUbahTeks = false;
 
+    function getKonteksSlot(el, node) {
+      const card = el.closest(".card, .dir-card, .chart-row, .stat-card, .emergency-box, .bldg-toolbar, .infog-section-banner, .side-item, .side-sub, .tab-btn, .bnav-item, .hero");
+      let scope = "global";
+      if (card) {
+        const titleEl = card.querySelector(".chart-name, .card-title, .dir-title");
+        const pillEl = card.querySelector(".pill, .floor-code-pill");
+        const bldgTag = pillEl ? pillEl.textContent.trim() : "";
+        const titleTag = titleEl ? titleEl.textContent.trim() : "";
+        const slotId = card.dataset && card.dataset.slot ? card.dataset.slot : "";
+        scope = [currentTab, selectedBuilding, bldgTag, titleTag, slotId].filter(Boolean).join("::");
+      } else {
+        scope = [currentTab, selectedBuilding].filter(Boolean).join("::");
+      }
+      const parentCls = (node && node.parentElement && node.parentElement.className) ? String(node.parentElement.className).trim() : el.className;
+      return scope + "|" + parentCls;
+    }
+
+    function bacaTeksSlot(slotKey, fallbackText) {
+      if (Object.prototype.hasOwnProperty.call(teksWeb, slotKey)) return teksWeb[slotKey];
+      if (Object.prototype.hasOwnProperty.call(teksWeb, fallbackText)) return teksWeb[fallbackText];
+      return fallbackText;
+    }
+
     function terapkanTeks() {
-      document.querySelectorAll(TEKS_SELECTOR).forEach(el => {
+      document.querySelectorAll(TEKS_SELECTOR).forEach((el, i) => {
         const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
         let n;
+        let idxInEl = 0;
         while ((n = w.nextNode())) {
           if (n.asli === undefined) n.asli = n.nodeValue.trim();
           if (!n.asli) continue;
-          const baru = Object.prototype.hasOwnProperty.call(teksWeb, n.asli) ? teksWeb[n.asli] : n.asli;
+          const slotKey = getKonteksSlot(el, n) + "#" + idxInEl;
+          idxInEl++;
+          const baru = bacaTeksSlot(slotKey, n.asli);
           if (n.nodeValue.trim() !== baru) n.nodeValue = baru;
         }
       });
       const cari = document.getElementById("searchInput");
       if (!cari.dataset.asli) cari.dataset.asli = cari.placeholder;
-      cari.placeholder = Object.prototype.hasOwnProperty.call(teksWeb, cari.dataset.asli)
-        ? teksWeb[cari.dataset.asli]
-        : cari.dataset.asli;
+      const searchKey = "searchInput|" + cari.dataset.asli;
+      cari.placeholder = bacaTeksSlot(searchKey, cari.dataset.asli);
     }
 
     function toggleUbahTeks(paksa) {
@@ -2596,7 +2621,7 @@
       document.body.classList.toggle("ubah-teks", modeUbahTeks);
       const btn = document.getElementById("btnUbahTeks");
       if (btn) btn.textContent = modeUbahTeks ? "Selesai Ubah Teks" : "Ubah Teks";
-      if (modeUbahTeks) showToast("Klik teks mana saja di halaman untuk mengubahnya.");
+      if (modeUbahTeks) showToast("Klik teks mana saja di halaman untuk mengubahnya (khusus bagian tersebut).");
     }
 
     function resetSemuaTeksWeb() {
@@ -2615,32 +2640,38 @@
       e.preventDefault();
       e.stopPropagation();
 
-      let kunci;
+      let kunciSlot;
+      let teksAwal;
       if (el.id === "searchInput") {
-        kunci = el.dataset.asli;
+        teksAwal = el.dataset.asli;
+        kunciSlot = "searchInput|" + teksAwal;
       } else {
         const semua = [];
         const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
         let n;
+        let idxInEl = 0;
         while ((n = w.nextNode())) {
           const t = n.nodeValue.trim();
           if (t) {
             if (n.asli === undefined) n.asli = t;
-            semua.push(n);
+            semua.push({ node: n, slot: getKonteksSlot(el, n) + "#" + idxInEl });
+            idxInEl++;
           }
         }
-        semua.sort((a, b) => b.asli.length - a.asli.length);
+        semua.sort((a, b) => b.node.asli.length - a.node.asli.length);
         if (!semua.length) return;
-        kunci = semua[0].asli;
+        teksAwal = semua[0].node.asli;
+        kunciSlot = semua[0].slot;
       }
 
-      const nilai = prompt("Teks baru (kosongkan untuk kembali ke teks awal):", Object.prototype.hasOwnProperty.call(teksWeb, kunci) ? teksWeb[kunci] : kunci);
+      const nilaiSekarang = bacaTeksSlot(kunciSlot, teksAwal);
+      const nilai = prompt("Teks baru khusus bagian ini (kosongkan untuk kembali ke teks awal):", nilaiSekarang);
       if (nilai === null) return;
       const bersih = nilai.trim();
-      if (!bersih || bersih === kunci) {
-        delete teksWeb[kunci];
+      if (!bersih || bersih === teksAwal) {
+        delete teksWeb[kunciSlot];
       } else {
-        teksWeb[kunci] = bersih;
+        teksWeb[kunciSlot] = bersih;
       }
       localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
       const nowStr = new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" });
@@ -2648,7 +2679,7 @@
       document.getElementById("updatedAtText").textContent = "Update: " + nowStr + " (Web)";
       renderCurrentTab();
       terapkanTeks();
-      showToast("Teks berhasil diperbarui di web.");
+      showToast("Teks bagian ini berhasil diperbarui tanpa mengubah bagian lain.");
     }, true);
 
     document.addEventListener("DOMContentLoaded", () => {
