@@ -1,3 +1,115 @@
+
+Gemini
+Percakapan baru
+Koleksi
+Gambar
+Dijadwalkan
+Sesuaikan
+
+Selengkapnya
+Notebook baru
+Perbaikan dan Urutan Rekap
+Infografis Buku Saku Gedung
+Perbaikan Poster Kantin
+Tata Tertib Kantin DJP
+Minta Tabel Kendaraan
+Permintaan Penambahan Kendaraan
+Panduan Unduh Musik
+Desain Office Baru
+Perbaikan Tampilan Web
+Memperbaiki Izin Apps Script
+Panduan Fasilitas Gedung
+Penilaian Kinerja CS
+Arti Inna Ma'al 'Usri Yusra
+Genset Sulit Hidup
+Kontak Poles Lampu Bintaro
+Gas Terios Ngayun
+Cara Cek Refund
+Optimasi Buku Saku Gedung KPDJP
+Tabel Buku Saku
+Meminta Konteks Pertanyaan
+Mengatasi RPM Terios Naik
+Toko Shockbreaker Terdekat
+Konsep Monitoring Kendaraan
+Kotak Data Fire Box
+ISC Terios Konde
+Sistem Checklist Gedung
+Penjernihan Tanda Tangan
+Redaksi Formulir Seleksi
+Perbaikan Laporan Gudang
+Restorasi Lampu Mobil
+Perbaikan Kode Kosong
+Pembuatan Web Checklist Gedung
+Perawatan Gedung Perkantoran
+Hapus Tanda TikTok
+Pembuatan Database Excel
+Perbaikan Tampilan Tabel Data Personel & Koreksi Struktur Tabel ```html <!DOCTYPE html> <html lang="id">
+Penggabungan Kode Helpdesk
+Tabel Perawatan Kendaraan
+Percakapan dengan Gemini
+perbaiki rekap di tabel bawah dan urutkan sesuai tabel di atas
+
+Data pada sheet HK di berkas Excel telah diperbarui: tabel utama (62 personil) diurutkan ulang secara rapi berdasarkan kelompok Status Rekomendasi (Cek Syarat Aman) sesuai urutan kemunculannya dari atas ke bawah pada tabel di atas, dan tabel rekap di bagian bawah diperbaiki lengkap dengan rumus dinamis berbasis titik koma (;) serta diurutkan mengikuti urutan kategori di tabel atas.
+
+File hasil perbaikan telah saya lampirkan: [Data Personil Fix 2027 - Hasil Pencocokan (Terurut & Rekap).xlsx](sandbox:Data Personil Fix 2027 - Hasil Pencocokan (Terurut & Rekap).xlsx).
+
+Ringkasan Perbaikan Rekap & Urutan Kategori
+Pada data awal, tabel rekap di bawah belum menyertakan kategori BELUM MENGISI LINK (2 orang: Achmad Supriyatna dan Ananda Agestinalia), sementara status DI ALIHKAN KE PERKAP (1 orang) memiliki penulisan spasi yang berbeda dari DIALIHKAN KE PERKAP (9 orang), dan urutan baris rekap belum selaras dengan urutan kemunculan status di tabel utama.
+
+Urutan	Kategori Rekap	Jumlah	Rumus Excel (Pemisah ;)
+-	Total Semua	62	=COUNTA(B4:B65)
+1	Pensiunan	1	=COUNTIF($F$4:$F$65;"Pensiunan")
+2	Sudah Konfirmasi Tidak Lanjut	4	=COUNTIF($F$4:$F$65;"Sudah Konfirmasi Tidak Lanjut")
+3	Dialihkan ke PERKAP	10	=COUNTIF($F$4:$F$65;"*ALIHKAN KE PERKAP*")
+4	Ditarik kembali ke security	2	=COUNTIF($F$4:$F$65;"DITARIK KEMBALI KE SECURITY")
+5	Tidak Interview	2	=COUNTIF($F$4:$F$65;"TIDAK INTERVIEW")
+6	Belum Mengisi Link	2	=COUNTIF($F$4:$F$65;"BELUM MENGISI LINK*")
+7	Direkomendasikan	3	=COUNTIF($F$4:$F$65;"DIREKOMENDASIKAN")
+8	Tidak Lolos	38	=COUNTIF($F$4:$F$65;"TIDAK LOLOS*")
+(Catatan: Jumlah per kategori 1 + 4 + 10 + 2 + 2 + 2 + 3 + 38 = 62, sesuai dengan total 62 data personil.)
+
+Apakah ada penyesuaian lanjutan yang ingin dilakukan pada format tabel atau kategori rekapnya?
+
+buat bisa edit semua teks, tidak perlu singkron ke google sheet cukup update di web saja
+
+File index.html sudah diperbarui agar semua teks di halaman web bisa diedit langsung dan tersimpan lokal di browser (localStorage) tanpa perlu sinkronisasi ke Google Sheet.
+
+File hasil pembaruan telah dilampirkan: index.html.
+
+Ringkasan Perubahan Utama
+Edit Semua Teks Langsung di Web (Ubah Teks): Cakupan elemen yang bisa diklik dan diubah diperluas ke seluruh teks pada tampilan web—termasuk judul utama, subjudul, placeholder pencarian, menu sidebar & tab navigasi, kartu statistik KPI, judul grafik & metrik gedung, nama gedung, peruntukan lantai, nomor ekstensi, fasilitas, kontak posko, langkah K3, hingga label & nilai di dalam kotak spesifikasi.
+
+Simpan Formulir ✏️ Edit Langsung di Web: Saat menekan tombol ✏️ Edit pada kartu gedung, lantai, fasilitas, lift, kontak, atau K3 lalu menekan 💾 Simpan di Web, perubahan langsung diperbarui pada tampilan web dan tersimpan di penyimpanan lokal browser tanpa mengirim permintaan tulis (POST) ke Google Sheet.
+
+Tombol Reset Teks & Proteksi Muat Ulang: Ditambahkan tombol Reset Teks di bilah Mode Edit BM jika ingin mengembalikan seluruh perubahan teks lokal ke kondisi awal, serta konfirmasi otomatis apabila tombol 🔄 Refresh ditekan saat sudah ada perubahan lokal di web.
+
+
+index (1).html
+buatkan kode indexnya lengkap
+
+File kode HTML lengkap (index-lengkap.html) yang sudah mendukung edit semua teks langsung di web tanpa sinkronisasi ke Google Sheet telah siap
+
+Ikon HTML
+index-lengkap
+ HTML 
+Berikut fitur utama yang sudah tertanam utuh di dalam berkas HTML tersebut:
+
+Ubah Semua Teks Langsung di Halaman (Ubah Teks): Setelah masuk ke Mode Edit BM, klik tombol Ubah Teks lalu klik teks mana pun (judul, subjudul, placeholder pencarian, tab, menu samping, kartu KPI, grafik, spesifikasi gedung, lantai, fasilitas, kontak, hingga langkah K3) untuk langsung mengubah dan menyimpannya di penyimpanan lokal browser (localStorage).
+
+Edit Detail Data via Formulir (✏️ Edit & 💾 Simpan di Web): Setiap baris data gedung, lantai, fasilitas, lift, kontak, dan K3 dapat diedit maupun ditambah kolom isiannya, lalu langsung diperbarui di tampilan web tanpa mengirim perubahan ke Google Sheet.
+
+Reset Perubahan Web (Reset Teks): Tersedia tombol Reset Teks di bilah Mode Edit BM untuk mengembalikan seluruh teks dan data yang telah diubah di browser ke kondisi semula kapan saja.   
+index.html
+
+
+
+
+
+
+
+Gemini adalah AI dan dapat membuat kesalahan.
+
+Menganalisis
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -926,7 +1038,7 @@
     .toast.show { display: block; }
 
     button:focus-visible, input:focus-visible { outline: 3px solid var(--djp-gold); outline-offset: 2px; }
-    body.ubah-teks :is(.badge-djp,.hero h1,.hero p,#searchInput,.tab-btn,.bnav-item,.btn-refresh,.stat-card div,.meta-item span,.meta-item strong,#appContent h3,.emergency-box li,.bldg-toolbar-title,.bldg-pill-btn) {
+    body.ubah-teks :is(.side-label,.side-head b,.side-head span,.side-sub,.badge-djp,.hero h1,.hero p,#searchInput,.tab-btn,.bnav-item,.btn-refresh,.stat-card span,.stat-card div,.meta-item span,.meta-item strong,.x-item span,.x-item strong,#appContent h3,.emergency-box li,.bldg-toolbar-title,.bldg-pill-btn,.infog-sec-title,.infog-sec-badge,.chart-name,.chart-val,.chart-sub-metrics span,.chart-legend span,.card-title,.item-sub,.item-desc,.pill,.tag-chip,.floor-code-pill,.dir-title,.dir-purpose,.mini-badge,.ext-badge,.empty-hint,.bldg-quick-action,.chip) {
       outline: 2px dashed var(--djp-gold);
       outline-offset: 1px;
       cursor: text;
@@ -1055,6 +1167,7 @@
       <div>✏️ <strong>Mode Edit BM Aktif.</strong><span id="bmEmailLabel"></span> Klik <strong>Edit</strong> untuk mengubah data.</div>
       <button class="btn btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="pauseEditMode()">Mode Lihat</button>
       <button class="btn btn-primary" id="btnUbahTeks" style="padding:5px 10px;font-size:11px;" onclick="toggleUbahTeks()">Ubah Teks</button>
+      <button class="btn btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="resetSemuaTeksWeb()" title="Kembalikan semua perubahan teks lokal ke awal">Reset Teks</button>
       <button class="btn btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="logoutBM()">Keluar</button>
     </div>
 
@@ -1129,11 +1242,11 @@
   <div id="modalEdit" class="modal-backdrop">
     <div class="modal">
       <h3 id="editModalTitle">Edit Data Buku Saku</h3>
-      <p class="sub" id="editModalSub">Perubahan tersimpan langsung ke Google Sheet.</p>
+      <p class="sub" id="editModalSub">Perubahan tersimpan langsung di web (penyimpanan lokal browser).</p>
       <div id="editFormFields"></div>
       <div class="modal-actions">
         <button class="btn btn-secondary" onclick="closeModal('modalEdit')">Batal</button>
-        <button class="btn btn-primary" id="btnSaveRow" onclick="saveRowChanges()">💾 Simpan ke Sheet</button>
+        <button class="btn btn-primary" id="btnSaveRow" onclick="saveRowChanges()">💾 Simpan di Web</button>
       </div>
     </div>
   </div>
@@ -1219,23 +1332,23 @@
       updateBMUI();
 
       const cachedRaw = localStorage.getItem(CACHE_STORAGE_KEY);
+      let hasLocalEdits = false;
       if (cachedRaw) {
         try {
           const cachedObj = JSON.parse(cachedRaw);
           if (cachedObj && cachedObj.data && cachedObj.data.status === "success") {
             db = cachedObj.data;
-            if (db.teks) {
-              teksWeb = db.teks;
-              localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
-            }
-            document.getElementById("syncStatusText").textContent = "✓ Tersinkronisasi";
+            hasLocalEdits = Boolean(cachedObj.localEdited);
+            document.getElementById("syncStatusText").textContent = hasLocalEdits ? "✓ Tersimpan di Web" : "✓ Data Siap";
             if (db.updatedAt) document.getElementById("updatedAtText").textContent = "Update: " + db.updatedAt;
             renderCurrentTab();
           }
         } catch (_) {}
       }
 
-      fetchBookData(false);
+      if (!hasLocalEdits) {
+        fetchBookData(false);
+      }
     });
 
     function showToast(msg) {
@@ -1252,10 +1365,11 @@
       }
     }
 
-    function saveLocalCache(dataObj) {
+    function saveLocalCache(dataObj, localEdited = false) {
       try {
         localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify({
           savedAt: Date.now(),
+          localEdited: Boolean(localEdited),
           data: dataObj
         }));
       } catch (_) {}
@@ -1269,7 +1383,7 @@
         const cleanSnippet = txt.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
         return {
           status: "error",
-          message: "Respons server bukan JSON (cek deployment Apps Script: Akses = Siapa saja / Anyone). " + cleanSnippet
+          message: "Respons server bukan JSON. " + cleanSnippet
         };
       }
     }
@@ -1277,6 +1391,17 @@
     async function fetchBookData(forceRefresh = false) {
       const container = document.getElementById("appContent");
       const statusEl = document.getElementById("syncStatusText");
+
+      if (forceRefresh) {
+        try {
+          const cachedRaw = localStorage.getItem(CACHE_STORAGE_KEY);
+          const cachedObj = cachedRaw ? JSON.parse(cachedRaw) : null;
+          if (cachedObj && cachedObj.localEdited) {
+            const lanjut = confirm("Ada perubahan data yang sudah diedit di web. Muat ulang dari sumber awal dan timpa perubahan web?");
+            if (!lanjut) return;
+          }
+        } catch (_) {}
+      }
 
       try {
         if (!db || forceRefresh) {
@@ -1288,16 +1413,12 @@
 
         if (data.status === "success") {
           db = data;
-          if (data.teks) {
-            teksWeb = data.teks;
-            localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
-          }
-          saveLocalCache(data);
-          statusEl.textContent = "✓ Tersinkronisasi";
+          saveLocalCache(data, false);
+          statusEl.textContent = "✓ Data Siap";
           if (data.updatedAt) document.getElementById("updatedAtText").textContent = "Update: " + data.updatedAt;
           renderCurrentTab();
           terapkanTeks();
-          if (forceRefresh) showToast("Data berhasil diperbarui.");
+          if (forceRefresh) showToast("Data berhasil diperbarui dari sumber.");
         } else {
           statusEl.textContent = "⚠️ Gagal memuat";
           if (!db) container.innerHTML = `<div class="card">Gagal memuat data: ${esc(data.message)}</div>`;
@@ -1306,7 +1427,7 @@
       } catch (err) {
         statusEl.textContent = "⚠️ Offline";
         if (!db) {
-          container.innerHTML = `<div class="card">Tidak dapat terhubung ke server Apps Script.</div>`;
+          container.innerHTML = `<div class="card">Tidak dapat terhubung ke server sumber data.</div>`;
         }
       }
     }
@@ -1785,6 +1906,7 @@
       }
 
       container.innerHTML = html;
+      terapkanTeks();
     }
 
     function renderCurrentTab() {
@@ -2477,15 +2599,15 @@
       const namaGedung = getField(section, cells, ["nama gedung"], 1) || cells[0] || `Baris ${item.rowIndex}`;
       document.getElementById("editModalTitle").textContent = isLiftOnly
         ? `Edit Lift — ${namaGedung}`
-        : `Edit Data (${activeEditContext.sheetName} • Baris ${item.rowIndex})`;
+        : `Edit Data — ${namaGedung}`;
       document.getElementById("editModalSub").textContent = isLiftOnly
-        ? `Tambahkan informasi detail lift untuk ${namaGedung}`
-        : `Sheet: ${activeEditContext.sheetName}`;
+        ? `Ubah atau tambah detail lift untuk ${namaGedung} (tersimpan di web)`
+        : `Ubah teks data langsung di web (${activeEditContext.sheetName})`;
 
       const formWrap = document.getElementById("editFormFields");
       let fieldsHtml = "";
 
-      if (!isLiftOnly && !item.isSummaryRow) {
+      if (!isLiftOnly) {
         const editableSet = new Set(item.editableCols || []);
         const origCols = item.originalColNumbers || null;
 
@@ -2504,8 +2626,8 @@
                 ${isGreen ? `<span class="tag-green">Blok Hijau</span>` : ""}
               </label>
               ${useTextarea
-                ? `<textarea class="${isGreen ? "input-green" : ""}" data-col="${targetCol}">${esc(val)}</textarea>`
-                : `<input class="${isGreen ? "input-green" : ""}" type="text" data-col="${targetCol}" value="${esc(val)}">`
+                ? `<textarea class="${isGreen ? "input-green" : ""}" data-arr-idx="${c}" data-col="${targetCol}">${esc(val)}</textarea>`
+                : `<input class="${isGreen ? "input-green" : ""}" type="text" data-arr-idx="${c}" data-col="${targetCol}" value="${esc(val)}">`
               }
             </div>
           `;
@@ -2520,106 +2642,46 @@
       document.getElementById("modalEdit").classList.add("open");
     }
 
-    async function saveRowChanges() {
+    function saveRowChanges() {
       if (!activeEditContext || !isEditActive()) return;
-      const btn = document.getElementById("btnSaveRow");
-      const inputs = document.querySelectorAll("#editFormFields [data-col]");
-      const updates = [];
+      const found = getTargetRecord(activeEditContext.sectionKey, activeEditContext.idx);
+      if (!found || !found.item) return;
 
+      const inputs = document.querySelectorAll("#editFormFields [data-arr-idx]");
       inputs.forEach(el => {
-        updates.push({
-          colIndex: Number(el.dataset.col),
-          value: el.value
-        });
+        const arrIdx = Number(el.dataset.arrIdx);
+        if (!Number.isNaN(arrIdx) && found.item.cells) {
+          found.item.cells[arrIdx] = el.value;
+        }
       });
-
-      btn.disabled = true;
-      btn.textContent = "Menyimpan...";
 
       const extra = [...document.querySelectorAll("#extraFields .extra-row")]
         .map(r => [r.querySelector(".x-label").value.trim(), r.querySelector(".x-nilai").value.trim()])
         .filter(x => x[0]);
-      if (JSON.stringify(extra) !== JSON.stringify(activeEditContext.extraAwal)) {
-        const nilai = extra.length ? JSON.stringify(extra) : "";
-        let ok = false, sebab = "";
-        const kunci = activeEditContext.extraKey;
-        const lama = teksWeb[kunci];
-        teksWeb[kunci] = nilai;
-        renderCurrentTab();
-        try {
-          if (nilai.length <= 2000) {
-            const d = await kirimTeks({ action: "save_teks", email: bmSession.email, password: bmSession.password, kunci, nilai });
-            if (d.status === "success" && d.teks) {
-              teksWeb = d.teks;
-              localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
-              ok = true;
-            } else sebab = d.message || "";
-          }
-        } catch (_) {}
-        if (!ok) {
-          if (lama === undefined) delete teksWeb[kunci]; else teksWeb[kunci] = lama;
-          renderCurrentTab();
-          alert(nilai.length > 2000 ? "Isian tambahan terlalu panjang." : "Belum tersimpan. " + (sebab || "Cek deployment Apps Script."));
-          btn.disabled = false;
-          btn.textContent = "💾 Simpan ke Sheet";
-          return;
-        }
-      }
 
-      if (!updates.length) {
-        closeModal("modalEdit");
-        renderCurrentTab();
-        showToast("Perubahan berhasil disimpan.");
-        btn.disabled = false;
-        btn.textContent = "💾 Simpan ke Sheet";
-        return;
+      const kunci = activeEditContext.extraKey;
+      if (extra.length) {
+        teksWeb[kunci] = JSON.stringify(extra);
+      } else {
+        delete teksWeb[kunci];
       }
+      localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
 
-      try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "update_row",
-            email: bmSession.email,
-            password: bmSession.password,
-            sheetName: activeEditContext.sheetName,
-            rowIndex: activeEditContext.rowIndex,
-            updates
-          })
-        });
+      const nowStr = new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" });
+      db.updatedAt = nowStr + " (Web)";
+      saveLocalCache(db, true);
 
-        const data = await parseAppsScriptResponse(res);
-        if (data.status === "success") {
-          localStorage.removeItem(CACHE_STORAGE_KEY);
-          if (data.data && data.data.status === "success") {
-            db = data.data;
-            if (db.teks) {
-              teksWeb = db.teks;
-              localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
-            }
-            saveLocalCache(db);
-            if (db.updatedAt) document.getElementById("updatedAtText").textContent = "Update: " + db.updatedAt;
-          } else {
-            await fetchBookData(true);
-          }
-          closeModal("modalEdit");
-          renderCurrentTab();
-          terapkanTeks();
-          showToast(data.message || "Data berhasil diperbarui.");
-        } else {
-          showToast("⚠️ " + (data.message || "Gagal menyimpan perubahan."));
-        }
-      } catch (err) {
-        showToast("Terjadi kesalahan saat menyimpan.");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "💾 Simpan ke Sheet";
-      }
+      document.getElementById("syncStatusText").textContent = "✓ Tersimpan di Web";
+      document.getElementById("updatedAtText").textContent = "Update: " + db.updatedAt;
+
+      closeModal("modalEdit");
+      renderCurrentTab();
+      terapkanTeks();
+      showToast("Perubahan berhasil disimpan di web.");
     }
 
     const TEKS_KEY = "kpdjp_teks_web_v9";
-    const TEKS_SELECTOR = ".side-label,.side-head b,.side-head span,.badge-djp,.hero h1,.hero p,.tab-btn,.bnav-item,.btn-refresh,.stat-card div,.meta-item span,.meta-item strong,#appContent h3,.emergency-box li,.bldg-toolbar-title,.bldg-pill-btn";
+    const TEKS_SELECTOR = ".side-label,.side-head b,.side-head span,.side-sub,.badge-djp,.hero h1,.hero p,.tab-btn,.bnav-item,.btn-refresh,.stat-card span,.stat-card div,.meta-item span,.meta-item strong,.x-item span,.x-item strong,#appContent h3,.emergency-box li,.bldg-toolbar-title,.bldg-pill-btn,.infog-sec-title,.infog-sec-badge,.chart-name,.chart-val,.chart-sub-metrics span,.chart-legend span,.card-title,.item-sub,.item-desc,.pill,.tag-chip,.floor-code-pill,.dir-title,.dir-purpose,.mini-badge,.ext-badge,.empty-hint,.bldg-quick-action,.chip";
     let teksWeb = JSON.parse(localStorage.getItem(TEKS_KEY) || "{}");
     let modeUbahTeks = false;
 
@@ -2636,38 +2698,29 @@
       });
       const cari = document.getElementById("searchInput");
       if (!cari.dataset.asli) cari.dataset.asli = cari.placeholder;
-      cari.placeholder = teksWeb[cari.dataset.asli] || cari.dataset.asli;
+      cari.placeholder = Object.prototype.hasOwnProperty.call(teksWeb, cari.dataset.asli)
+        ? teksWeb[cari.dataset.asli]
+        : cari.dataset.asli;
     }
 
     function toggleUbahTeks(paksa) {
       modeUbahTeks = paksa !== undefined ? paksa : !modeUbahTeks;
       document.body.classList.toggle("ubah-teks", modeUbahTeks);
-      document.getElementById("btnUbahTeks").textContent = modeUbahTeks ? "Selesai Ubah Teks" : "Ubah Teks";
-      if (modeUbahTeks) showToast("Klik teks bergaris putus-putus untuk mengubahnya.");
+      const btn = document.getElementById("btnUbahTeks");
+      if (btn) btn.textContent = modeUbahTeks ? "Selesai Ubah Teks" : "Ubah Teks";
+      if (modeUbahTeks) showToast("Klik teks mana saja di halaman untuk mengubahnya.");
     }
 
-    async function kirimTeks(body) {
-      const res = await fetch(APPS_SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(body)
-      });
-      return parseAppsScriptResponse(res);
+    function resetSemuaTeksWeb() {
+      if (!confirm("Kembalikan semua perubahan teks dan data lokal web ke kondisi awal?")) return;
+      teksWeb = {};
+      localStorage.removeItem(TEKS_KEY);
+      localStorage.removeItem(CACHE_STORAGE_KEY);
+      showToast("Semua perubahan teks web direset. Memuat ulang...");
+      setTimeout(() => location.reload(), 600);
     }
 
-    async function muatTeks() {
-      try {
-        const data = await kirimTeks({ action: "get_teks" });
-        if (data.status === "success" && data.teks) {
-          teksWeb = data.teks;
-          localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
-          renderCurrentTab();
-          terapkanTeks();
-        }
-      } catch (_) {}
-    }
-
-    document.addEventListener("click", async e => {
+    document.addEventListener("click", e => {
       if (!modeUbahTeks || !isEditActive()) return;
       const el = e.target.closest(TEKS_SELECTOR + ",#searchInput");
       if (!el) return;
@@ -2693,27 +2746,26 @@
         kunci = semua[0].asli;
       }
 
-      const nilai = prompt("Teks baru (kosongkan untuk kembali ke teks awal):", teksWeb[kunci] || kunci);
+      const nilai = prompt("Teks baru (kosongkan untuk kembali ke teks awal):", Object.prototype.hasOwnProperty.call(teksWeb, kunci) ? teksWeb[kunci] : kunci);
       if (nilai === null) return;
-      try {
-        const data = await kirimTeks({ action: "save_teks", email: bmSession.email, password: bmSession.password, kunci, nilai: nilai.trim() });
-        if (data.status !== "success" || !data.teks) {
-          showToast(data.message || "Belum tersimpan.");
-          return;
-        }
-        teksWeb = data.teks;
-        localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
-        terapkanTeks();
-        showToast("Teks disimpan.");
-      } catch (_) {
-        showToast("Gagal terhubung ke Apps Script.");
+      const bersih = nilai.trim();
+      if (!bersih || bersih === kunci) {
+        delete teksWeb[kunci];
+      } else {
+        teksWeb[kunci] = bersih;
       }
+      localStorage.setItem(TEKS_KEY, JSON.stringify(teksWeb));
+      const nowStr = new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" });
+      document.getElementById("syncStatusText").textContent = "✓ Tersimpan di Web";
+      document.getElementById("updatedAtText").textContent = "Update: " + nowStr + " (Web)";
+      renderCurrentTab();
+      terapkanTeks();
+      showToast("Teks berhasil diperbarui di web.");
     }, true);
 
     document.addEventListener("DOMContentLoaded", () => {
       new MutationObserver(terapkanTeks).observe(document.getElementById("appContent"), { childList: true });
       terapkanTeks();
-      muatTeks();
     });
 
     const BUILDING_TABS = {
@@ -2859,3 +2911,5 @@
   </script>
 </body>
 </html>
+index-lengkap.html
+Menampilkan index-lengkap.html.
