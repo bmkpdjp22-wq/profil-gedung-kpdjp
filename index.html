@@ -42,6 +42,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* HERO INFOGRAFIS RINGKAS */
     .hero {
       position: relative;
       overflow: hidden;
@@ -231,6 +232,7 @@
       background: var(--djp-gold-soft);
     }
 
+    /* HEADER SEKSI INFOGRAFIS */
     .infog-section-banner {
       display: flex;
       align-items: center;
@@ -263,6 +265,7 @@
       white-space: nowrap;
     }
 
+    /* KARTU STATISTIK UTAMA (KPI INFOGRAFIS) */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -319,6 +322,7 @@
     .stat-val { font-size: 26px; font-weight: 800; color: var(--djp-gold-bright); margin-top: 5px; line-height: 1.06; }
     .stat-sub { font-size: 10.5px; color: #bfd2ec; margin-top: 3px; }
 
+    /* GRAFIK PERBANDINGAN SKALA GEDUNG */
     .infog-chart-panel {
       background: #fff;
       border: 1px solid var(--border);
@@ -417,6 +421,7 @@
       font-weight: 700;
     }
 
+    /* TOOLBAR FILTER GEDUNG */
     .bldg-toolbar {
       background: #fff;
       border: 1px solid var(--border);
@@ -466,6 +471,7 @@
       border-color: var(--djp-blue);
     }
 
+    /* KARTU GEDUNG INFOGRAFIS RINGKAS */
     .grid-cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 768px) { .grid-cards { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
 
@@ -528,6 +534,7 @@
     .pill.red { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
     .pill.gold { background: var(--djp-gold-soft); color: var(--djp-gold-dark); border-color: #f7dc77; }
 
+    /* TAG RINGKAS UNTUK FUNGSI GEDUNG (ANTI TEKS PANJANG) */
     .tag-cloud {
       display: flex;
       flex-wrap: wrap;
@@ -606,6 +613,7 @@
       border-color: var(--djp-blue);
     }
 
+    /* DIREKTORI LANTAI & KARTU INFOGRAFIS RINGKAS */
     .dir-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -691,6 +699,7 @@
       border-radius: 6px;
     }
 
+    /* TOMBOL SELENGKAPNYA UNTUK TEKS PANJANG */
     .btn-more-text {
       background: none;
       border: none;
@@ -755,6 +764,7 @@
       flex-shrink: 0;
     }
 
+    /* BANNER DARURAT K3 RINGKAS (3 LANGKAH VISUAL) */
     .emergency-box {
       background: linear-gradient(135deg, #071d3a 0%, #7f1d1d 65%, #991b1b 100%);
       color: #fff;
@@ -1096,6 +1106,7 @@
     </button>
   </nav>
 
+  <!-- MODAL LOGIN BM -->
   <div id="modalLogin" class="modal-backdrop">
     <div class="modal">
       <h3>Login Pengelola BM KPDJP</h3>
@@ -1115,6 +1126,7 @@
     </div>
   </div>
 
+  <!-- MODAL EDIT TEKS -->
   <div id="modalEdit" class="modal-backdrop">
     <div class="modal">
       <h3 id="editModalTitle">Edit Data Buku Saku</h3>
@@ -1311,11 +1323,67 @@
         .replace(/"/g, "&quot;");
     }
 
-    function parseNum(val) {
-      const cleaned = String(val || "").replace(/[^0-9.,]/g, "").replace(/\./g, "").replace(",", ".");
-      return Number(cleaned) || 0;
+    /* PARSER ANGKA YANG LEBIH AKURAT & AMAN DARI TEKS TELEPON / EXT / KVA */
+    function isPhoneOrExtLike(val) {
+      const s = String(val || "").trim();
+      if (!s) return false;
+      return /\b(ext\.?|ekstensi|tlp|telp|telepon|hp|wa|helpdesk|posko|emergency|call)\b/i.test(s);
     }
 
+    function parseNum(val) {
+      if (typeof val === "number") return Number.isFinite(val) ? val : 0;
+      const s = String(val || "").trim();
+      if (!s || s === "-" || isPhoneOrExtLike(s)) return 0;
+
+      // Ambil pola angka utama yang merepresentasikan jumlah/luas (hindari menangkap nomor ext/telepon bila ada label)
+      const numMatches = s.match(/\d[\d.,]*/g);
+      if (!numMatches || !numMatches.length) return 0;
+
+      // Jika hanya ada 1 angka (misal "27", "15.400", "15,400", "1.250,5")
+      let rawNum = numMatches[0];
+
+      // Deteksi pemisah ribuan vs desimal Indonesia/internasional
+      if (rawNum.includes(".") && rawNum.includes(",")) {
+        // Misal "12.345,67" -> titik ribuan, koma desimal
+        if (rawNum.lastIndexOf(",") > rawNum.lastIndexOf(".")) {
+          rawNum = rawNum.replace(/\./g, "").replace(",", ".");
+        } else {
+          // Misal "12,345.67" -> koma ribuan, titik desimal
+          rawNum = rawNum.replace(/,/g, "");
+        }
+      } else if (rawNum.includes(".")) {
+        const parts = rawNum.split(".");
+        // Jika format ribuan seperti "12.500" atau "1.200.000" (setelah titik ada tepat 3 digit dan bukan angka desimal luas kecil)
+        if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3 && Number(parts[0]) >= 1)) {
+          rawNum = rawNum.replace(/\./g, "");
+        }
+      } else if (rawNum.includes(",")) {
+        const parts = rawNum.split(",");
+        if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3 && Number(parts[0]) >= 1)) {
+          rawNum = rawNum.replace(/,/g, "");
+        } else {
+          rawNum = rawNum.replace(",", ".");
+        }
+      }
+
+      const n = Number(rawNum);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function formatAreaValue(rawVal) {
+      const s = String(rawVal ?? "").trim();
+      if (!s || s === "-") return "-";
+      if (isPhoneOrExtLike(s)) return "-";
+      const num = parseNum(s);
+      if (num > 0) {
+        const formatted = Number.isInteger(num) ? num.toLocaleString("id-ID") : num.toLocaleString("id-ID", { maximumFractionDigits: 2 });
+        return `${formatted} m²`;
+      }
+      // Jika teks memang berisi ukuran non-numerik namun valid (bukan nomor telepon/ext)
+      return /\bm²\b|\bm2\b/i.test(s) ? esc(s) : "-";
+    }
+
+    /* FUNGSI MEMADATKAN TEKS PANJANG AGAR TIDAK MEMBOSANKAN DIBACA */
     function compactTextHtml(rawText, maxLen = 115) {
       const clean = String(rawText || "").replace(/\s+/g, " ").trim();
       if (!clean) return "-";
@@ -1337,6 +1405,7 @@
       }
     }
 
+    /* MEMECAH FUNGSI GEDUNG MENJADI CHIP SINGKAT */
     function renderTagChips(rawText) {
       const clean = String(rawText || "").trim();
       if (!clean || clean === "-") return "";
@@ -1379,21 +1448,77 @@
       renderCurrentTab();
     }
 
+    /* PENCARIAN KOLOM YANG LEBIH KETAT & ANTI-SALAH AMBIL KOLOM TELEPON/EXT */
     function getField(sectionOrItem, cells, keywords, fallbackIdx) {
+      if (!Array.isArray(cells)) return "";
       const colMap = (sectionOrItem && sectionOrItem.colMap) || {};
+      const headers = (sectionOrItem && sectionOrItem.headers) || [];
       const keys = Object.keys(colMap);
+
       for (let k of keywords) {
-        const lk = k.toLowerCase();
-        if (colMap[lk] !== undefined) return cells[colMap[lk]] || "";
-        const found = keys.find(h => h.includes(lk));
-        if (found !== undefined) return cells[colMap[found]] || "";
+        const lk = String(k).toLowerCase().trim();
+        if (!lk) continue;
+
+        // 1. Cek kecocokan persis di colMap
+        if (colMap[lk] !== undefined) {
+          const val = cells[colMap[lk]];
+          if (val !== undefined && val !== null && String(val).trim() !== "") return String(val).trim();
+        }
+
+        // 2. Cek kecocokan kata penuh (word boundary) pada nama header
+        const exactWordKey = keys.find(h => {
+          const hNorm = String(h).toLowerCase().trim();
+          if (hNorm === lk) return true;
+          const escKw = lk.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          return new RegExp(`(^|[\\s/_()-])${escKw}([\\s/_()-]|$)`, "i").test(hNorm);
+        });
+        if (exactWordKey !== undefined) {
+          const val = cells[colMap[exactWordKey]];
+          if (val !== undefined && val !== null && String(val).trim() !== "") return String(val).trim();
+        }
       }
-      return (fallbackIdx !== undefined && cells[fallbackIdx] !== undefined) ? cells[fallbackIdx] : "";
+
+      // 3. Fallback ke includes hanya bila aman (hindari mencocokkan "luas" ke "no tlp/ext" atau sebaliknya)
+      for (let k of keywords) {
+        const lk = String(k).toLowerCase().trim();
+        const found = keys.find(h => {
+          const hNorm = String(h).toLowerCase().trim();
+          if (lk === "luas" && /tlp|telp|telepon|ext|ekstensi|hp|kontak|nomor/i.test(hNorm)) return false;
+          if (/tlp|telp|telepon|ext|ekstensi|kontak|nomor/i.test(lk) && /\bluas\b|\bgfa\b/i.test(hNorm)) return false;
+          return hNorm.includes(lk);
+        });
+        if (found !== undefined) {
+          const val = cells[colMap[found]];
+          if (val !== undefined && val !== null && String(val).trim() !== "") return String(val).trim();
+        }
+      }
+
+      if (fallbackIdx !== undefined && fallbackIdx >= 0 && cells[fallbackIdx] !== undefined) {
+        const fbVal = String(cells[fallbackIdx] ?? "").trim();
+        // Cegah fallback luas/lantai/parkir menampilkan teks nomor telepon/ext bila kolom memang tidak sesuai
+        const askingLuas = keywords.some(x => /luas|gfa/i.test(x));
+        const askingLantai = keywords.some(x => /jumlah lantai|lantai/i.test(x));
+        if ((askingLuas || askingLantai) && isPhoneOrExtLike(fbVal)) return "";
+        return fbVal;
+      }
+
+      // Cek juga dari headers array jika colMap tidak lengkap
+      if (headers.length) {
+        for (let k of keywords) {
+          const lk = String(k).toLowerCase().trim();
+          const idx = headers.findIndex(h => String(h || "").toLowerCase().includes(lk));
+          if (idx >= 0 && cells[idx] !== undefined && String(cells[idx]).trim() !== "") {
+            return String(cells[idx]).trim();
+          }
+        }
+      }
+
+      return "";
     }
 
     function extractHeightInfo(sec, cells) {
       const direct = getField(sec, cells, ["ketinggian", "tinggi bangunan", "tinggi"], -1);
-      if (direct) return direct;
+      if (direct && !isPhoneOrExtLike(direct)) return direct;
       const allText = (cells || []).join(" ");
       const m = allText.match(/ketinggian\s*[:\-]?\s*([0-9.,]+\s*m(?:\s*dpl)?)/i);
       return m ? m[1] : "";
@@ -1401,7 +1526,7 @@
 
     function extractElectricalInfo(sec, cells) {
       const direct = getField(sec, cells, ["kelistrikan", "kapasitas listrik", "daya listrik", "genset", "kva", "mw"], -1);
-      if (direct) return direct;
+      if (direct && !isPhoneOrExtLike(direct)) return direct;
       const allText = (cells || []).join(" ");
       const matches = [];
       const listrikMatch = allText.match(/(?:kapasitas\s*listrik|daya\s*listrik|pln|listrik)\s*[:\-]?\s*[^•\n]+/i);
@@ -1468,7 +1593,9 @@
       const c = (bldgRow && bldgRow.cells) || [];
       const namaGedung = getField(secProfil, c, ["nama gedung"], 1) || selectedBuilding;
       const jmlLantai = getField(secProfil, c, ["jumlah lantai", "lantai"], 2);
-      const luas = getField(secProfil, c, ["luas"], 3);
+      const luasRaw = getField(secProfil, c, ["luas bangunan", "luas gfa", "luas"], 3);
+      const luasNum = parseNum(luasRaw);
+      const luasFormatted = formatAreaValue(luasRaw);
       const ketinggian = extractHeightInfo(secProfil, c);
       const kap = getField(secProfil, c, ["kapasitas"], 4);
       const liftP = getField(secProfil, c, ["lift penumpang", "penumpang"], 5);
@@ -1498,7 +1625,7 @@
             </div>
             <div class="stat-card" data-watermark="📐">
               <div class="stat-top-row"><span class="stat-label">Luas GFA</span><span class="stat-icon-circle">📐</span></div>
-              <div class="stat-val">${luas ? `${esc(luas)} m²` : "-"}</div>
+              <div class="stat-val">${luasNum > 0 ? `${luasNum.toLocaleString("id-ID")} m²` : esc(luasFormatted)}</div>
               <div class="stat-sub">Luas Bangunan</div>
             </div>
             <div class="stat-card" data-watermark="🛗">
@@ -1523,7 +1650,7 @@
             </div>
             ${renderTagChips(desc)}
             <div class="meta-list">
-              <div class="meta-item"><span>📐 Luas</span><strong>${luas ? `${esc(luas)} m²` : "-"}</strong></div>
+              <div class="meta-item"><span>📐 Luas</span><strong>${esc(luasFormatted)}</strong></div>
               <div class="meta-item"><span>📏 Tinggi</span><strong>${ketinggian ? esc(ketinggian) : `<span class="empty-hint">Kosong</span>`}</strong></div>
               <div class="meta-item"><span>👥 Kapasitas</span><strong>${kap ? `${esc(kap)} Org` : `<span class="empty-hint">Kosong</span>`}</strong></div>
               <div class="meta-item"><span>🅿️ Parkir</span><strong>${esc(pMobil || "-")} Mbl • ${esc(pMotor || "-")} Mtr</strong></div>
@@ -1835,9 +1962,10 @@
         const c = r.cells;
         const nama = getField(sec, c, ["nama gedung"], 1);
         const jmlLantai = parseNum(getField(sec, c, ["jumlah lantai", "lantai"], 2));
-        const luas = parseNum(getField(sec, c, ["luas", "gfa"], 3));
-        const pMobil = parseNum(getField(sec, c, ["mobil"], 7));
-        const pMotor = parseNum(getField(sec, c, ["motor"], 8));
+        const luasRaw = getField(sec, c, ["luas bangunan", "luas gfa", "luas"], 3);
+        const luas = parseNum(luasRaw);
+        const pMobil = parseNum(getField(sec, c, ["parkir mobil", "mobil"], 7));
+        const pMotor = parseNum(getField(sec, c, ["parkir motor", "motor"], 8));
         const liftP = parseNum(getField(sec, c, ["lift penumpang", "penumpang"], 5));
         const liftS = parseNum(getField(sec, c, ["lift servis", "servis"], 6));
 
@@ -1846,7 +1974,7 @@
         totalParkir += (pMobil + pMotor);
         totalLift += (liftP + liftS);
 
-        return { idx, nama, jmlLantai, luas, pMobil, pMotor, liftTotal: liftP + liftS };
+        return { idx, nama, jmlLantai, luas, luasFormatted: formatAreaValue(luasRaw), pMobil, pMotor, liftTotal: liftP + liftS };
       });
 
       const maxLuas = Math.max(...chartItems.map(x => x.luas), 1);
@@ -1861,17 +1989,17 @@
           </div>
           <div class="stat-card" data-watermark="🗂️">
             <div class="stat-top-row"><span class="stat-label">Total Lantai</span><span class="stat-icon-circle">🗂️</span></div>
-            <div class="stat-val">${totalLantai || 58} Lantai</div>
+            <div class="stat-val">${totalLantai > 0 ? totalLantai.toLocaleString("id-ID") + " Lantai" : "-"}</div>
             <div class="stat-sub">SB, B1 & B2</div>
           </div>
           <div class="stat-card" data-watermark="📐">
             <div class="stat-top-row"><span class="stat-label">Luas GFA</span><span class="stat-icon-circle">📐</span></div>
-            <div class="stat-val">${totalLuas.toLocaleString("id-ID")} m²</div>
+            <div class="stat-val">${totalLuas > 0 ? totalLuas.toLocaleString("id-ID") + " m²" : "-"}</div>
             <div class="stat-sub">Lahan 33.228 m²</div>
           </div>
           <div class="stat-card" data-watermark="🅿️">
             <div class="stat-top-row"><span class="stat-label">Parkir & Lift</span><span class="stat-icon-circle">🅿️</span></div>
-            <div class="stat-val">${totalParkir.toLocaleString("id-ID")} SRP</div>
+            <div class="stat-val">${totalParkir > 0 ? totalParkir.toLocaleString("id-ID") + " SRP" : "-"}</div>
             <div class="stat-sub">${totalLift} Unit Lift</div>
           </div>
         </div>
@@ -1892,7 +2020,7 @@
                 <div class="chart-row">
                   <div class="chart-row-top">
                     <span class="chart-name">${esc(item.nama)}</span>
-                    <span class="chart-val">${item.luas ? item.luas.toLocaleString("id-ID") + " m²" : "-"}</span>
+                    <span class="chart-val">${esc(item.luasFormatted)}</span>
                   </div>
                   <div class="bar-track" title="Luas Bangunan">
                     <div class="bar-fill-blue" style="width:${pctLuas}%"></div>
@@ -1924,7 +2052,8 @@
         const nama = getField(sec, c, ["nama gedung"], 1);
         if (!cocokGedung(nama)) return;
         const jmlLantai = getField(sec, c, ["jumlah lantai", "lantai"], 2);
-        const luas = getField(sec, c, ["luas"], 3);
+        const luasRaw = getField(sec, c, ["luas bangunan", "luas gfa", "luas"], 3);
+        const luasFormatted = formatAreaValue(luasRaw);
         const kap = getField(sec, c, ["kapasitas"], 4);
         const liftP = getField(sec, c, ["lift penumpang", "penumpang"], 5);
         const liftS = getField(sec, c, ["lift servis", "servis"], 6);
@@ -1946,7 +2075,7 @@
             </div>
             ${renderTagChips(desc)}
             <div class="meta-list">
-              <div class="meta-item"><span>📐 Luas</span><strong>${luas ? `${esc(luas)} m²` : "-"}</strong></div>
+              <div class="meta-item"><span>📐 Luas</span><strong>${esc(luasFormatted)}</strong></div>
               <div class="meta-item"><span>👥 Kapasitas</span><strong>${kapPenghuni}</strong></div>
               <div class="meta-item"><span>🛗 Lift</span><strong>${esc(liftP || "-")} Pnp • ${esc(liftS || "-")} Srv</strong></div>
               <div class="meta-item"><span>🅿️ Parkir</span><strong>${esc(pMobil || "-")} Mbl • ${esc(pMotor || "-")} Mtr</strong></div>
