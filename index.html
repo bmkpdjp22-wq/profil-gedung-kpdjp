@@ -577,8 +577,14 @@
     async function loadAllData() {
       const status = document.getElementById('statusText');
       status.innerHTML = '<span class="pill pill-load">⏳ Memuat data terbaru...</span>';
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
       try {
-        const res = await fetch(APPS_SCRIPT_URL + '?action=getAll&t=' + Date.now(), { redirect: 'follow' });
+        const res = await fetch(APPS_SCRIPT_URL + '?action=getAll&t=' + Date.now(), {
+          redirect: 'follow',
+          signal: controller.signal
+        });
+        clearTimeout(timer);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
         if (json.status !== 'success') throw new Error(json.message || 'Gagal memuat data');
@@ -587,8 +593,12 @@
         status.innerHTML = `<span class="pill pill-ok">● Terhubung Live</span> Diperbarui: ${t}`;
         renderActiveView();
       } catch (err) {
-        status.innerHTML = `<span class="pill pill-err">● Gagal memuat</span> ${err.message}`;
-        document.getElementById('contentArea').innerHTML = `<div class="empty-state">Gagal memuat data: ${escapeHtml(err.message)}</div>`;
+        clearTimeout(timer);
+        const msg = err.name === 'AbortError'
+          ? 'Koneksi ke Google Apps Script terlalu lama (timeout 15 detik). Periksa deployment/izin akses Web App.'
+          : err.message;
+        status.innerHTML = `<span class="pill pill-err">● Gagal memuat</span> ${escapeHtml(msg)}`;
+        document.getElementById('contentArea').innerHTML = `<div class="empty-state">Gagal memuat data: ${escapeHtml(msg)}<br><br><button type="button" class="btn btn-gold" onclick="loadAllData()">↻ Coba Muat Ulang</button></div>`;
       }
     }
 
@@ -688,8 +698,7 @@
         return {
           category: 'Spesifikasi',
           title: c1 || 'Informasi',
-          detail: [c2, c3 ? 'Kontak: ' + c3 : ''].filter(Boolean).join('
-'),
+          detail: [c2, c3 ? 'Kontak: ' + c3 : ''].filter(Boolean).join('\n'),
           editColIndex: 2,
           editLabel: headers[2] || 'Data Terpasang'
         };
