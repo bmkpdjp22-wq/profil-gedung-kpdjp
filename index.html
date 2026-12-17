@@ -445,6 +445,43 @@
       background: #fef08a;
     }
     @media (max-width: 640px) {
+      body {
+        padding-bottom: 108px;
+      }
+      .sub-filters {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 120;
+        background: rgba(10, 31, 68, 0.96);
+        backdrop-filter: blur(10px);
+        border-top: 2px solid var(--gold);
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        margin-bottom: 0;
+        box-shadow: 0 -8px 24px rgba(10, 31, 68, 0.24);
+      }
+      .sub-filters .chip {
+        background: rgba(255, 255, 255, 0.12);
+        color: #f8fafc;
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+      .sub-filters .chip:hover {
+        background: rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+        border-color: var(--gold);
+      }
+      .sub-filters .chip.active {
+        background: var(--gold);
+        color: var(--navy);
+        border-color: var(--gold);
+      }
+      .toast {
+        bottom: 72px;
+      }
+    }
+
+    @media (max-width: 640px) {
       .ppt-clean-row {
         flex-direction: column;
         gap: 5px;
