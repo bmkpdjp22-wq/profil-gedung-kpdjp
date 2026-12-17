@@ -23,7 +23,7 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --shadow: 0 4px 20px rgba(10, 31, 68, 0.06);
+      --shadow: 0 4px 18px rgba(10, 31, 68, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,14 +31,14 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 64px;
+      line-height: 1.45;
+      padding-bottom: 56px;
     }
 
     .hero {
       background: radial-gradient(circle at top right, #1e4e8c 0%, var(--navy) 65%);
       color: #fff;
-      padding: 20px 16px 28px;
+      padding: 18px 16px 24px;
       border-bottom: 4px solid var(--gold);
     }
     .hero-inner { max-width: 1200px; margin: 0 auto; }
@@ -48,7 +48,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
@@ -77,35 +76,16 @@
     .btn-danger { background: var(--rose); color: #fff; }
     .btn-success { background: var(--emerald); color: #fff; }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-    }
-    .stat-card {
-      background: rgba(255,255,255,0.11);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 14px; padding: 12px 14px;
-      display: flex; align-items: center; gap: 12px;
-    }
-    .stat-icon {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: rgba(234, 179, 8, 0.22);
-      display: grid; place-items: center; font-size: 1.15rem; flex-shrink: 0;
-    }
-    .stat-val { font-size: 1.08rem; font-weight: 800; color: #fff; line-height: 1.2; }
-    .stat-lbl { font-size: 0.72rem; color: #cbd5e1; font-weight: 500; }
-
     .container {
-      max-width: 1200px; margin: -14px auto 0;
+      max-width: 1200px; margin: -12px auto 0;
       padding: 0 14px; position: relative; z-index: 2;
     }
 
     .status-bar {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 14px;
+      border-radius: 12px; padding: 9px 14px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px; box-shadow: var(--shadow); margin-bottom: 16px;
+      gap: 8px; box-shadow: var(--shadow); margin-bottom: 14px;
       font-size: 0.8rem; color: var(--muted);
     }
     .pill {
@@ -124,7 +104,7 @@
     }
     .sheet-tab {
       background: var(--card); border: 1.5px solid var(--border);
-      border-radius: 14px; padding: 12px 14px; cursor: pointer;
+      border-radius: 14px; padding: 11px 14px; cursor: pointer;
       text-align: left; transition: all 0.18s ease;
       box-shadow: 0 1px 3px rgba(0,0,0,0.03);
     }
@@ -134,17 +114,17 @@
       color: #fff; border-color: var(--navy);
       box-shadow: 0 8px 20px rgba(10,31,68,0.18);
     }
-    .sheet-tab .t-icon { font-size: 1.15rem; margin-bottom: 4px; }
+    .sheet-tab .t-icon { font-size: 1.15rem; margin-bottom: 3px; }
     .sheet-tab .t-name { font-size: 0.85rem; font-weight: 700; line-height: 1.25; }
     .sheet-tab .t-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
     .sheet-tab.active .t-sub { color: #bfdbfe; }
 
-    .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
     .search-wrap { position: relative; }
     .search-wrap input {
-      width: 100%; padding: 12px 16px 12px 42px;
+      width: 100%; padding: 11px 16px 11px 42px;
       border: 1.5px solid var(--border); border-radius: 12px;
-      font-size: 0.9rem; font-family: inherit; background: var(--card);
+      font-size: 0.88rem; font-family: inherit; background: var(--card);
       outline: none; box-shadow: var(--shadow);
     }
     .search-wrap input:focus { border-color: var(--blue); }
@@ -158,7 +138,7 @@
       padding-bottom: 4px; -webkit-overflow-scrolling: touch;
     }
     .chip {
-      white-space: nowrap; padding: 7px 13px; border-radius: 999px;
+      white-space: nowrap; padding: 6px 13px; border-radius: 999px;
       background: var(--card); border: 1px solid var(--border);
       font-size: 0.78rem; font-weight: 600; color: var(--text);
       cursor: pointer; transition: all 0.15s ease; font-family: inherit;
@@ -171,7 +151,7 @@
 
     .edit-banner {
       display: none; background: #fffbeb; border: 1.5px solid #fcd34d;
-      border-radius: 12px; padding: 11px 14px; margin-bottom: 14px;
+      border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
       font-size: 0.82rem; color: #78350f;
     }
     .edit-banner.show { display: block; }
@@ -191,49 +171,89 @@
     }
     .view-toggle button.active { background: var(--navy); color: #fff; }
 
-    .section-block { margin-bottom: 22px; }
+    .section-block { margin-bottom: 20px; }
     .section-title {
       display: flex; align-items: center; gap: 8px;
-      font-size: 0.94rem; font-weight: 800; color: var(--navy);
-      margin-bottom: 12px; padding: 8px 12px;
+      font-size: 0.92rem; font-weight: 800; color: var(--navy);
+      margin-bottom: 10px; padding: 8px 12px;
       background: #e2e8f0; border-left: 4px solid var(--gold);
       border-radius: 8px;
     }
+
+    /* Ringkas 1 kotak langsung pada intinya dengan ilustrasi grafis SVG */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 12px;
     }
     .info-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px 15px; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .card-head {
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .card-title { font-size: 0.9rem; font-weight: 700; color: var(--navy); }
-    .card-badge {
-      font-size: 0.7rem; font-weight: 700; padding: 3px 8px;
-      border-radius: 6px; background: var(--sky); color: var(--blue);
-      white-space: nowrap;
+    .graphic-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #eff6ff, #dbeafe);
+      border: 1px solid #bfdbfe;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
-    .field-list { display: flex; flex-direction: column; gap: 6px; }
-    .field-item {
-      background: #f8fafc; border: 1px solid #eef2f6;
-      border-radius: 9px; padding: 7px 10px; font-size: 0.8rem;
-      display: flex; flex-direction: column; gap: 2px;
+    .graphic-badge svg {
+      width: 26px;
+      height: 26px;
     }
-    .field-item.editable {
-      cursor: pointer; border: 1px dashed #d97706; background: #fefce8;
+    .card-heading-wrap {
+      flex: 1;
+      min-width: 0;
     }
-    .field-item.editable:hover { background: #fef08a; }
-    .field-label {
-      font-size: 0.68rem; font-weight: 700; color: var(--muted);
-      text-transform: uppercase; letter-spacing: 0.03em;
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
     }
-    .field-value { font-size: 0.82rem; color: var(--text); font-weight: 500; word-break: break-word; }
-    .field-value.empty { color: #94a3b8; font-style: italic; }
+    .card-pic {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .card-core {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      color: var(--text);
+      font-weight: 500;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+    .card-core.editable {
+      cursor: pointer;
+      border: 1.5px dashed #d97706;
+      background: #fefce8;
+    }
+    .card-core.editable:hover {
+      background: #fef08a;
+    }
+    .card-core.empty {
+      color: #94a3b8;
+      font-style: italic;
+    }
 
     .table-card {
       background: var(--card); border: 1px solid var(--border);
@@ -303,37 +323,6 @@
           <button type="button" class="btn btn-gold" id="btnAuth" onclick="toggleAuthModal()">🔒 Mode Edit BM</button>
         </div>
       </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-icon">🏢</div>
-          <div>
-            <div class="stat-val">4 Gedung</div>
-            <div class="stat-lbl">Kompleks Utama KPDJP</div>
-          </div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">🛗</div>
-          <div>
-            <div class="stat-val">30 Lantai</div>
-            <div class="stat-lbl">Gedung Mar'ie Muhammad</div>
-          </div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">🏥</div>
-          <div>
-            <div class="stat-val">16 Lantai</div>
-            <div class="stat-lbl">Gedung Bhakti</div>
-          </div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">⚙️</div>
-          <div>
-            <div class="stat-val">6 Lantai × 2</div>
-            <div class="stat-lbl">Gedung Cakti & Buddhi</div>
-          </div>
-        </div>
-      </div>
     </div>
   </header>
 
@@ -347,19 +336,19 @@
 
     <div class="toolbar">
       <div class="search-wrap">
-        <input type="search" id="searchInput" placeholder="Cari lantai, unit kerja, fasilitas, ekstensi telepon, lift, atau K3..." oninput="renderActiveView()" />
+        <input type="search" id="searchInput" placeholder="Cari lantai, unit kerja, fasilitas, ekstensi telepon, lift, genset, atau K3..." oninput="renderActiveView()" />
       </div>
       <div class="sub-filters" id="subFilters"></div>
     </div>
 
     <div class="edit-banner" id="editBanner">
-      <strong>Mode Edit BM Aktif (bmkpdjp22@gmail.com):</strong> Klik kolom berwarna kuning bertanda garis putus-putus untuk mengubah isi teks dan langsung menyimpannya ke Google Sheet.
+      <strong>Mode Edit BM Aktif (bmkpdjp22@gmail.com):</strong> Klik kotak isi informasi untuk mengubah teks dan menyimpannya ke Google Sheet.
     </div>
 
     <div class="view-bar">
       <div style="font-size:0.84rem; font-weight:700; color:var(--navy);" id="resultInfo">Memuat data...</div>
       <div class="view-toggle">
-        <button type="button" id="btnViewCards" class="active" onclick="setViewMode('cards')">▦ Kartu Infografis</button>
+        <button type="button" id="btnViewCards" class="active" onclick="setViewMode('cards')">▦ Kartu Ringkas</button>
         <button type="button" id="btnViewTable" onclick="setViewMode('table')">☰ Tabel</button>
       </div>
     </div>
@@ -406,6 +395,29 @@
       { key: 'Gedung_Buddhi', icon: '🏥', label: 'Gedung Buddhi', sub: '6 Lantai • Poliklinik' },
       { key: 'Gedung_Bhakti', icon: '📚', label: 'Gedung Bhakti', sub: '16 Lantai • Layanan' }
     ];
+
+    const GRAPHICS = {
+      genset: `<svg viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="18" height="15" rx="3" fill="#153e75"/><rect x="7" y="11" width="12" height="4" rx="1" fill="#eab308"/><circle cx="10" cy="19" r="1.5" fill="#fff"/><circle cx="15" cy="19" r="1.5" fill="#fff"/><path d="M22 14h4l2 3v6h-6" stroke="#0a1f44" stroke-width="2" stroke-linejoin="round"/><path d="M13 4l-2 4h3l-1 4" stroke="#eab308" stroke-width="2" stroke-linecap="round"/></svg>`,
+      listrik: `<svg viewBox="0 0 32 32" fill="none"><rect x="6" y="5" width="20" height="22" rx="4" fill="#0a1f44"/><path d="M17 9l-5 7h4l-1 7 5-7h-4l1-7z" fill="#eab308"/></svg>`,
+      lift: `<svg viewBox="0 0 32 32" fill="none"><rect x="6" y="4" width="20" height="24" rx="3" stroke="#0a1f44" stroke-width="2" fill="#fff"/><line x1="16" y1="4" x2="16" y2="28" stroke="#94a3b8" stroke-width="1.5"/><path d="M10 11l2-2 2 2M20 21l2 2 2-2" stroke="#153e75" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      parkir: `<svg viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="24" height="20" rx="4" fill="#153e75"/><path d="M12 21V11h5a3 3 0 0 1 0 6h-5" stroke="#eab308" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+      lantai: `<svg viewBox="0 0 32 32" fill="none"><rect x="7" y="5" width="18" height="22" rx="2" fill="#0a1f44"/><rect x="10" y="9" width="4" height="3" fill="#eab308"/><rect x="18" y="9" width="4" height="3" fill="#eab308"/><rect x="10" y="15" width="4" height="3" fill="#93c5fd"/><rect x="18" y="15" width="4" height="3" fill="#93c5fd"/><rect x="10" y="21" width="4" height="3" fill="#93c5fd"/><rect x="18" y="21" width="4" height="3" fill="#93c5fd"/></svg>`,
+      chiller: `<svg viewBox="0 0 32 32" fill="none"><rect x="5" y="7" width="22" height="18" rx="4" fill="#0369a1"/><circle cx="12" cy="16" r="4" stroke="#bae6fd" stroke-width="2"/><circle cx="21" cy="16" r="4" stroke="#eab308" stroke-width="2"/></svg>`,
+      k3: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 4l12 22H4L16 4z" fill="#eab308" stroke="#0a1f44" stroke-width="1.8"/><rect x="15" y="12" width="2" height="7" rx="1" fill="#0a1f44"/><circle cx="16" cy="22" r="1.4" fill="#0a1f44"/></svg>`,
+      gedung: `<svg viewBox="0 0 32 32" fill="none"><rect x="6" y="6" width="20" height="22" rx="2" fill="#153e75"/><rect x="10" y="10" width="3" height="3" fill="#eab308"/><rect x="15" y="10" width="3" height="3" fill="#eab308"/><rect x="20" y="10" width="3" height="3" fill="#eab308"/><rect x="10" y="16" width="3" height="3" fill="#fff"/><rect x="15" y="16" width="3" height="3" fill="#fff"/><rect x="20" y="16" width="3" height="3" fill="#fff"/></svg>`
+    };
+
+    function pickGraphic(labelText, combinedText) {
+      const t = `${labelText} ${combinedText}`.toLowerCase();
+      if (t.includes('genset') || t.includes('ats') || t.includes('amf')) return GRAPHICS.genset;
+      if (t.includes('listrik') || t.includes('pln') || t.includes('kva') || t.includes('daya')) return GRAPHICS.listrik;
+      if (t.includes('lift') || t.includes('escalator') || t.includes('eskalator')) return GRAPHICS.lift;
+      if (t.includes('parkir') || t.includes('srp') || t.includes('mobil') || t.includes('motor')) return GRAPHICS.parkir;
+      if (t.includes('chiller') || t.includes('ac') || t.includes('hvac') || t.includes('stp')) return GRAPHICS.chiller;
+      if (t.includes('kebakaran') || t.includes('apar') || t.includes('darurat') || t.includes('k3') || t.includes('hydrant')) return GRAPHICS.k3;
+      if (t.includes('lantai') || t.includes('basement')) return GRAPHICS.lantai;
+      return GRAPHICS.gedung;
+    }
 
     let appData = { sheets: {}, webTexts: {}, updatedAt: null };
     let activeSheet = SHEETS[0].key;
@@ -489,6 +501,16 @@
       }
     }
 
+    function isHeaderRow(cells) {
+      const joined = cells.map(c => String(c || '').trim().toLowerCase()).join(' ');
+      return (
+        (joined.includes('no') && (joined.includes('parameter') || joined.includes('lantai'))) ||
+        joined.includes('data terpasang') ||
+        joined.includes('peruntukan lantai') ||
+        joined.includes('kontak / pic')
+      );
+    }
+
     function parseSheetRows(rows) {
       if (!rows || rows.length === 0) return { sections: [], headers: [] };
 
@@ -506,6 +528,9 @@
         const row = rows[r];
         const nonEmpty = row.filter(c => String(c).trim() !== '');
         if (nonEmpty.length === 0) continue;
+
+        // Buang baris template/header duplikat (seperti gambar 1)
+        if (isHeaderRow(row)) continue;
 
         if (nonEmpty.length === 1 && String(row[0] || '').trim().length > 2) {
           if (current.items.length > 0) sections.push(current);
@@ -571,6 +596,38 @@
       }
     }
 
+    function extractCoreInfo(cells, headers) {
+      // Deteksi pola spesifikasi gedung: [No, Parameter, Data Terpasang, Kontak/PIC, ...]
+      // atau pola lantai: [No/Lantai, Peruntukan, Ext Unit, Ext Security, Fasilitas/Lift, Status]
+      const c0 = String(cells[0] || '').trim();
+      const c1 = String(cells[1] || '').trim();
+      const c2 = String(cells[2] || '').trim();
+      const c3 = String(cells[3] || '').trim();
+      const c4 = String(cells[4] || '').trim();
+      const c5 = String(cells[5] || '').trim();
+
+      const isNumberedSpec = /^\d+$/.test(c0) && c1 && c2;
+      if (isNumberedSpec) {
+        return {
+          title: c1,
+          pic: c3 || '',
+          mainVal: c2,
+          mainColIndex: 2,
+          mainColLabel: headers[2] || 'Data Terpasang'
+        };
+      }
+
+      const title = c0 || c1 || 'Informasi';
+      const parts = [c1, c2, c3, c4, c5].filter(v => v && v !== '-');
+      return {
+        title: title,
+        pic: c3 && !c2 ? c3 : '',
+        mainVal: parts.join(' • '),
+        mainColIndex: c1 ? 1 : 2,
+        mainColLabel: headers[c1 ? 1 : 2] || 'Keterangan'
+      };
+    }
+
     function renderCardsView(area, headers, sections) {
       area.innerHTML = '';
       sections.forEach(sec => {
@@ -586,41 +643,43 @@
         grid.className = 'cards-grid';
 
         sec.items.forEach(item => {
+          const core = extractCoreInfo(item.cells, headers);
           const card = document.createElement('div');
           card.className = 'info-card';
 
-          const mainTitle = String(item.cells[0] || '').trim() || `Baris ${item.rowNumber}`;
-          const badgeText = String(item.cells[1] || '').trim();
+          const top = document.createElement('div');
+          top.className = 'card-top';
 
-          const head = document.createElement('div');
-          head.className = 'card-head';
-          head.innerHTML = `
-            <div class="card-title">${escapeHtml(mainTitle)}</div>
-            ${badgeText && badgeText.length <= 24 ? `<span class="card-badge">${escapeHtml(badgeText)}</span>` : ''}
+          const gBadge = document.createElement('div');
+          gBadge.className = 'graphic-badge';
+          gBadge.innerHTML = pickGraphic(core.title, core.mainVal);
+
+          const hWrap = document.createElement('div');
+          hWrap.className = 'card-heading-wrap';
+          hWrap.innerHTML = `
+            <div class="card-title">${escapeHtml(core.title)}</div>
+            ${core.pic ? `<div class="card-pic">📞 ${escapeHtml(core.pic)}</div>` : ''}
           `;
-          card.appendChild(head);
 
-          const list = document.createElement('div');
-          list.className = 'field-list';
+          top.appendChild(gBadge);
+          top.appendChild(hWrap);
+          card.appendChild(top);
 
-          for (let c = 0; c < headers.length; c++) {
-            const val = item.cells[c] !== undefined ? String(item.cells[c]).trim() : '';
-            if (!isEditMode && !val) continue;
-            if (c === 0 && !isEditMode) continue;
+          const coreBox = document.createElement('div');
+          coreBox.className = 'card-core' + (!core.mainVal ? ' empty' : '') + (isEditMode ? ' editable' : '');
+          coreBox.textContent = core.mainVal || (isEditMode ? '(Klik untuk mengisi data)' : '-');
 
-            const fi = document.createElement('div');
-            fi.className = 'field-item' + (isEditMode ? ' editable' : '');
-            fi.innerHTML = `
-              <div class="field-label">${escapeHtml(headers[c])}</div>
-              <div class="field-value ${!val ? 'empty' : ''}">${escapeHtml(val || '(klik untuk isi)')}</div>
-            `;
-            if (isEditMode) {
-              fi.onclick = () => openEditModal(activeSheet, item.rowNumber, c + 1, headers[c], val);
-            }
-            list.appendChild(fi);
+          if (isEditMode) {
+            coreBox.onclick = () => openEditModal(
+              activeSheet,
+              item.rowNumber,
+              core.mainColIndex + 1,
+              core.mainColLabel,
+              item.cells[core.mainColIndex] || ''
+            );
           }
 
-          card.appendChild(list);
+          card.appendChild(coreBox);
           grid.appendChild(card);
         });
 
