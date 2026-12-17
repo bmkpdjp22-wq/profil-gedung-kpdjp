@@ -3,445 +3,520 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Buku Saku Informasi Gedung KPDJP</title>
+  <title>Presentasi Buku Saku Informasi Gedung KPDJP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy: #0a1f44;
+      --navy-2: #0f2957;
       --blue: #153e75;
-      --blue-mid: #1d4ed8;
-      --sky: #eff6ff;
       --gold: #eab308;
-      --gold-dark: #ca8a04;
+      --gold-2: #facc15;
       --gold-soft: #fef9c3;
       --emerald: #059669;
       --emerald-soft: #d1fae5;
       --rose: #e11d48;
-      --bg: #f1f5f9;
-      --card: #ffffff;
+      --stage-bg: #0b162a;
+      --slide-bg: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --shadow: 0 6px 24px rgba(10, 31, 68, 0.06);
-      --shadow-hover: 0 12px 28px rgba(10, 31, 68, 0.12);
+      --shadow-slide: 0 24px 60px rgba(0, 0, 0, 0.35);
+      --shadow-card: 0 6px 20px rgba(10, 31, 68, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      background: radial-gradient(circle at top, #172d54 0%, var(--stage-bg) 65%);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 64px;
+      min-height: 100vh;
+      padding-bottom: 48px;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Header Hero */
-    .hero {
-      background: radial-gradient(circle at 85% 20%, #1e4e8c 0%, var(--navy) 70%);
+    /* Top Deck Bar */
+    .deck-bar {
+      background: rgba(10, 31, 68, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--gold);
       color: #fff;
-      padding: 20px 16px 32px;
-      border-bottom: 4px solid var(--gold);
-      position: relative;
-      overflow: hidden;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
     }
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 260px; height: 260px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(234,179,8,0.16) 0%, transparent 70%);
-      right: -60px; top: -80px;
-      pointer-events: none;
-    }
-    .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
-    .topbar {
+    .deck-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-icon {
-      width: 46px; height: 46px; border-radius: 13px;
-      background: rgba(234, 179, 8, 0.18); border: 1.5px solid var(--gold);
-      display: grid; place-items: center; font-size: 1.4rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    .deck-brand { display: flex; align-items: center; gap: 10px; }
+    .deck-badge {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 7px;
+      letter-spacing: 0.04em;
     }
-    .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; }
-    .brand p { font-size: 0.78rem; color: #bfdbfe; margin-top: 1px; }
+    .deck-title { font-size: 0.98rem; font-weight: 800; }
+    .deck-sub { font-size: 0.72rem; color: #bfdbfe; }
 
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .deck-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn {
-      border: none; border-radius: 11px; padding: 9px 15px;
-      font-size: 0.82rem; font-weight: 700; font-family: inherit;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      transition: all 0.16s ease;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
     }
     .btn:active { transform: scale(0.96); }
-    .btn-gold { background: var(--gold); color: var(--navy); box-shadow: 0 4px 12px rgba(234,179,8,0.3); }
-    .btn-gold:hover { background: #facc15; }
-    .btn-glass {
-      background: rgba(255,255,255,0.14); color: #fff;
-      border: 1px solid rgba(255,255,255,0.28);
-      backdrop-filter: blur(8px);
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-gold:hover { background: var(--gold-2); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
     }
-    .btn-glass:hover { background: rgba(255,255,255,0.24); }
+    .btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,0.22); }
+    .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-danger { background: var(--rose); color: #fff; }
     .btn-success { background: var(--emerald); color: #fff; }
 
-    .container {
-      max-width: 1200px; margin: -18px auto 0;
-      padding: 0 14px; position: relative; z-index: 2;
+    .slide-counter {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fef08a;
     }
 
-    .status-bar {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 13px; padding: 10px 15px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px; box-shadow: var(--shadow); margin-bottom: 16px;
-      font-size: 0.8rem; color: var(--muted);
+    /* Main Stage */
+    .stage {
+      max-width: 1280px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+
+    /* Slide Strip / Building Selector */
+    .slide-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .slide-strip::-webkit-scrollbar { display: none; }
+    .slide-thumb {
+      flex: 0 0 auto;
+      min-width: 165px;
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: 12px;
+      padding: 9px 12px;
+      color: #e2e8f0;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .slide-thumb:hover { border-color: var(--gold); background: rgba(255,255,255,0.14); }
+    .slide-thumb.active {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--gold);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .slide-thumb .st-num {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+    }
+    .slide-thumb.active .st-num { color: #b45309; }
+    .slide-thumb .st-name { font-size: 0.82rem; font-weight: 800; margin-top: 1px; }
+    .slide-thumb .st-sub { font-size: 0.7rem; opacity: 0.78; margin-top: 1px; }
+
+    /* Slide Canvas (PPT Slide Look) */
+    .slide-canvas {
+      background: var(--slide-bg);
+      border-radius: 20px;
+      box-shadow: var(--shadow-slide);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .slide-header {
+      background: linear-gradient(110deg, var(--navy) 0%, var(--blue) 68%, #1e4e8c 100%);
+      color: #fff;
+      padding: 22px 24px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .slide-kicker {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fde047;
+      margin-bottom: 4px;
+    }
+    .slide-header h2 { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; }
+    .slide-header p { font-size: 0.8rem; color: #dbeafe; margin-top: 2px; }
+
+    .slide-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
     }
     .pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
     }
     .pill-ok { background: var(--emerald-soft); color: #065f46; }
     .pill-edit { background: var(--gold-soft); color: #854d0e; }
     .pill-load { background: #e0f2fe; color: #0369a1; }
     .pill-err { background: #ffe4e6; color: #9f1239; }
 
-    /* Building Tabs */
-    .tab-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px; margin-bottom: 16px;
-    }
-    .sheet-tab {
-      background: var(--card); border: 1.5px solid var(--border);
-      border-radius: 14px; padding: 12px 14px; cursor: pointer;
-      text-align: left; transition: all 0.2s ease;
-      box-shadow: 0 2px 6px rgba(10,31,68,0.03);
-    }
-    .sheet-tab:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: var(--shadow); }
-    .sheet-tab.active {
-      background: linear-gradient(135deg, var(--navy), var(--blue));
-      color: #fff; border-color: var(--navy);
-      box-shadow: 0 10px 22px rgba(10,31,68,0.2);
-    }
-    .sheet-tab .t-icon { font-size: 1.2rem; margin-bottom: 4px; }
-    .sheet-tab .t-name { font-size: 0.86rem; font-weight: 700; line-height: 1.25; }
-    .sheet-tab .t-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
-    .sheet-tab.active .t-sub { color: #bfdbfe; }
+    .slide-body { padding: 20px 22px 26px; background: #f8fafc; }
 
-    /* Search & Filter */
-    .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-    .search-wrap { position: relative; }
-    .search-wrap input {
-      width: 100%; padding: 12px 16px 12px 44px;
-      border: 1.5px solid var(--border); border-radius: 13px;
-      font-size: 0.9rem; font-family: inherit; background: var(--card);
-      outline: none; box-shadow: var(--shadow);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    .edit-banner {
+      display: none;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      color: #78350f;
     }
-    .search-wrap input:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(21, 62, 117, 0.12);
+    .edit-banner.show { display: block; }
+
+    .slide-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .search-wrap::before {
-      content: "🔍"; position: absolute; left: 15px; top: 50%;
-      transform: translateY(-50%); font-size: 0.95rem;
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
     }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      background: #fff;
+      font-size: 0.86rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--blue); }
+    .search-box::before {
+      content: "🔍";
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.86rem;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .view-toggle button {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .view-toggle button.active { background: var(--navy); color: #fff; }
 
     .sub-filters {
-      display: flex; gap: 8px; overflow-x: auto;
-      padding-bottom: 4px; -webkit-overflow-scrolling: touch;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
       scrollbar-width: none;
     }
     .sub-filters::-webkit-scrollbar { display: none; }
     .chip {
-      white-space: nowrap; padding: 7px 14px; border-radius: 999px;
-      background: var(--card); border: 1px solid var(--border);
-      font-size: 0.78rem; font-weight: 600; color: var(--text);
-      cursor: pointer; transition: all 0.15s ease; font-family: inherit;
-    }
-    .chip:hover { border-color: var(--blue); color: var(--blue); }
-    .chip.active {
-      background: var(--gold); border-color: var(--gold-dark);
-      color: var(--navy); font-weight: 700;
-      box-shadow: 0 3px 10px rgba(234,179,8,0.28);
-    }
-
-    .edit-banner {
-      display: none; background: #fffbeb; border: 1.5px solid #fcd34d;
-      border-radius: 12px; padding: 11px 14px; margin-bottom: 14px;
-      font-size: 0.82rem; color: #78350f;
-    }
-    .edit-banner.show { display: block; }
-
-    .view-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 14px; gap: 8px; flex-wrap: wrap;
-    }
-    .view-toggle {
-      display: inline-flex; background: var(--card);
-      border: 1px solid var(--border); border-radius: 11px; padding: 3px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-    .view-toggle button {
-      border: none; background: transparent; padding: 6px 12px;
-      border-radius: 8px; font-size: 0.78rem; font-weight: 700;
-      color: var(--muted); cursor: pointer; font-family: inherit;
-      transition: all 0.15s ease;
-    }
-    .view-toggle button.active { background: var(--navy); color: #fff; }
-
-    /* Section Header */
-    .section-block { margin-bottom: 26px; }
-    .section-title {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 0.94rem; font-weight: 800; color: #fff;
-      margin-bottom: 14px; padding: 10px 15px;
-      background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 100%);
-      border-left: 5px solid var(--gold);
-      border-radius: 11px;
-      box-shadow: 0 4px 12px rgba(10,31,68,0.12);
-      letter-spacing: 0.01em;
-    }
-
-    /* Modern Cards */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 14px;
-    }
-    .info-card {
-      background: var(--card);
+      white-space: nowrap;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #fff;
       border: 1px solid var(--border);
-      border-top: 4px solid var(--card-accent, #153e75);
-      border-radius: 16px;
-      padding: 15px 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
     }
-    .info-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
+    .chip.active {
+      background: var(--gold);
+      border-color: #ca8a04;
+      color: var(--navy);
+      font-weight: 700;
     }
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .graphic-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
-      background: var(--badge-bg, linear-gradient(145deg, #eff6ff, #dbeafe));
-      border: 1px solid var(--badge-border, #bfdbfe);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .graphic-badge svg {
-      width: 28px;
-      height: 28px;
-    }
-    .card-heading-wrap {
-      flex: 1;
-      min-width: 0;
-    }
-    .card-cat-row {
+
+    .section-block { margin-bottom: 22px; }
+    .section-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      padding: 8px 13px;
+      background: #fff;
+      border-left: 5px solid var(--gold);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(10,31,68,0.04);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 3px;
     }
+    .section-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* Slide Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 13px;
+    }
+    .info-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--card-accent, #153e75);
+      border-radius: 14px;
+      padding: 14px 15px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .info-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(10,31,68,0.1);
+    }
+    .card-top { display: flex; align-items: flex-start; gap: 11px; }
+    .graphic-badge {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--badge-bg, #eff6ff);
+      border: 1px solid var(--badge-border, #bfdbfe);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .graphic-badge svg { width: 25px; height: 25px; }
     .card-cat-pill {
       display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--pill-bg, #e0f2fe);
-      color: var(--pill-text, #0369a1);
+      font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; padding: 2px 8px; border-radius: 999px;
+      background: var(--pill-bg, #dbeafe); color: var(--pill-text, #1e3a8a);
+      margin-bottom: 3px;
     }
-    .card-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.3;
-    }
+    .card-title { font-size: 0.92rem; font-weight: 800; color: var(--navy); line-height: 1.3; }
     .card-detail {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 11px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.8rem;
       color: #334155;
-      line-height: 1.48;
-      display: flex;
-      align-items: flex-start;
-      gap: 7px;
+      line-height: 1.45;
       white-space: pre-line;
       word-break: break-word;
-    }
-    .card-detail .d-icon {
-      font-size: 0.88rem;
-      flex-shrink: 0;
-      margin-top: 1px;
     }
     .card-detail.editable {
       cursor: pointer;
       border: 1.5px dashed #d97706;
       background: #fefce8;
     }
-    .card-detail.editable:hover {
-      background: #fef08a;
-    }
+    .card-detail.editable:hover { background: #fef08a; }
 
     /* Table View */
     .table-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 13px; overflow: hidden;
     }
-    .table-scroll { overflow-x: auto; max-height: 70vh; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 650px; }
-    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
-    th {
-      background: var(--navy); color: #fff; position: sticky;
-      top: 0; z-index: 5; font-size: 0.78rem;
-    }
+    .table-scroll { overflow-x: auto; max-height: 62vh; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; min-width: 620px; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 4; }
     tr:nth-child(even) td { background: #f8fafc; }
     td.editable-td { cursor: pointer; background: #fefce8 !important; }
     td.editable-td:hover { background: #fef08a !important; }
 
-    /* Modal */
+    /* Slide Footer Nav */
+    .slide-footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Modals */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(10,31,68,0.6);
+      position: fixed; inset: 0; background: rgba(10,31,68,0.65);
       backdrop-filter: blur(4px);
       display: none; align-items: center; justify-content: center;
       z-index: 200; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #fff; border-radius: 18px; max-width: 460px;
-      width: 100%; padding: 24px; box-shadow: 0 24px 52px rgba(0,0,0,0.26);
+      background: #fff; border-radius: 16px; max-width: 450px;
+      width: 100%; padding: 22px; box-shadow: 0 24px 52px rgba(0,0,0,0.3);
     }
-    .modal h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 4px; font-weight: 800; }
-    .modal .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
+    .modal h3 { font-size: 1.02rem; color: var(--navy); margin-bottom: 4px; font-weight: 800; }
+    .modal .meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
     .modal input, .modal textarea {
-      width: 100%; border: 1.5px solid var(--border); border-radius: 11px;
-      padding: 11px 13px; font-size: 0.92rem; font-family: inherit;
-      margin-bottom: 16px; outline: none;
+      width: 100%; border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 0.9rem; font-family: inherit;
+      margin-bottom: 14px; outline: none;
     }
     .modal input:focus, .modal textarea:focus { border-color: var(--blue); }
-    .modal textarea { min-height: 120px; resize: vertical; }
+    .modal textarea { min-height: 115px; resize: vertical; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
     .toast {
       position: fixed; bottom: 20px; right: 20px;
-      background: var(--navy); color: #fff; padding: 11px 16px;
-      border-radius: 11px; font-size: 0.84rem; font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.22); display: none; z-index: 300;
+      background: var(--navy); color: #fff; padding: 10px 16px;
+      border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25); display: none; z-index: 300;
     }
     .toast.show { display: block; }
 
     .empty-state {
-      background: var(--card); border: 1px dashed #cbd5e1;
-      border-radius: 14px; padding: 36px 18px; text-align: center;
-      color: var(--muted); font-size: 0.88rem;
+      background: #fff; border: 1px dashed #cbd5e1;
+      border-radius: 12px; padding: 32px 16px; text-align: center;
+      color: var(--muted); font-size: 0.86rem;
     }
 
-    /* Mobile Optimization */
     @media (max-width: 640px) {
-      .hero { padding: 16px 14px 26px; }
-      .brand h1 { font-size: 1.04rem; }
-      .brand p { font-size: 0.72rem; }
-      .actions { width: 100%; justify-content: flex-end; }
-      .btn { padding: 8px 12px; font-size: 0.78rem; }
-      .tab-row {
-        display: flex;
-        overflow-x: auto;
-        padding-bottom: 4px;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-      }
-      .tab-row::-webkit-scrollbar { display: none; }
-      .sheet-tab { min-width: 148px; flex-shrink: 0; padding: 10px 12px; }
-      .cards-grid { grid-template-columns: 1fr; gap: 11px; }
-      .info-card { padding: 13px 14px; }
-      .graphic-badge { width: 42px; height: 42px; }
-      .graphic-badge svg { width: 24px; height: 24px; }
-      .card-title { font-size: 0.92rem; }
-      .card-detail { font-size: 0.8rem; }
+      .deck-title { font-size: 0.88rem; }
+      .slide-header { padding: 16px; }
+      .slide-header h2 { font-size: 1.08rem; }
+      .slide-body { padding: 14px 12px 18px; }
+      .cards-grid { grid-template-columns: 1fr; gap: 10px; }
+      .slide-footer { padding: 10px 14px; flex-wrap: wrap; }
     }
   </style>
 </head>
 <body>
 
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="topbar">
-        <div class="brand">
-          <div class="brand-icon">🏛️</div>
-          <div>
-            <h1>Buku Saku Informasi Gedung KPDJP</h1>
-            <p>Jl. Jend. Gatot Subroto No. 40-42, Senayan, Jakarta Selatan</p>
+  <div class="deck-bar">
+    <div class="deck-bar-inner">
+      <div class="deck-brand">
+        <span class="deck-badge">PPT VIEW</span>
+        <div>
+          <div class="deck-title">Buku Saku Informasi Gedung KPDJP</div>
+          <div class="deck-sub">Jl. Jend. Gatot Subroto No. 40-42, Senayan, Jakarta Selatan</div>
+        </div>
+      </div>
+
+      <div class="deck-controls">
+        <button type="button" class="btn btn-ghost" id="btnPrevSlide" onclick="prevSlide()">◀ Prev</button>
+        <span class="slide-counter" id="slideCounter">Slide 1 / 5</span>
+        <button type="button" class="btn btn-ghost" id="btnNextSlide" onclick="nextSlide()">Next ▶</button>
+        <button type="button" class="btn btn-ghost" onclick="loadAllData()">↻</button>
+        <button type="button" class="btn btn-gold" id="btnAuth" onclick="toggleAuthModal()">🔒 Edit</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="stage">
+    <div class="slide-strip" id="slideStrip"></div>
+
+    <section class="slide-canvas">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker" id="slideKicker">SLIDE 01 • PROFIL KAWASAN</div>
+          <h2 id="slideHeading">Informasi Umum KPDJP</h2>
+          <p id="slideSubheading">Fasilitas Kawasan, Layanan Publik & Kontak Darurat 24 Jam</p>
+        </div>
+        <div class="slide-meta-right">
+          <div id="statusText"><span class="pill pill-load">⏳ Memuat...</span></div>
+          <div id="editStatus"></div>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="edit-banner" id="editBanner">
+          <strong>Mode Edit BM Aktif:</strong> Klik kotak isi informasi pada kartu mana pun untuk mengubah teks dan menyimpan langsung ke Google Sheet.
+        </div>
+
+        <div class="slide-toolbar">
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Cari fasilitas, lantai, lift, genset, atau nomor darurat..." oninput="renderActiveView()" />
+          </div>
+          <div class="view-toggle">
+            <button type="button" id="btnViewCards" class="active" onclick="setViewMode('cards')">▦ Kartu Slide</button>
+            <button type="button" id="btnViewTable" onclick="setViewMode('table')">☰ Tabel</button>
           </div>
         </div>
-        <div class="actions">
-          <button type="button" class="btn btn-glass" id="btnRefresh" onclick="loadAllData()">↻ Refresh</button>
-          <button type="button" class="btn btn-gold" id="btnAuth" onclick="toggleAuthModal()">🔒 Mode Edit</button>
+
+        <div class="sub-filters" id="subFilters"></div>
+        <div id="contentArea">
+          <div class="empty-state">Mengambil data terbaru dari Google Sheet...</div>
         </div>
       </div>
-    </div>
-  </header>
 
-  <main class="container">
-    <div class="status-bar">
-      <div id="statusText"><span class="pill pill-load">⏳ Menghubungkan ke Google Sheet...</span></div>
-      <div id="editStatus"></div>
-    </div>
-
-    <div class="tab-row" id="sheetTabs"></div>
-
-    <div class="toolbar">
-      <div class="search-wrap">
-        <input type="search" id="searchInput" placeholder="Cari lantai, masjid, klinik, bank, parkir, genset, lift, atau nomor darurat..." oninput="renderActiveView()" />
+      <div class="slide-footer">
+        <span id="resultInfo">Memuat data...</span>
+        <span>Gunakan tombol Prev / Next atau klik tab slide di atas</span>
       </div>
-      <div class="sub-filters" id="subFilters"></div>
-    </div>
-
-    <div class="edit-banner" id="editBanner">
-      <strong>Mode Edit BM Aktif:</strong> Klik kotak isi informasi untuk mengubah teks dan menyimpannya langsung ke Google Sheet.
-    </div>
-
-    <div class="view-bar">
-      <div style="font-size:0.84rem; font-weight:700; color:var(--navy);" id="resultInfo">Memuat data...</div>
-      <div class="view-toggle">
-        <button type="button" id="btnViewCards" class="active" onclick="setViewMode('cards')">▦ Kartu</button>
-        <button type="button" id="btnViewTable" onclick="setViewMode('table')">☰ Tabel</button>
-      </div>
-    </div>
-
-    <div id="contentArea">
-      <div class="empty-state">Mengambil data terbaru dari Google Sheet Buku_Saku_Informasi_Gedung_KPDJP-v9...</div>
-    </div>
+    </section>
   </main>
 
   <div class="modal-backdrop" id="editModal">
     <div class="modal">
-      <h3>Edit Informasi Gedung</h3>
+      <h3>Edit Informasi Slide</h3>
       <p class="meta" id="editModalMeta"></p>
       <textarea id="editModalInput" placeholder="Masukkan teks baru..."></textarea>
       <div class="modal-actions">
@@ -469,110 +544,53 @@
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz4glkHoUrMcHv7BIr5FoN0ESlcUIME-4qtug0a9lwXdb4tETuV74yGiafmknPk_dxslA/exec';
     const EDIT_PASSWORD = 'KapalApi';
 
-    const SHEETS = [
-      { key: 'Informasi_Umum_KPDJP', icon: 'ℹ️', label: 'Informasi Umum', sub: 'Fasilitas & Kontak' },
-      { key: 'Gedung_Marie_Muhammad', icon: '🏙️', label: "Gedung Mar'ie Muhammad", sub: '30 Lantai (B2–Lt.27)' },
-      { key: 'Gedung_Cakti', icon: '⚙️', label: 'Gedung Cakti', sub: '6 Lantai • BAS/MEP' },
-      { key: 'Gedung_Buddhi', icon: '🏥', label: 'Gedung Buddhi', sub: '6 Lantai • Poliklinik' },
-      { key: 'Gedung_Bhakti', icon: '📚', label: 'Gedung Bhakti', sub: '16 Lantai • Layanan' }
+    const SLIDES = [
+      { key: 'Informasi_Umum_KPDJP', kicker: 'SLIDE 01 • PROFIL KAWASAN', title: 'Informasi Umum KPDJP', sub: 'Fasilitas Kawasan, Layanan Publik & Kontak Darurat 24 Jam', thumbSub: 'Fasilitas & Kontak' },
+      { key: 'Gedung_Marie_Muhammad', kicker: 'SLIDE 02 • GEDUNG UTAMA', title: "Gedung Mar'ie Muhammad", sub: 'Spesifikasi Teknis, Utilitas & Peruntukan Lantai (B2–Lt.27)', thumbSub: '30 Lantai (B2–Lt.27)' },
+      { key: 'Gedung_Cakti', kicker: 'SLIDE 03 • UTILITAS & MEP', title: 'Gedung Cakti', sub: 'Sistem BAS/MEP, Panel Utama & Operasional Gedung', thumbSub: '6 Lantai • BAS/MEP' },
+      { key: 'Gedung_Buddhi', kicker: 'SLIDE 04 • KESEHATAN & LAYANAN', title: 'Gedung Buddhi', sub: 'Poliklinik Kesehatan, Ambulans & Fasilitas Gedung', thumbSub: '6 Lantai • Poliklinik' },
+      { key: 'Gedung_Bhakti', kicker: 'SLIDE 05 • LAYANAN GEDUNG', title: 'Gedung Bhakti', sub: 'Peruntukan Lantai, Lift & Sistem Pendukung Gedung', thumbSub: '16 Lantai • Layanan' }
     ];
 
     const THEMES = {
-      ibadah: {
-        accent: '#059669', bg: '#ecfdf5', border: '#a7f3d0', pillBg: '#d1fae5', pillText: '#065f46',
-        svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 4c-3.5 3.2-7 6.3-7 11h14c0-4.7-3.5-7.8-7-11z" fill="#059669"/><rect x="7" y="15" width="18" height="12" rx="2" fill="#047857"/><path d="M13 27v-6a3 3 0 0 1 6 0v6" fill="#fef08a"/><circle cx="16" cy="4" r="1.4" fill="#eab308"/></svg>`
-      },
-      kesehatan: {
-        accent: '#e11d48', bg: '#fff1f2', border: '#fecdd3', pillBg: '#ffe4e6', pillText: '#9f1239',
-        svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="18" rx="4" fill="#e11d48"/><rect x="13.5" y="12" width="5" height="10" rx="1" fill="#fff"/><rect x="11" y="14.5" width="10" height="5" rx="1" fill="#fff"/><path d="M12 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#9f1239" stroke-width="2"/></svg>`
-      },
-      taman: {
-        accent: '#16a34a', bg: '#f0fdf4', border: '#bbf7d0', pillBg: '#dcfce7', pillText: '#166534',
-        svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="14.5" y="18" width="3" height="10" rx="1" fill="#78350f"/><circle cx="16" cy="12" r="7" fill="#16a34a"/><circle cx="11" cy="15" r="4.5" fill="#22c55e"/><circle cx="21" cy="15" r="4.5" fill="#15803d"/></svg>`
-      },
-      bank: {
-        accent: '#2563eb', bg: '#eff6ff', border: '#bfdbfe', pillBg: '#dbeafe', pillText: '#1e40af',
-        svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 4l12 6H4l12-6z" fill="#1d4ed8"/><rect x="6" y="12" width="3" height="10" fill="#2563eb"/><rect x="14.5" y="12" width="3" height="10" fill="#2563eb"/><rect x="23" y="12" width="3" height="10" fill="#2563eb"/><rect x="4" y="23" width="24" height="3.5" rx="1" fill="#0a1f44"/></svg>`
-      },
-      makan: {
-        accent: '#d97706', bg: '#fffbeb', border: '#fde68a', pillBg: '#fef3c7', pillText: '#92400e',
-        svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M8 6v8a3 3 0 0 0 6 0V6" stroke="#d97706" stroke-width="2" stroke-linecap="round"/><line x1="11" y1="6" x2="11" y2="26" stroke="#d97706" stroke-width="2" stroke-linecap="round"/><path d="M22 6v20M22 6c3 0 4 4 4 8h-4" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
-      },
-      ibu: {
-        accent: '#db2777', bg: '#fdf2f8', border: '#fbcfe8', pillBg: '#fce7f3', pillText: '#9d174d',
-        svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="9" r="3.5" fill="#db2777"/><circle cx="21" cy="12" r="2.5" fill="#f472b6"/><path d="M7 26v-5a6 6 0 0 1 12 0v5" fill="#ec4899"/><path d="M18 26v-3a4 4 0 0 1 8 0v3" fill="#f9a8d4"/></svg>`
-      },
-      difabel: {
-        accent: '#0284c7', bg: '#f0f9ff', border: '#bae6fd', pillBg: '#e0f2fe', pillText: '#075985',
-        svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="14" cy="7" r="2.5" fill="#0284c7"/><path d="M13 11v8h7l3 6" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 16a5.5 5.5 0 1 0 7 6.5" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round"/></svg>`
-      },
-      logistik: {
-        accent: '#92400e', bg: '#fef3c7', border: '#fcd34d', pillBg: '#fde68a', pillText: '#78350f',
-        svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 4l11 5.5v13L16 28 5 22.5v-13L16 4z" fill="#b45309"/><path d="M5 9.5L16 15l11-5.5M16 15v13" stroke="#fef3c7" stroke-width="1.8"/></svg>`
-      },
-      parkir: {
-        accent: '#153e75', bg: '#eff6ff', border: '#bfdbfe', pillBg: '#dbeafe', pillText: '#1e3a8a',
-        svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="4" y="5" width="24" height="22" rx="5" fill="#153e75"/><path d="M12 22V10h5.5a3.5 3.5 0 0 1 0 7H12" stroke="#eab308" stroke-width="2.6" stroke-linecap="round"/></svg>`
-      },
-      rokok: {
-        accent: '#475569', bg: '#f1f5f9', border: '#cbd5e1', pillBg: '#e2e8f0', pillText: '#334155',
-        svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="4" y="18" width="18" height="4.5" rx="1" fill="#475569"/><rect x="22" y="18" width="5" height="4.5" rx="1" fill="#d97706"/><path d="M23 14c0-2 2-2 2-4s-2-2-2-4" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/></svg>`
-      },
-      genset: {
-        accent: '#ca8a04', bg: '#fefce8', border: '#fde047', pillBg: '#fef9c3', pillText: '#854d0e',
-        svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="18" height="15" rx="3" fill="#153e75"/><rect x="7" y="11" width="12" height="4" rx="1" fill="#eab308"/><circle cx="10" cy="19" r="1.5" fill="#fff"/><circle cx="15" cy="19" r="1.5" fill="#fff"/><path d="M22 14h4l2 3v6h-6" stroke="#0a1f44" stroke-width="2" stroke-linejoin="round"/><path d="M13 4l-2 4h3l-1 4" stroke="#eab308" stroke-width="2" stroke-linecap="round"/></svg>`
-      },
-      listrik: {
-        accent: '#eab308', bg: '#fefce8', border: '#fde047', pillBg: '#fef9c3', pillText: '#854d0e',
-        svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="6" y="5" width="20" height="22" rx="4" fill="#0a1f44"/><path d="M17 9l-5 7h4l-1 7 5-7h-4l1-7z" fill="#eab308"/></svg>`
-      },
-      lift: {
-        accent: '#1d4ed8', bg: '#eff6ff', border: '#bfdbfe', pillBg: '#dbeafe', pillText: '#1e40af',
-        svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="6" y="4" width="20" height="24" rx="3" stroke="#0a1f44" stroke-width="2" fill="#fff"/><line x1="16" y1="4" x2="16" y2="28" stroke="#94a3b8" stroke-width="1.5"/><path d="M10 11l2-2 2 2M20 21l2 2 2-2" stroke="#153e75" stroke-width="1.8" stroke-linecap="round"/></svg>`
-      },
-      darurat: {
-        accent: '#dc2626', bg: '#fef2f2', border: '#fecaca', pillBg: '#fee2e2', pillText: '#991b1b',
-        svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 4l12 22H4L16 4z" fill="#dc2626"/><rect x="15" y="12" width="2" height="7" rx="1" fill="#fff"/><circle cx="16" cy="22" r="1.4" fill="#fff"/></svg>`
-      },
-      chiller: {
-        accent: '#0891b2', bg: '#ecfeff', border: '#a5f3fc', pillBg: '#cffafe', pillText: '#155e75',
-        svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="5" y="7" width="22" height="18" rx="4" fill="#0891b2"/><circle cx="12" cy="16" r="4" stroke="#cffafe" stroke-width="2"/><circle cx="21" cy="16" r="4" stroke="#eab308" stroke-width="2"/></svg>`
-      },
-      default: {
-        accent: '#153e75', bg: '#eff6ff', border: '#bfdbfe', pillBg: '#dbeafe', pillText: '#1e3a8a',
-        svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="6" y="6" width="20" height="22" rx="2" fill="#153e75"/><rect x="10" y="10" width="3" height="3" fill="#eab308"/><rect x="15" y="10" width="3" height="3" fill="#eab308"/><rect x="20" y="10" width="3" height="3" fill="#eab308"/><rect x="10" y="16" width="3" height="3" fill="#fff"/><rect x="15" y="16" width="3" height="3" fill="#fff"/><rect x="20" y="16" width="3" height="3" fill="#fff"/></svg>`
-      }
+      ibadah: { accent: '#059669', bg: '#ecfdf5', border: '#a7f3d0', pillBg: '#d1fae5', pillText: '#065f46', svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 4c-3.5 3.2-7 6.3-7 11h14c0-4.7-3.5-7.8-7-11z" fill="#059669"/><rect x="7" y="15" width="18" height="12" rx="2" fill="#047857"/><path d="M13 27v-6a3 3 0 0 1 6 0v6" fill="#fef08a"/></svg>` },
+      kesehatan: { accent: '#e11d48', bg: '#fff1f2', border: '#fecdd3', pillBg: '#ffe4e6', pillText: '#9f1239', svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="18" rx="4" fill="#e11d48"/><rect x="13.5" y="12" width="5" height="10" rx="1" fill="#fff"/><rect x="11" y="14.5" width="10" height="5" rx="1" fill="#fff"/></svg>` },
+      taman: { accent: '#16a34a', bg: '#f0fdf4', border: '#bbf7d0', pillBg: '#dcfce7', pillText: '#166534', svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="14.5" y="18" width="3" height="10" rx="1" fill="#78350f"/><circle cx="16" cy="12" r="7" fill="#16a34a"/></svg>` },
+      bank: { accent: '#2563eb', bg: '#eff6ff', border: '#bfdbfe', pillBg: '#dbeafe', pillText: '#1e40af', svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 4l12 6H4l12-6z" fill="#1d4ed8"/><rect x="6" y="12" width="3" height="10" fill="#2563eb"/><rect x="14.5" y="12" width="3" height="10" fill="#2563eb"/><rect x="23" y="12" width="3" height="10" fill="#2563eb"/><rect x="4" y="23" width="24" height="3.5" rx="1" fill="#0a1f44"/></svg>` },
+      makan: { accent: '#d97706', bg: '#fffbeb', border: '#fde68a', pillBg: '#fef3c7', pillText: '#92400e', svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M8 6v8a3 3 0 0 0 6 0V6" stroke="#d97706" stroke-width="2" stroke-linecap="round"/><line x1="11" y1="6" x2="11" y2="26" stroke="#d97706" stroke-width="2" stroke-linecap="round"/><path d="M22 6v20M22 6c3 0 4 4 4 8h-4" stroke="#b45309" stroke-width="2" stroke-linecap="round"/></svg>` },
+      ibu: { accent: '#db2777', bg: '#fdf2f8', border: '#fbcfe8', pillBg: '#fce7f3', pillText: '#9d174d', svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="13" cy="9" r="3.5" fill="#db2777"/><circle cx="21" cy="12" r="2.5" fill="#f472b6"/><path d="M7 26v-5a6 6 0 0 1 12 0v5" fill="#ec4899"/></svg>` },
+      difabel: { accent: '#0284c7', bg: '#f0f9ff', border: '#bae6fd', pillBg: '#e0f2fe', pillText: '#075985', svg: `<svg viewBox="0 0 32 32" fill="none"><circle cx="14" cy="7" r="2.5" fill="#0284c7"/><path d="M13 11v8h7l3 6" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/><path d="M11 16a5.5 5.5 0 1 0 7 6.5" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round"/></svg>` },
+      logistik: { accent: '#92400e', bg: '#fef3c7', border: '#fcd34d', pillBg: '#fde68a', pillText: '#78350f', svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 4l11 5.5v13L16 28 5 22.5v-13L16 4z" fill="#b45309"/></svg>` },
+      parkir: { accent: '#153e75', bg: '#eff6ff', border: '#bfdbfe', pillBg: '#dbeafe', pillText: '#1e3a8a', svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="4" y="5" width="24" height="22" rx="5" fill="#153e75"/><path d="M12 22V10h5.5a3.5 3.5 0 0 1 0 7H12" stroke="#eab308" stroke-width="2.6" stroke-linecap="round"/></svg>` },
+      darurat: { accent: '#dc2626', bg: '#fef2f2', border: '#fecaca', pillBg: '#fee2e2', pillText: '#991b1b', svg: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 4l12 22H4L16 4z" fill="#dc2626"/><rect x="15" y="12" width="2" height="7" rx="1" fill="#fff"/><circle cx="16" cy="22" r="1.4" fill="#fff"/></svg>` },
+      default: { accent: '#153e75', bg: '#eff6ff', border: '#bfdbfe', pillBg: '#dbeafe', pillText: '#1e3a8a', svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="6" y="6" width="20" height="22" rx="2" fill="#153e75"/><rect x="10" y="10" width="3" height="3" fill="#eab308"/><rect x="15" y="10" width="3" height="3" fill="#eab308"/><rect x="20" y="10" width="3" height="3" fill="#eab308"/><rect x="10" y="16" width="3" height="3" fill="#fff"/><rect x="15" y="16" width="3" height="3" fill="#fff"/><rect x="20" y="16" width="3" height="3" fill="#fff"/></svg>` }
     };
 
     function pickTheme(cat, title, detail) {
       const t = `${cat} ${title} ${detail}`.toLowerCase();
       if (t.includes('masjid') || t.includes('mushola') || t.includes('peribadatan')) return THEMES.ibadah;
-      if (t.includes('klinik') || t.includes('poliklinik') || t.includes('kesehatan') || t.includes('p3k') || t.includes('ambulans')) return THEMES.kesehatan;
+      if (t.includes('klinik') || t.includes('poliklinik') || t.includes('kesehatan') || t.includes('ambulans')) return THEMES.kesehatan;
       if (t.includes('taman') || t.includes('ruang terbuka') || t.includes('plaza')) return THEMES.taman;
       if (t.includes('bank') || t.includes('atm') || t.includes('perbankan')) return THEMES.bank;
       if (t.includes('kantin') || t.includes('konsumsi') || t.includes('koperasi')) return THEMES.makan;
-      if (t.includes('daycare') || t.includes('laktasi') || t.includes('ibu') || t.includes('anak') || t.includes('menyusui')) return THEMES.ibu;
+      if (t.includes('daycare') || t.includes('laktasi') || t.includes('ibu') || t.includes('anak')) return THEMES.ibu;
       if (t.includes('difabel') || t.includes('kursi roda') || t.includes('aksesibilitas')) return THEMES.difabel;
-      if (t.includes('kurir') || t.includes('logistik') || t.includes('ekspedisi') || t.includes('paket')) return THEMES.logistik;
+      if (t.includes('kurir') || t.includes('logistik') || t.includes('ekspedisi')) return THEMES.logistik;
       if (t.includes('parkir') || t.includes('srp')) return THEMES.parkir;
-      if (t.includes('merokok') || t.includes('smoking') || t.includes('ktr')) return THEMES.rokok;
-      if (t.includes('genset') || t.includes('ats') || t.includes('amf')) return THEMES.genset;
-      if (t.includes('listrik') || t.includes('pln') || t.includes('kva') || t.includes('daya')) return THEMES.listrik;
-      if (t.includes('lift') || t.includes('escalator') || t.includes('eskalator')) return THEMES.lift;
-      if (t.includes('chiller') || t.includes('hvac') || t.includes('stp')) return THEMES.chiller;
-      if (t.includes('darurat') || t.includes('gangguan') || t.includes('keamanan') || t.includes('evakuasi') || t.includes('kebakaran') || t.includes('apar') || t.includes('helpdesk') || t.includes('security')) return THEMES.darurat;
+      if (t.includes('darurat') || t.includes('gangguan') || t.includes('keamanan') || t.includes('evakuasi') || t.includes('kebakaran')) return THEMES.darurat;
       return THEMES.default;
     }
 
-    let appData = { sheets: {}, webTexts: {}, updatedAt: null };
-    let activeSheet = SHEETS[0].key;
+    let appData = { sheets: {}, updatedAt: null };
+    let slideIdx = 0;
     let activeSectionFilter = 'SEMUA';
     let viewMode = 'cards';
     let isEditMode = sessionStorage.getItem('kpdjp_bm_edit') === '1';
     let editTarget = null;
 
     document.addEventListener('DOMContentLoaded', () => {
-      renderSheetTabs();
+      renderSlideStrip();
+      updateSlideChrome();
       updateEditUI();
       loadAllData();
     });
@@ -582,7 +600,45 @@
       el.textContent = msg;
       el.style.background = isError ? 'var(--rose)' : 'var(--navy)';
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 3000);
+      setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= SLIDES.length) return;
+      slideIdx = idx;
+      activeSectionFilter = 'SEMUA';
+      renderSlideStrip();
+      updateSlideChrome();
+      renderActiveView();
+    }
+    function prevSlide() { goToSlide(slideIdx - 1); }
+    function nextSlide() { goToSlide(slideIdx + 1); }
+
+    function updateSlideChrome() {
+      const s = SLIDES[slideIdx];
+      document.getElementById('slideCounter').textContent = `Slide ${slideIdx + 1} / ${SLIDES.length}`;
+      document.getElementById('slideKicker').textContent = s.kicker;
+      document.getElementById('slideHeading').textContent = s.title;
+      document.getElementById('slideSubheading').textContent = s.sub;
+      document.getElementById('btnPrevSlide').disabled = slideIdx === 0;
+      document.getElementById('btnNextSlide').disabled = slideIdx === SLIDES.length - 1;
+    }
+
+    function renderSlideStrip() {
+      const el = document.getElementById('slideStrip');
+      el.innerHTML = '';
+      SLIDES.forEach((s, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'slide-thumb' + (i === slideIdx ? ' active' : '');
+        btn.innerHTML = `
+          <div class="st-num">Slide ${String(i + 1).padStart(2, '0')}</div>
+          <div class="st-name">${s.title}</div>
+          <div class="st-sub">${s.thumbSub}</div>
+        `;
+        btn.onclick = () => goToSlide(i);
+        el.appendChild(btn);
+      });
     }
 
     function setViewMode(mode) {
@@ -592,56 +648,21 @@
       renderActiveView();
     }
 
-    function renderSheetTabs() {
-      const el = document.getElementById('sheetTabs');
-      el.innerHTML = '';
-      SHEETS.forEach(s => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'sheet-tab' + (s.key === activeSheet ? ' active' : '');
-        btn.innerHTML = `
-          <div class="t-icon">${s.icon}</div>
-          <div class="t-name">${s.label}</div>
-          <div class="t-sub">${s.sub}</div>
-        `;
-        btn.onclick = () => {
-          activeSheet = s.key;
-          activeSectionFilter = 'SEMUA';
-          renderSheetTabs();
-          renderActiveView();
-        };
-        el.appendChild(btn);
-      });
-    }
-
     async function loadAllData() {
       const status = document.getElementById('statusText');
-      status.innerHTML = '<span class="pill pill-load">⏳ Memuat data terbaru...</span>';
+      status.innerHTML = '<span class="pill pill-load">⏳ Memuat...</span>';
       try {
         const res = await fetch(APPS_SCRIPT_URL + '?action=getAll&t=' + Date.now(), { redirect: 'follow' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const text = await res.text();
-        let json;
-        try {
-          json = JSON.parse(text);
-        } catch (e) {
-          throw new Error('Respons bukan JSON. Periksa izin akses Web App Apps Script ("Anyone").');
-        }
+        const json = await res.json();
         if (json.status !== 'success') throw new Error(json.message || 'Gagal memuat data');
-
         appData = json;
-        const t = json.updatedAt
-          ? new Date(json.updatedAt).toLocaleString('id-ID')
-          : new Date().toLocaleString('id-ID');
-        status.innerHTML = `<span class="pill pill-ok">● Terhubung Live</span> Diperbarui: ${t}`;
+        const t = json.updatedAt ? new Date(json.updatedAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
+        status.innerHTML = `<span class="pill pill-ok">● Live</span> ${t}`;
         renderActiveView();
       } catch (err) {
-        status.innerHTML = `<span class="pill pill-err">● Gagal memuat</span> ${err.message}`;
-        document.getElementById('contentArea').innerHTML = `
-          <div class="empty-state">
-            <strong>Data belum dapat dimuat dari Google Sheet.</strong><br>
-            <small>${escapeHtml(err.message)}</small>
-          </div>`;
+        status.innerHTML = `<span class="pill pill-err">● Gagal</span>`;
+        document.getElementById('contentArea').innerHTML = `<div class="empty-state">Gagal memuat data: ${escapeHtml(err.message)}</div>`;
       }
     }
 
@@ -649,23 +670,15 @@
       const c0 = String(cells[0] || '').trim().toLowerCase();
       const joined = cells.map(c => String(c || '').trim().toLowerCase()).join(' ');
       if (c0 === 'no' || c0 === 'no.') return true;
-      return (
-        joined.includes('data terpasang') ||
-        joined.includes('peruntukan lantai') ||
-        joined.includes('kontak / pic') ||
-        joined.includes('jenis layanan / kondisi')
-      );
+      return joined.includes('data terpasang') || joined.includes('peruntukan lantai') || joined.includes('kontak / pic') || joined.includes('jenis layanan / kondisi');
     }
 
     function parseSheetRows(rows) {
       if (!rows || rows.length === 0) return { sections: [], headers: [] };
-
       let headerIdx = 0;
       for (let i = 0; i < Math.min(rows.length, 8); i++) {
-        const filled = rows[i].filter(c => String(c).trim() !== '').length;
-        if (filled >= 2) { headerIdx = i; break; }
+        if (rows[i].filter(c => String(c).trim() !== '').length >= 2) { headerIdx = i; break; }
       }
-
       const headers = (rows[headerIdx] || []).map((h, i) => String(h || '').trim() || `Kolom ${i + 1}`);
       const sections = [];
       let current = { title: 'Informasi Utama', items: [] };
@@ -673,17 +686,12 @@
       for (let r = headerIdx + 1; r < rows.length; r++) {
         const row = rows[r];
         const nonEmpty = row.filter(c => String(c).trim() !== '');
-        if (nonEmpty.length === 0) continue;
-
-        // Saring semua baris header tabel (termasuk baris "No" di bawah bagian B)
-        if (isHeaderRow(row)) continue;
-
+        if (nonEmpty.length === 0 || isHeaderRow(row)) continue;
         if (nonEmpty.length === 1 && String(row[0] || '').trim().length > 2) {
           if (current.items.length > 0) sections.push(current);
           current = { title: String(row[0]).trim(), items: [] };
           continue;
         }
-
         current.items.push({ rowNumber: r + 1, cells: row });
       }
       if (current.items.length > 0) sections.push(current);
@@ -694,11 +702,10 @@
       const wrap = document.getElementById('subFilters');
       wrap.innerHTML = '';
       if (sections.length <= 1) return;
-
       const allBtn = document.createElement('button');
       allBtn.type = 'button';
       allBtn.className = 'chip' + (activeSectionFilter === 'SEMUA' ? ' active' : '');
-      allBtn.textContent = 'Semua Bagian';
+      allBtn.textContent = 'Semua Topik';
       allBtn.onclick = () => { activeSectionFilter = 'SEMUA'; renderActiveView(); };
       wrap.appendChild(allBtn);
 
@@ -713,12 +720,13 @@
     }
 
     function renderActiveView() {
-      const rows = (appData.sheets && appData.sheets[activeSheet]) || [];
+      const activeKey = SLIDES[slideIdx].key;
+      const rows = (appData.sheets && appData.sheets[activeKey]) || [];
       const parsed = parseSheetRows(rows);
       renderSubFilters(parsed.sections);
 
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filteredSections = parsed.sections
+      const filtered = parsed.sections
         .filter(sec => activeSectionFilter === 'SEMUA' || sec.title === activeSectionFilter)
         .map(sec => ({
           title: sec.title,
@@ -726,20 +734,16 @@
         }))
         .filter(sec => sec.items.length > 0);
 
-      const totalItems = filteredSections.reduce((a, b) => a + b.items.length, 0);
-      document.getElementById('resultInfo').textContent = `${totalItems} item informasi ditampilkan`;
+      const total = filtered.reduce((a, b) => a + b.items.length, 0);
+      document.getElementById('resultInfo').textContent = `${total} poin informasi pada slide ini`;
 
       const area = document.getElementById('contentArea');
-      if (totalItems === 0) {
-        area.innerHTML = '<div class="empty-state">Tidak ada data yang cocok dengan filter atau pencarian saat ini.</div>';
+      if (total === 0) {
+        area.innerHTML = '<div class="empty-state">Tidak ada informasi yang cocok.</div>';
         return;
       }
-
-      if (viewMode === 'table') {
-        renderTableView(area, parsed.headers, filteredSections);
-      } else {
-        renderCardsView(area, parsed.headers, filteredSections);
-      }
+      if (viewMode === 'table') renderTableView(area, parsed.headers, filtered, activeKey);
+      else renderCardsView(area, parsed.headers, filtered, activeKey);
     }
 
     function extractCardData(cells, headers) {
@@ -750,22 +754,17 @@
       const c4 = String(cells[4] || '').trim();
       const c5 = String(cells[5] || '').trim();
 
-      // Pola 1: Informasi Umum [Kategori, Nama Fasilitas, Lokasi / Detail]
-      // Pola 2: Spesifikasi Gedung [No, Parameter, Data Terpasang, Kontak/PIC]
-      const isNumbered = /^\d+$/.test(c0);
-      if (isNumbered) {
+      if (/^\d+$/.test(c0)) {
         return {
           category: 'Spesifikasi',
           title: c1 || 'Informasi',
-          detail: [c2, c3 ? 'Kontak: ' + c3 : ''].filter(Boolean).join('\n'),
+          detail: [c2, c3 ? 'Kontak: ' + c3 : ''].filter(Boolean).join('
+'),
           editColIndex: 2,
           editLabel: headers[2] || 'Data Terpasang'
         };
       }
-
-      // Default untuk Informasi Umum / Kontak Darurat / Daftar Lantai
-      const isContactOrFacility = c0 && c1 && c2 && c0.length < 36;
-      if (isContactOrFacility) {
+      if (c0 && c1 && c2 && c0.length < 36) {
         return {
           category: c0,
           title: c1,
@@ -774,7 +773,6 @@
           editLabel: headers[2] || 'Lokasi / Keterangan'
         };
       }
-
       return {
         category: '',
         title: c0 || c1 || 'Informasi',
@@ -784,16 +782,12 @@
       };
     }
 
-    function renderCardsView(area, headers, sections) {
+    function renderCardsView(area, headers, sections, activeKey) {
       area.innerHTML = '';
       sections.forEach(sec => {
         const block = document.createElement('div');
         block.className = 'section-block';
-
-        const heading = document.createElement('div');
-        heading.className = 'section-title';
-        heading.textContent = sec.title;
-        block.appendChild(heading);
+        block.innerHTML = `<div class="section-title"><span>${escapeHtml(sec.title)}</span><span class="section-count">${sec.items.length} item</span></div>`;
 
         const grid = document.createElement('div');
         grid.className = 'cards-grid';
@@ -801,7 +795,6 @@
         sec.items.forEach(item => {
           const data = extractCardData(item.cells, headers);
           const theme = pickTheme(data.category, data.title, data.detail);
-
           const card = document.createElement('div');
           card.className = 'info-card';
           card.style.setProperty('--card-accent', theme.accent);
@@ -810,43 +803,23 @@
           card.style.setProperty('--pill-bg', theme.pillBg);
           card.style.setProperty('--pill-text', theme.pillText);
 
-          const top = document.createElement('div');
-          top.className = 'card-top';
-
-          const gBadge = document.createElement('div');
-          gBadge.className = 'graphic-badge';
-          gBadge.innerHTML = theme.svg;
-
-          const hWrap = document.createElement('div');
-          hWrap.className = 'card-heading-wrap';
-          hWrap.innerHTML = `
-            ${data.category ? `<div class="card-cat-row"><span class="card-cat-pill">${escapeHtml(data.category)}</span></div>` : ''}
-            <div class="card-title">${escapeHtml(data.title)}</div>
+          card.innerHTML = `
+            <div class="card-top">
+              <div class="graphic-badge">${theme.svg}</div>
+              <div style="flex:1; min-width:0;">
+                ${data.category ? `<span class="card-cat-pill">${escapeHtml(data.category)}</span>` : ''}
+                <div class="card-title">${escapeHtml(data.title)}</div>
+              </div>
+            </div>
           `;
 
-          top.appendChild(gBadge);
-          top.appendChild(hWrap);
-          card.appendChild(top);
-
-          const detailBox = document.createElement('div');
-          detailBox.className = 'card-detail' + (isEditMode ? ' editable' : '');
-          const isPhoneLike = /ext\.|telp|tlp|021|1500|darurat/i.test(data.detail);
-          detailBox.innerHTML = `
-            <span class="d-icon">${isPhoneLike ? '📞' : '📍'}</span>
-            <span>${escapeHtml(data.detail || (isEditMode ? 'Klik untuk mengisi data...' : '-'))}</span>
-          `;
-
+          const detail = document.createElement('div');
+          detail.className = 'card-detail' + (isEditMode ? ' editable' : '');
+          detail.textContent = data.detail || (isEditMode ? 'Klik untuk mengisi...' : '-');
           if (isEditMode) {
-            detailBox.onclick = () => openEditModal(
-              activeSheet,
-              item.rowNumber,
-              data.editColIndex + 1,
-              data.editLabel,
-              item.cells[data.editColIndex] || ''
-            );
+            detail.onclick = () => openEditModal(activeKey, item.rowNumber, data.editColIndex + 1, data.editLabel, item.cells[data.editColIndex] || '');
           }
-
-          card.appendChild(detailBox);
+          card.appendChild(detail);
           grid.appendChild(card);
         });
 
@@ -855,44 +828,28 @@
       });
     }
 
-    function renderTableView(area, headers, sections) {
+    function renderTableView(area, headers, sections, activeKey) {
       const wrap = document.createElement('div');
       wrap.className = 'table-card';
       const scroll = document.createElement('div');
       scroll.className = 'table-scroll';
       const table = document.createElement('table');
-
-      const thead = document.createElement('thead');
-      const hr = document.createElement('tr');
-      headers.forEach(h => {
-        const th = document.createElement('th');
-        th.textContent = h;
-        hr.appendChild(th);
-      });
-      thead.appendChild(hr);
-      table.appendChild(thead);
-
+      table.innerHTML = `<thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>`;
       const tbody = document.createElement('tbody');
+
       sections.forEach(sec => {
         if (sections.length > 1) {
-          const sr = document.createElement('tr');
-          const td = document.createElement('td');
-          td.colSpan = headers.length;
-          td.style.fontWeight = '800';
-          td.style.background = '#e2e8f0';
-          td.textContent = sec.title;
-          sr.appendChild(td);
-          tbody.appendChild(sr);
+          tbody.innerHTML += `<tr><td colspan="${headers.length}" style="font-weight:800; background:#e2e8f0;">${escapeHtml(sec.title)}</td></tr>`;
         }
         sec.items.forEach(item => {
           const tr = document.createElement('tr');
           for (let c = 0; c < headers.length; c++) {
-            const td = document.createElement('td');
             const val = item.cells[c] !== undefined ? String(item.cells[c]) : '';
+            const td = document.createElement('td');
             td.textContent = val;
             if (isEditMode) {
               td.className = 'editable-td';
-              td.onclick = () => openEditModal(activeSheet, item.rowNumber, c + 1, headers[c], val);
+              td.onclick = () => openEditModal(activeKey, item.rowNumber, c + 1, headers[c], val);
             }
             tr.appendChild(td);
           }
@@ -908,11 +865,7 @@
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function updateEditUI() {
@@ -920,12 +873,12 @@
       const st = document.getElementById('editStatus');
       const banner = document.getElementById('editBanner');
       if (isEditMode) {
-        btn.textContent = '✕ Keluar Mode Edit';
+        btn.textContent = '✕ Keluar Edit';
         btn.className = 'btn btn-danger';
         st.innerHTML = '<span class="pill pill-edit">✎ Mode Edit Aktif</span>';
         banner.classList.add('show');
       } else {
-        btn.textContent = '🔒 Mode Edit';
+        btn.textContent = '🔒 Edit';
         btn.className = 'btn btn-gold';
         st.innerHTML = '';
         banner.classList.remove('show');
@@ -946,19 +899,16 @@
       setTimeout(() => document.getElementById('bmPasswordInput').focus(), 100);
     }
 
-    function closeAuthModal() {
-      document.getElementById('authModal').classList.remove('open');
-    }
+    function closeAuthModal() { document.getElementById('authModal').classList.remove('open'); }
 
     function loginBM() {
-      const pwd = document.getElementById('bmPasswordInput').value;
-      if (pwd === EDIT_PASSWORD) {
+      if (document.getElementById('bmPasswordInput').value === EDIT_PASSWORD) {
         isEditMode = true;
         sessionStorage.setItem('kpdjp_bm_edit', '1');
         closeAuthModal();
         updateEditUI();
         renderActiveView();
-        showToast('Mode Edit berhasil diaktifkan');
+        showToast('Mode Edit aktif');
       } else {
         showToast('Sandi salah!', true);
       }
@@ -983,32 +933,21 @@
       const btn = document.getElementById('btnSaveCell');
       btn.disabled = true;
       btn.textContent = 'Menyimpan...';
-
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'updateCell',
-            sheet: editTarget.sheet,
-            row: editTarget.row,
-            col: editTarget.col,
-            value: newVal
-          })
+          body: JSON.stringify({ action: 'updateCell', sheet: editTarget.sheet, row: editTarget.row, col: editTarget.col, value: newVal })
         });
         const json = await res.json();
         if (json.status !== 'success') throw new Error(json.message || 'Gagal menyimpan');
-
-        const s = editTarget.sheet;
-        const r = editTarget.row - 1;
-        const c = editTarget.col - 1;
-        if (!appData.sheets[s][r]) appData.sheets[s][r] = [];
-        appData.sheets[s][r][c] = newVal;
-
+        const { sheet: s, row, col } = editTarget;
+        if (!appData.sheets[s][row - 1]) appData.sheets[s][row - 1] = [];
+        appData.sheets[s][row - 1][col - 1] = newVal;
         closeEditModal();
         renderActiveView();
-        showToast('Berhasil disimpan ke Google Sheet');
+        showToast('Tersimpan ke Google Sheet');
       } catch (err) {
         showToast('Gagal menyimpan: ' + err.message, true);
       } finally {
