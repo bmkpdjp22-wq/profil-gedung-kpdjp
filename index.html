@@ -773,7 +773,9 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'chip' + (activeSectionFilter === sec.title ? ' active' : '');
-        btn.textContent = sec.title;
+        const labelText = /kontak darurat kawasan/i.test(sec.title) ? 'Tanggap Darurat' : sec.title;
+        btn.textContent = labelText;
+        btn.title = sec.title;
         btn.onclick = () => { activeSectionFilter = sec.title; bottomSlideIdx = 0; renderActiveView(); };
         wrap.appendChild(btn);
       });
