@@ -3,520 +3,461 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Presentasi Buku Saku Informasi Gedung KPDJP</title>
+  <title>Buku Saku Informasi Gedung KPDJP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy: #0a1f44;
-      --navy-2: #0f2957;
       --blue: #153e75;
+      --blue-mid: #1d4ed8;
+      --sky: #eff6ff;
       --gold: #eab308;
-      --gold-2: #facc15;
+      --gold-dark: #ca8a04;
       --gold-soft: #fef9c3;
       --emerald: #059669;
       --emerald-soft: #d1fae5;
       --rose: #e11d48;
-      --stage-bg: #0b162a;
-      --slide-bg: #ffffff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --shadow-slide: 0 24px 60px rgba(0, 0, 0, 0.35);
-      --shadow-card: 0 6px 20px rgba(10, 31, 68, 0.06);
+      --shadow: 0 6px 24px rgba(10, 31, 68, 0.06);
+      --shadow-hover: 0 12px 28px rgba(10, 31, 68, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top, #172d54 0%, var(--stage-bg) 65%);
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
       color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 48px;
+      line-height: 1.5;
+      padding-bottom: 64px;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Deck Bar */
-    .deck-bar {
-      background: rgba(10, 31, 68, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 2px solid var(--gold);
+    /* Header Hero */
+    .hero {
+      background: radial-gradient(circle at 85% 20%, #1e4e8c 0%, var(--navy) 70%);
       color: #fff;
-      padding: 12px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 60;
+      padding: 20px 16px 32px;
+      border-bottom: 4px solid var(--gold);
+      position: relative;
+      overflow: hidden;
     }
-    .deck-bar-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(234,179,8,0.16) 0%, transparent 70%);
+      right: -60px; top: -80px;
+      pointer-events: none;
     }
-    .deck-brand { display: flex; align-items: center; gap: 10px; }
-    .deck-badge {
-      background: var(--gold);
-      color: var(--navy);
-      font-weight: 800;
-      font-size: 0.72rem;
-      padding: 4px 8px;
-      border-radius: 7px;
-      letter-spacing: 0.04em;
+    .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px;
     }
-    .deck-title { font-size: 0.98rem; font-weight: 800; }
-    .deck-sub { font-size: 0.72rem; color: #bfdbfe; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: rgba(234, 179, 8, 0.18); border: 1.5px solid var(--gold);
+      display: grid; place-items: center; font-size: 1.4rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.78rem; color: #bfdbfe; margin-top: 1px; }
 
-    .deck-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 8px 13px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
+      border: none; border-radius: 11px; padding: 9px 15px;
+      font-size: 0.82rem; font-weight: 700; font-family: inherit;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.16s ease;
     }
     .btn:active { transform: scale(0.96); }
-    .btn-gold { background: var(--gold); color: var(--navy); }
-    .btn-gold:hover { background: var(--gold-2); }
-    .btn-ghost {
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.22);
+    .btn-gold { background: var(--gold); color: var(--navy); box-shadow: 0 4px 12px rgba(234,179,8,0.3); }
+    .btn-gold:hover { background: #facc15; }
+    .btn-glass {
+      background: rgba(255,255,255,0.14); color: #fff;
+      border: 1px solid rgba(255,255,255,0.28); backdrop-filter: blur(8px);
     }
-    .btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,0.22); }
-    .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-glass:hover:not(:disabled) { background: rgba(255,255,255,0.24); }
+    .btn-glass:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-danger { background: var(--rose); color: #fff; }
     .btn-success { background: var(--emerald); color: #fff; }
 
-    .slide-counter {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #fef08a;
+    .container {
+      max-width: 1200px; margin: -18px auto 0;
+      padding: 0 14px; position: relative; z-index: 2;
     }
 
-    /* Main Stage */
-    .stage {
-      max-width: 1280px;
-      margin: 18px auto 0;
-      padding: 0 14px;
-    }
-
-    /* Slide Strip / Building Selector */
-    .slide-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
-    }
-    .slide-strip::-webkit-scrollbar { display: none; }
-    .slide-thumb {
-      flex: 0 0 auto;
-      min-width: 165px;
-      background: rgba(255,255,255,0.08);
-      border: 1.5px solid rgba(255,255,255,0.16);
-      border-radius: 12px;
-      padding: 9px 12px;
-      color: #e2e8f0;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.16s ease;
-    }
-    .slide-thumb:hover { border-color: var(--gold); background: rgba(255,255,255,0.14); }
-    .slide-thumb.active {
-      background: #fff;
-      color: var(--navy);
-      border-color: var(--gold);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-    }
-    .slide-thumb .st-num {
-      font-size: 0.66rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--gold);
-    }
-    .slide-thumb.active .st-num { color: #b45309; }
-    .slide-thumb .st-name { font-size: 0.82rem; font-weight: 800; margin-top: 1px; }
-    .slide-thumb .st-sub { font-size: 0.7rem; opacity: 0.78; margin-top: 1px; }
-
-    /* Slide Canvas (PPT Slide Look) */
-    .slide-canvas {
-      background: var(--slide-bg);
-      border-radius: 20px;
-      box-shadow: var(--shadow-slide);
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.2);
-    }
-
-    .slide-header {
-      background: linear-gradient(110deg, var(--navy) 0%, var(--blue) 68%, #1e4e8c 100%);
-      color: #fff;
-      padding: 22px 24px;
-      border-bottom: 4px solid var(--gold);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .slide-kicker {
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #fde047;
-      margin-bottom: 4px;
-    }
-    .slide-header h2 { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; }
-    .slide-header p { font-size: 0.8rem; color: #dbeafe; margin-top: 2px; }
-
-    .slide-meta-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.76rem;
+    .status-bar {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 13px; padding: 10px 15px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; box-shadow: var(--shadow); margin-bottom: 16px;
+      font-size: 0.8rem; color: var(--muted);
     }
     .pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
     }
     .pill-ok { background: var(--emerald-soft); color: #065f46; }
     .pill-edit { background: var(--gold-soft); color: #854d0e; }
     .pill-load { background: #e0f2fe; color: #0369a1; }
     .pill-err { background: #ffe4e6; color: #9f1239; }
 
-    .slide-body { padding: 20px 22px 26px; background: #f8fafc; }
+    /* Building Tabs */
+    .tab-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px; margin-bottom: 16px;
+    }
+    .sheet-tab {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; cursor: pointer;
+      text-align: left; transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(10,31,68,0.03);
+    }
+    .sheet-tab:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .sheet-tab.active {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff; border-color: var(--navy);
+      box-shadow: 0 10px 22px rgba(10,31,68,0.2);
+    }
+    .sheet-tab .t-icon { font-size: 1.2rem; margin-bottom: 4px; }
+    .sheet-tab .t-name { font-size: 0.86rem; font-weight: 700; line-height: 1.25; }
+    .sheet-tab .t-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .sheet-tab.active .t-sub { color: #bfdbfe; }
+
+    /* Search & Filter */
+    .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .search-wrap { position: relative; }
+    .search-wrap input {
+      width: 100%; padding: 12px 16px 12px 44px;
+      border: 1.5px solid var(--border); border-radius: 13px;
+      font-size: 0.9rem; font-family: inherit; background: var(--card);
+      outline: none; box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-wrap input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(21, 62, 117, 0.12);
+    }
+    .search-wrap::before {
+      content: "🔍"; position: absolute; left: 15px; top: 50%;
+      transform: translateY(-50%); font-size: 0.95rem;
+    }
+
+    .sub-filters {
+      display: flex; gap: 8px; overflow-x: auto;
+      padding-bottom: 4px; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .sub-filters::-webkit-scrollbar { display: none; }
+    .chip {
+      white-space: nowrap; padding: 7px 14px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border);
+      font-size: 0.78rem; font-weight: 600; color: var(--text);
+      cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+    }
+    .chip:hover { border-color: var(--blue); color: var(--blue); }
+    .chip.active {
+      background: var(--gold); border-color: var(--gold-dark);
+      color: var(--navy); font-weight: 700;
+      box-shadow: 0 3px 10px rgba(234,179,8,0.28);
+    }
 
     .edit-banner {
-      display: none;
-      background: #fffbeb;
-      border: 1.5px solid #fcd34d;
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 0.8rem;
-      color: #78350f;
+      display: none; background: #fffbeb; border: 1.5px solid #fcd34d;
+      border-radius: 12px; padding: 11px 14px; margin-bottom: 14px;
+      font-size: 0.82rem; color: #78350f;
     }
     .edit-banner.show { display: block; }
 
-    .slide-toolbar {
+    .view-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px; gap: 8px; flex-wrap: wrap;
+    }
+    .view-toggle {
+      display: inline-flex; background: var(--card);
+      border: 1px solid var(--border); border-radius: 11px; padding: 3px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .view-toggle button {
+      border: none; background: transparent; padding: 6px 12px;
+      border-radius: 8px; font-size: 0.78rem; font-weight: 700;
+      color: var(--muted); cursor: pointer; font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .view-toggle button.active { background: var(--navy); color: #fff; }
+
+    /* Section Header & Cards */
+    .section-block { margin-bottom: 24px; }
+    .section-title {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.94rem; font-weight: 800; color: #fff;
+      margin-bottom: 14px; padding: 10px 15px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 100%);
+      border-left: 5px solid var(--gold);
+      border-radius: 11px;
+      box-shadow: 0 4px 12px rgba(10,31,68,0.12);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--card-accent, #153e75);
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .info-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .card-top { display: flex; align-items: flex-start; gap: 12px; }
+    .graphic-badge {
+      width: 48px; height: 48px; border-radius: 13px;
+      background: var(--badge-bg, #eff6ff);
+      border: 1px solid var(--badge-border, #bfdbfe);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .graphic-badge svg { width: 28px; height: 28px; }
+    .card-heading-wrap { flex: 1; min-width: 0; }
+    .card-cat-pill {
+      display: inline-block;
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; padding: 2px 8px; border-radius: 999px;
+      background: var(--pill-bg, #dbeafe); color: var(--pill-text, #1e3a8a);
+      margin-bottom: 3px;
+    }
+    .card-title { font-size: 0.96rem; font-weight: 800; color: var(--navy); line-height: 1.3; }
+    .card-detail {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 11px;
+      padding: 10px 12px; font-size: 0.82rem; color: #334155; line-height: 1.48;
+      display: flex; align-items: flex-start; gap: 7px;
+      white-space: pre-line; word-break: break-word;
+    }
+    .card-detail.editable { cursor: pointer; border: 1.5px dashed #d97706; background: #fefce8; }
+    .card-detail.editable:hover { background: #fef08a; }
+
+    /* PPT Deck Frame khusus Bagian / Tabel Bawah */
+    .ppt-deck-frame {
+      background: #0d1b34;
+      border: 2px solid var(--navy);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 16px 38px rgba(10, 31, 68, 0.16);
+      margin-bottom: 24px;
+    }
+    .ppt-deck-topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
-    }
-    .search-box {
-      position: relative;
-      flex: 1 1 260px;
-    }
-    .search-box input {
-      width: 100%;
-      padding: 10px 14px 10px 38px;
-      border: 1.5px solid var(--border);
-      border-radius: 11px;
-      background: #fff;
-      font-size: 0.86rem;
-      font-family: inherit;
-      outline: none;
-    }
-    .search-box input:focus { border-color: var(--blue); }
-    .search-box::before {
-      content: "🔍";
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.86rem;
-    }
-
-    .view-toggle {
-      display: inline-flex;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-    }
-    .view-toggle button {
-      border: none;
-      background: transparent;
-      padding: 6px 11px;
-      border-radius: 7px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .view-toggle button.active { background: var(--navy); color: #fff; }
-
-    .sub-filters {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
-    }
-    .sub-filters::-webkit-scrollbar { display: none; }
-    .chip {
-      white-space: nowrap;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: #fff;
-      border: 1px solid var(--border);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .chip.active {
-      background: var(--gold);
-      border-color: #ca8a04;
-      color: var(--navy);
-      font-weight: 700;
-    }
-
-    .section-block { margin-bottom: 22px; }
-    .section-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--navy);
       margin-bottom: 12px;
-      padding: 8px 13px;
-      background: #fff;
-      border-left: 5px solid var(--gold);
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(10,31,68,0.04);
+      color: #fff;
+    }
+    .ppt-deck-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #fde047;
+    }
+    .ppt-deck-nav {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    .section-count {
-      font-size: 0.72rem;
+    .ppt-slide-chip {
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.09);
+      color: #e2e8f0;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.74rem;
       font-weight: 700;
-      color: var(--muted);
-      background: #f1f5f9;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    /* Slide Cards */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 13px;
-    }
-    .info-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--card-accent, #153e75);
-      border-radius: 14px;
-      padding: 14px 15px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .info-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(10,31,68,0.1);
-    }
-    .card-top { display: flex; align-items: flex-start; gap: 11px; }
-    .graphic-badge {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: var(--badge-bg, #eff6ff);
-      border: 1px solid var(--badge-border, #bfdbfe);
-      display: grid; place-items: center; flex-shrink: 0;
-    }
-    .graphic-badge svg { width: 25px; height: 25px; }
-    .card-cat-pill {
-      display: inline-block;
-      font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.04em; padding: 2px 8px; border-radius: 999px;
-      background: var(--pill-bg, #dbeafe); color: var(--pill-text, #1e3a8a);
-      margin-bottom: 3px;
-    }
-    .card-title { font-size: 0.92rem; font-weight: 800; color: var(--navy); line-height: 1.3; }
-    .card-detail {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 0.8rem;
-      color: #334155;
-      line-height: 1.45;
-      white-space: pre-line;
-      word-break: break-word;
-    }
-    .card-detail.editable {
+      font-family: inherit;
       cursor: pointer;
-      border: 1.5px dashed #d97706;
-      background: #fefce8;
+      transition: all 0.15s ease;
     }
-    .card-detail.editable:hover { background: #fef08a; }
-
-    /* Table View */
-    .table-card {
-      background: #fff; border: 1px solid var(--border);
-      border-radius: 13px; overflow: hidden;
+    .ppt-slide-chip.active {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
     }
-    .table-scroll { overflow-x: auto; max-height: 62vh; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; min-width: 620px; }
-    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
-    th { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 4; }
-    tr:nth-child(even) td { background: #f8fafc; }
-    td.editable-td { cursor: pointer; background: #fefce8 !important; }
-    td.editable-td:hover { background: #fef08a !important; }
 
-    /* Slide Footer Nav */
-    .slide-footer {
-      background: #fff;
-      border-top: 1px solid var(--border);
-      padding: 12px 22px;
+    .ppt-slide-page {
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+    }
+    .ppt-slide-head {
+      background: linear-gradient(95deg, var(--navy) 0%, var(--blue) 100%);
+      color: #fff;
+      padding: 13px 16px;
+      border-bottom: 3px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.78rem;
-      color: var(--muted);
     }
+    .ppt-slide-head h3 { font-size: 0.96rem; font-weight: 800; }
+    .ppt-slide-badge {
+      background: rgba(234,179,8,0.2);
+      border: 1px solid var(--gold);
+      color: #fef08a;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .ppt-slide-content { padding: 14px; background: #f8fafc; }
 
-    /* Modals */
+    /* Table View */
+    .table-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .table-scroll { overflow-x: auto; max-height: 70vh; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 650px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th {
+      background: var(--navy); color: #fff; position: sticky;
+      top: 0; z-index: 5; font-size: 0.78rem;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    td.editable-td { cursor: pointer; background: #fefce8 !important; }
+    td.editable-td:hover { background: #fef08a !important; }
+
+    /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(10,31,68,0.65);
+      position: fixed; inset: 0; background: rgba(10,31,68,0.6);
       backdrop-filter: blur(4px);
       display: none; align-items: center; justify-content: center;
       z-index: 200; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #fff; border-radius: 16px; max-width: 450px;
-      width: 100%; padding: 22px; box-shadow: 0 24px 52px rgba(0,0,0,0.3);
+      background: #fff; border-radius: 18px; max-width: 460px;
+      width: 100%; padding: 24px; box-shadow: 0 24px 52px rgba(0,0,0,0.26);
     }
-    .modal h3 { font-size: 1.02rem; color: var(--navy); margin-bottom: 4px; font-weight: 800; }
-    .modal .meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
+    .modal h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 4px; font-weight: 800; }
+    .modal .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
     .modal input, .modal textarea {
-      width: 100%; border: 1.5px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; font-size: 0.9rem; font-family: inherit;
-      margin-bottom: 14px; outline: none;
+      width: 100%; border: 1.5px solid var(--border); border-radius: 11px;
+      padding: 11px 13px; font-size: 0.92rem; font-family: inherit;
+      margin-bottom: 16px; outline: none;
     }
     .modal input:focus, .modal textarea:focus { border-color: var(--blue); }
-    .modal textarea { min-height: 115px; resize: vertical; }
+    .modal textarea { min-height: 120px; resize: vertical; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
     .toast {
       position: fixed; bottom: 20px; right: 20px;
-      background: var(--navy); color: #fff; padding: 10px 16px;
-      border-radius: 10px; font-size: 0.82rem; font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25); display: none; z-index: 300;
+      background: var(--navy); color: #fff; padding: 11px 16px;
+      border-radius: 11px; font-size: 0.84rem; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.22); display: none; z-index: 300;
     }
     .toast.show { display: block; }
 
     .empty-state {
-      background: #fff; border: 1px dashed #cbd5e1;
-      border-radius: 12px; padding: 32px 16px; text-align: center;
-      color: var(--muted); font-size: 0.86rem;
+      background: var(--card); border: 1px dashed #cbd5e1;
+      border-radius: 14px; padding: 36px 18px; text-align: center;
+      color: var(--muted); font-size: 0.88rem;
     }
 
     @media (max-width: 640px) {
-      .deck-title { font-size: 0.88rem; }
-      .slide-header { padding: 16px; }
-      .slide-header h2 { font-size: 1.08rem; }
-      .slide-body { padding: 14px 12px 18px; }
-      .cards-grid { grid-template-columns: 1fr; gap: 10px; }
-      .slide-footer { padding: 10px 14px; flex-wrap: wrap; }
+      .hero { padding: 16px 14px 26px; }
+      .brand h1 { font-size: 1.04rem; }
+      .brand p { font-size: 0.72rem; }
+      .actions { width: 100%; justify-content: flex-end; }
+      .btn { padding: 8px 12px; font-size: 0.78rem; }
+      .tab-row {
+        display: flex; overflow-x: auto; padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .tab-row::-webkit-scrollbar { display: none; }
+      .sheet-tab { min-width: 148px; flex-shrink: 0; padding: 10px 12px; }
+      .cards-grid { grid-template-columns: 1fr; gap: 11px; }
+      .info-card { padding: 13px 14px; }
+      .ppt-deck-frame { padding: 11px; }
     }
   </style>
 </head>
 <body>
 
-  <div class="deck-bar">
-    <div class="deck-bar-inner">
-      <div class="deck-brand">
-        <span class="deck-badge">PPT VIEW</span>
-        <div>
-          <div class="deck-title">Buku Saku Informasi Gedung KPDJP</div>
-          <div class="deck-sub">Jl. Jend. Gatot Subroto No. 40-42, Senayan, Jakarta Selatan</div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-icon">🏛️</div>
+          <div>
+            <h1>Buku Saku Informasi Gedung KPDJP</h1>
+            <p>Jl. Jend. Gatot Subroto No. 40-42, Senayan, Jakarta Selatan</p>
+          </div>
         </div>
-      </div>
-
-      <div class="deck-controls">
-        <button type="button" class="btn btn-ghost" id="btnPrevSlide" onclick="prevSlide()">◀ Prev</button>
-        <span class="slide-counter" id="slideCounter">Slide 1 / 5</span>
-        <button type="button" class="btn btn-ghost" id="btnNextSlide" onclick="nextSlide()">Next ▶</button>
-        <button type="button" class="btn btn-ghost" onclick="loadAllData()">↻</button>
-        <button type="button" class="btn btn-gold" id="btnAuth" onclick="toggleAuthModal()">🔒 Edit</button>
+        <div class="actions">
+          <button type="button" class="btn btn-glass" id="btnRefresh" onclick="loadAllData()">↻ Refresh</button>
+          <button type="button" class="btn btn-gold" id="btnAuth" onclick="toggleAuthModal()">🔒 Mode Edit</button>
+        </div>
       </div>
     </div>
-  </div>
+  </header>
 
-  <main class="stage">
-    <div class="slide-strip" id="slideStrip"></div>
+  <main class="container">
+    <div class="status-bar">
+      <div id="statusText"><span class="pill pill-load">⏳ Menghubungkan ke Google Sheet...</span></div>
+      <div id="editStatus"></div>
+    </div>
 
-    <section class="slide-canvas">
-      <div class="slide-header">
-        <div>
-          <div class="slide-kicker" id="slideKicker">SLIDE 01 • PROFIL KAWASAN</div>
-          <h2 id="slideHeading">Informasi Umum KPDJP</h2>
-          <p id="slideSubheading">Fasilitas Kawasan, Layanan Publik & Kontak Darurat 24 Jam</p>
-        </div>
-        <div class="slide-meta-right">
-          <div id="statusText"><span class="pill pill-load">⏳ Memuat...</span></div>
-          <div id="editStatus"></div>
-        </div>
+    <div class="tab-row" id="sheetTabs"></div>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="Cari lantai, masjid, klinik, bank, parkir, genset, lift, atau nomor darurat..." oninput="renderActiveView()" />
       </div>
+      <div class="sub-filters" id="subFilters"></div>
+    </div>
 
-      <div class="slide-body">
-        <div class="edit-banner" id="editBanner">
-          <strong>Mode Edit BM Aktif:</strong> Klik kotak isi informasi pada kartu mana pun untuk mengubah teks dan menyimpan langsung ke Google Sheet.
-        </div>
+    <div class="edit-banner" id="editBanner">
+      <strong>Mode Edit BM Aktif:</strong> Klik kotak isi informasi untuk mengubah teks dan menyimpannya langsung ke Google Sheet.
+    </div>
 
-        <div class="slide-toolbar">
-          <div class="search-box">
-            <input type="search" id="searchInput" placeholder="Cari fasilitas, lantai, lift, genset, atau nomor darurat..." oninput="renderActiveView()" />
-          </div>
-          <div class="view-toggle">
-            <button type="button" id="btnViewCards" class="active" onclick="setViewMode('cards')">▦ Kartu Slide</button>
-            <button type="button" id="btnViewTable" onclick="setViewMode('table')">☰ Tabel</button>
-          </div>
-        </div>
-
-        <div class="sub-filters" id="subFilters"></div>
-        <div id="contentArea">
-          <div class="empty-state">Mengambil data terbaru dari Google Sheet...</div>
-        </div>
+    <div class="view-bar">
+      <div style="font-size:0.84rem; font-weight:700; color:var(--navy);" id="resultInfo">Memuat data...</div>
+      <div class="view-toggle">
+        <button type="button" id="btnViewCards" class="active" onclick="setViewMode('cards')">▦ Kartu</button>
+        <button type="button" id="btnViewTable" onclick="setViewMode('table')">☰ Tabel</button>
       </div>
+    </div>
 
-      <div class="slide-footer">
-        <span id="resultInfo">Memuat data...</span>
-        <span>Gunakan tombol Prev / Next atau klik tab slide di atas</span>
-      </div>
-    </section>
+    <div id="contentArea">
+      <div class="empty-state">Mengambil data terbaru dari Google Sheet Buku_Saku_Informasi_Gedung_KPDJP-v9...</div>
+    </div>
   </main>
 
   <div class="modal-backdrop" id="editModal">
     <div class="modal">
-      <h3>Edit Informasi Slide</h3>
+      <h3>Edit Informasi Gedung</h3>
       <p class="meta" id="editModalMeta"></p>
       <textarea id="editModalInput" placeholder="Masukkan teks baru..."></textarea>
       <div class="modal-actions">
@@ -544,12 +485,12 @@
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz4glkHoUrMcHv7BIr5FoN0ESlcUIME-4qtug0a9lwXdb4tETuV74yGiafmknPk_dxslA/exec';
     const EDIT_PASSWORD = 'KapalApi';
 
-    const SLIDES = [
-      { key: 'Informasi_Umum_KPDJP', kicker: 'SLIDE 01 • PROFIL KAWASAN', title: 'Informasi Umum KPDJP', sub: 'Fasilitas Kawasan, Layanan Publik & Kontak Darurat 24 Jam', thumbSub: 'Fasilitas & Kontak' },
-      { key: 'Gedung_Marie_Muhammad', kicker: 'SLIDE 02 • GEDUNG UTAMA', title: "Gedung Mar'ie Muhammad", sub: 'Spesifikasi Teknis, Utilitas & Peruntukan Lantai (B2–Lt.27)', thumbSub: '30 Lantai (B2–Lt.27)' },
-      { key: 'Gedung_Cakti', kicker: 'SLIDE 03 • UTILITAS & MEP', title: 'Gedung Cakti', sub: 'Sistem BAS/MEP, Panel Utama & Operasional Gedung', thumbSub: '6 Lantai • BAS/MEP' },
-      { key: 'Gedung_Buddhi', kicker: 'SLIDE 04 • KESEHATAN & LAYANAN', title: 'Gedung Buddhi', sub: 'Poliklinik Kesehatan, Ambulans & Fasilitas Gedung', thumbSub: '6 Lantai • Poliklinik' },
-      { key: 'Gedung_Bhakti', kicker: 'SLIDE 05 • LAYANAN GEDUNG', title: 'Gedung Bhakti', sub: 'Peruntukan Lantai, Lift & Sistem Pendukung Gedung', thumbSub: '16 Lantai • Layanan' }
+    const SHEETS = [
+      { key: 'Informasi_Umum_KPDJP', icon: 'ℹ️', label: 'Informasi Umum', sub: 'Fasilitas & Kontak' },
+      { key: 'Gedung_Marie_Muhammad', icon: '🏙️', label: "Gedung Mar'ie Muhammad", sub: '30 Lantai (B2–Lt.27)' },
+      { key: 'Gedung_Cakti', icon: '⚙️', label: 'Gedung Cakti', sub: '6 Lantai • BAS/MEP' },
+      { key: 'Gedung_Buddhi', icon: '🏥', label: 'Gedung Buddhi', sub: '6 Lantai • Poliklinik' },
+      { key: 'Gedung_Bhakti', icon: '📚', label: 'Gedung Bhakti', sub: '16 Lantai • Layanan' }
     ];
 
     const THEMES = {
@@ -582,15 +523,15 @@
     }
 
     let appData = { sheets: {}, updatedAt: null };
-    let slideIdx = 0;
+    let activeSheet = SHEETS[0].key;
     let activeSectionFilter = 'SEMUA';
+    let bottomSlideIdx = 0;
     let viewMode = 'cards';
     let isEditMode = sessionStorage.getItem('kpdjp_bm_edit') === '1';
     let editTarget = null;
 
     document.addEventListener('DOMContentLoaded', () => {
-      renderSlideStrip();
-      updateSlideChrome();
+      renderSheetTabs();
       updateEditUI();
       loadAllData();
     });
@@ -603,44 +544,6 @@
       setTimeout(() => el.classList.remove('show'), 2800);
     }
 
-    function goToSlide(idx) {
-      if (idx < 0 || idx >= SLIDES.length) return;
-      slideIdx = idx;
-      activeSectionFilter = 'SEMUA';
-      renderSlideStrip();
-      updateSlideChrome();
-      renderActiveView();
-    }
-    function prevSlide() { goToSlide(slideIdx - 1); }
-    function nextSlide() { goToSlide(slideIdx + 1); }
-
-    function updateSlideChrome() {
-      const s = SLIDES[slideIdx];
-      document.getElementById('slideCounter').textContent = `Slide ${slideIdx + 1} / ${SLIDES.length}`;
-      document.getElementById('slideKicker').textContent = s.kicker;
-      document.getElementById('slideHeading').textContent = s.title;
-      document.getElementById('slideSubheading').textContent = s.sub;
-      document.getElementById('btnPrevSlide').disabled = slideIdx === 0;
-      document.getElementById('btnNextSlide').disabled = slideIdx === SLIDES.length - 1;
-    }
-
-    function renderSlideStrip() {
-      const el = document.getElementById('slideStrip');
-      el.innerHTML = '';
-      SLIDES.forEach((s, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'slide-thumb' + (i === slideIdx ? ' active' : '');
-        btn.innerHTML = `
-          <div class="st-num">Slide ${String(i + 1).padStart(2, '0')}</div>
-          <div class="st-name">${s.title}</div>
-          <div class="st-sub">${s.thumbSub}</div>
-        `;
-        btn.onclick = () => goToSlide(i);
-        el.appendChild(btn);
-      });
-    }
-
     function setViewMode(mode) {
       viewMode = mode;
       document.getElementById('btnViewCards').classList.toggle('active', mode === 'cards');
@@ -648,20 +551,43 @@
       renderActiveView();
     }
 
+    function renderSheetTabs() {
+      const el = document.getElementById('sheetTabs');
+      el.innerHTML = '';
+      SHEETS.forEach(s => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sheet-tab' + (s.key === activeSheet ? ' active' : '');
+        btn.innerHTML = `
+          <div class="t-icon">${s.icon}</div>
+          <div class="t-name">${s.label}</div>
+          <div class="t-sub">${s.sub}</div>
+        `;
+        btn.onclick = () => {
+          activeSheet = s.key;
+          activeSectionFilter = 'SEMUA';
+          bottomSlideIdx = 0;
+          renderSheetTabs();
+          renderActiveView();
+        };
+        el.appendChild(btn);
+      });
+    }
+
     async function loadAllData() {
       const status = document.getElementById('statusText');
-      status.innerHTML = '<span class="pill pill-load">⏳ Memuat...</span>';
+      status.innerHTML = '<span class="pill pill-load">⏳ Memuat data terbaru...</span>';
       try {
         const res = await fetch(APPS_SCRIPT_URL + '?action=getAll&t=' + Date.now(), { redirect: 'follow' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
         if (json.status !== 'success') throw new Error(json.message || 'Gagal memuat data');
         appData = json;
-        const t = json.updatedAt ? new Date(json.updatedAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
-        status.innerHTML = `<span class="pill pill-ok">● Live</span> ${t}`;
+        const t = json.updatedAt ? new Date(json.updatedAt).toLocaleString('id-ID') : new Date().toLocaleString('id-ID');
+        status.innerHTML = `<span class="pill pill-ok">● Terhubung Live</span> Diperbarui: ${t}`;
         renderActiveView();
       } catch (err) {
-        status.innerHTML = `<span class="pill pill-err">● Gagal</span>`;
+        status.innerHTML = `<span class="pill pill-err">● Gagal memuat</span> ${err.message}`;
         document.getElementById('contentArea').innerHTML = `<div class="empty-state">Gagal memuat data: ${escapeHtml(err.message)}</div>`;
       }
     }
@@ -702,11 +628,12 @@
       const wrap = document.getElementById('subFilters');
       wrap.innerHTML = '';
       if (sections.length <= 1) return;
+
       const allBtn = document.createElement('button');
       allBtn.type = 'button';
       allBtn.className = 'chip' + (activeSectionFilter === 'SEMUA' ? ' active' : '');
-      allBtn.textContent = 'Semua Topik';
-      allBtn.onclick = () => { activeSectionFilter = 'SEMUA'; renderActiveView(); };
+      allBtn.textContent = 'Semua Bagian';
+      allBtn.onclick = () => { activeSectionFilter = 'SEMUA'; bottomSlideIdx = 0; renderActiveView(); };
       wrap.appendChild(allBtn);
 
       sections.forEach(sec => {
@@ -714,19 +641,18 @@
         btn.type = 'button';
         btn.className = 'chip' + (activeSectionFilter === sec.title ? ' active' : '');
         btn.textContent = sec.title;
-        btn.onclick = () => { activeSectionFilter = sec.title; renderActiveView(); };
+        btn.onclick = () => { activeSectionFilter = sec.title; bottomSlideIdx = 0; renderActiveView(); };
         wrap.appendChild(btn);
       });
     }
 
     function renderActiveView() {
-      const activeKey = SLIDES[slideIdx].key;
-      const rows = (appData.sheets && appData.sheets[activeKey]) || [];
+      const rows = (appData.sheets && appData.sheets[activeSheet]) || [];
       const parsed = parseSheetRows(rows);
       renderSubFilters(parsed.sections);
 
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filtered = parsed.sections
+      const filteredSections = parsed.sections
         .filter(sec => activeSectionFilter === 'SEMUA' || sec.title === activeSectionFilter)
         .map(sec => ({
           title: sec.title,
@@ -734,16 +660,20 @@
         }))
         .filter(sec => sec.items.length > 0);
 
-      const total = filtered.reduce((a, b) => a + b.items.length, 0);
-      document.getElementById('resultInfo').textContent = `${total} poin informasi pada slide ini`;
+      const totalItems = filteredSections.reduce((a, b) => a + b.items.length, 0);
+      document.getElementById('resultInfo').textContent = `${totalItems} item informasi ditampilkan`;
 
       const area = document.getElementById('contentArea');
-      if (total === 0) {
-        area.innerHTML = '<div class="empty-state">Tidak ada informasi yang cocok.</div>';
+      if (totalItems === 0) {
+        area.innerHTML = '<div class="empty-state">Tidak ada data yang cocok dengan filter atau pencarian saat ini.</div>';
         return;
       }
-      if (viewMode === 'table') renderTableView(area, parsed.headers, filtered, activeKey);
-      else renderCardsView(area, parsed.headers, filtered, activeKey);
+
+      if (viewMode === 'table') {
+        renderTableView(area, parsed.headers, filteredSections);
+      } else {
+        renderCardsWithBottomPpt(area, parsed.headers, filteredSections);
+      }
     }
 
     function extractCardData(cells, headers) {
@@ -782,58 +712,158 @@
       };
     }
 
-    function renderCardsView(area, headers, sections, activeKey) {
-      area.innerHTML = '';
-      sections.forEach(sec => {
-        const block = document.createElement('div');
-        block.className = 'section-block';
-        block.innerHTML = `<div class="section-title"><span>${escapeHtml(sec.title)}</span><span class="section-count">${sec.items.length} item</span></div>`;
+    function buildSectionCardsGrid(sec, headers) {
+      const grid = document.createElement('div');
+      grid.className = 'cards-grid';
 
-        const grid = document.createElement('div');
-        grid.className = 'cards-grid';
+      sec.items.forEach(item => {
+        const data = extractCardData(item.cells, headers);
+        const theme = pickTheme(data.category, data.title, data.detail);
 
-        sec.items.forEach(item => {
-          const data = extractCardData(item.cells, headers);
-          const theme = pickTheme(data.category, data.title, data.detail);
-          const card = document.createElement('div');
-          card.className = 'info-card';
-          card.style.setProperty('--card-accent', theme.accent);
-          card.style.setProperty('--badge-bg', theme.bg);
-          card.style.setProperty('--badge-border', theme.border);
-          card.style.setProperty('--pill-bg', theme.pillBg);
-          card.style.setProperty('--pill-text', theme.pillText);
+        const card = document.createElement('div');
+        card.className = 'info-card';
+        card.style.setProperty('--card-accent', theme.accent);
+        card.style.setProperty('--badge-bg', theme.bg);
+        card.style.setProperty('--badge-border', theme.border);
+        card.style.setProperty('--pill-bg', theme.pillBg);
+        card.style.setProperty('--pill-text', theme.pillText);
 
-          card.innerHTML = `
-            <div class="card-top">
-              <div class="graphic-badge">${theme.svg}</div>
-              <div style="flex:1; min-width:0;">
-                ${data.category ? `<span class="card-cat-pill">${escapeHtml(data.category)}</span>` : ''}
-                <div class="card-title">${escapeHtml(data.title)}</div>
-              </div>
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="graphic-badge">${theme.svg}</div>
+            <div class="card-heading-wrap">
+              ${data.category ? `<span class="card-cat-pill">${escapeHtml(data.category)}</span>` : ''}
+              <div class="card-title">${escapeHtml(data.title)}</div>
             </div>
-          `;
+          </div>
+        `;
 
-          const detail = document.createElement('div');
-          detail.className = 'card-detail' + (isEditMode ? ' editable' : '');
-          detail.textContent = data.detail || (isEditMode ? 'Klik untuk mengisi...' : '-');
-          if (isEditMode) {
-            detail.onclick = () => openEditModal(activeKey, item.rowNumber, data.editColIndex + 1, data.editLabel, item.cells[data.editColIndex] || '');
-          }
-          card.appendChild(detail);
-          grid.appendChild(card);
-        });
+        const detailBox = document.createElement('div');
+        detailBox.className = 'card-detail' + (isEditMode ? ' editable' : '');
+        const isPhoneLike = /ext\.|telp|tlp|021|1500|darurat/i.test(data.detail);
+        detailBox.innerHTML = `
+          <span>${isPhoneLike ? '📞' : '📍'}</span>
+          <span>${escapeHtml(data.detail || (isEditMode ? 'Klik untuk mengisi data...' : '-'))}</span>
+        `;
 
-        block.appendChild(grid);
-        area.appendChild(block);
+        if (isEditMode) {
+          detailBox.onclick = () => openEditModal(
+            activeSheet,
+            item.rowNumber,
+            data.editColIndex + 1,
+            data.editLabel,
+            item.cells[data.editColIndex] || ''
+          );
+        }
+
+        card.appendChild(detailBox);
+        grid.appendChild(card);
       });
+
+      return grid;
     }
 
-    function renderTableView(area, headers, sections, activeKey) {
+    function renderCardsWithBottomPpt(area, headers, sections) {
+      area.innerHTML = '';
+
+      // Jika hanya ada 1 bagian, tampilkan normal
+      if (sections.length === 1) {
+        const block = document.createElement('div');
+        block.className = 'section-block';
+        block.innerHTML = `<div class="section-title">${escapeHtml(sections[0].title)}</div>`;
+        block.appendChild(buildSectionCardsGrid(sections[0], headers));
+        area.appendChild(block);
+        return;
+      }
+
+      // Bagian atas normal (misal Informasi Utama)
+      const topSections = sections.slice(0, -1);
+      const bottomSlides = sections.slice(-1); // Bagian/tabel paling bawah dibuat seperti PPT
+      // Jika user memilih satu bagian spesifik yang bukan terakhir, tampilkan normal
+      const allSections = parseSheetRows((appData.sheets && appData.sheets[activeSheet]) || []).sections;
+      const slidePool = activeSectionFilter === 'SEMUA'
+        ? [allSections[allSections.length - 1]].filter(Boolean).filter(s => sections.some(fs => fs.title === s.title))
+        : sections;
+
+      topSections.forEach(sec => {
+        const block = document.createElement('div');
+        block.className = 'section-block';
+        block.innerHTML = `<div class="section-title">${escapeHtml(sec.title)}</div>`;
+        block.appendChild(buildSectionCardsGrid(sec, headers));
+        area.appendChild(block);
+      });
+
+      if (slidePool.length > 0) {
+        if (bottomSlideIdx >= slidePool.length) bottomSlideIdx = 0;
+        const currentSlide = slidePool[bottomSlideIdx];
+
+        const frame = document.createElement('div');
+        frame.className = 'ppt-deck-frame';
+
+        const topbar = document.createElement('div');
+        topbar.className = 'ppt-deck-topbar';
+        topbar.innerHTML = `<div class="ppt-deck-label">📊 SLIDE PRESENTASI BAGIAN BAWAH</div>`;
+
+        const nav = document.createElement('div');
+        nav.className = 'ppt-deck-nav';
+
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'btn btn-glass';
+        prevBtn.style.padding = '5px 10px';
+        prevBtn.style.fontSize = '0.74rem';
+        prevBtn.textContent = '◀';
+        prevBtn.disabled = bottomSlideIdx === 0;
+        prevBtn.onclick = () => { bottomSlideIdx--; renderActiveView(); };
+        nav.appendChild(prevBtn);
+
+        slidePool.forEach((s, idx) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'ppt-slide-chip' + (idx === bottomSlideIdx ? ' active' : '');
+          chip.textContent = `Slide ${idx + 1}`;
+          chip.onclick = () => { bottomSlideIdx = idx; renderActiveView(); };
+          nav.appendChild(chip);
+        });
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'btn btn-glass';
+        nextBtn.style.padding = '5px 10px';
+        nextBtn.style.fontSize = '0.74rem';
+        nextBtn.textContent = '▶';
+        nextBtn.disabled = bottomSlideIdx >= slidePool.length - 1;
+        nextBtn.onclick = () => { bottomSlideIdx++; renderActiveView(); };
+        nav.appendChild(nextBtn);
+
+        topbar.appendChild(nav);
+        frame.appendChild(topbar);
+
+        const slidePage = document.createElement('div');
+        slidePage.className = 'ppt-slide-page';
+        slidePage.innerHTML = `
+          <div class="ppt-slide-head">
+            <h3>${escapeHtml(currentSlide.title)}</h3>
+            <span class="ppt-slide-badge">SLIDE ${bottomSlideIdx + 1} / ${slidePool.length} • ${currentSlide.items.length} ITEM</span>
+          </div>
+        `;
+
+        const slideContent = document.createElement('div');
+        slideContent.className = 'ppt-slide-content';
+        slideContent.appendChild(buildSectionCardsGrid(currentSlide, headers));
+        slidePage.appendChild(slideContent);
+        frame.appendChild(slidePage);
+        area.appendChild(frame);
+      }
+    }
+
+    function renderTableView(area, headers, sections) {
       const wrap = document.createElement('div');
       wrap.className = 'table-card';
       const scroll = document.createElement('div');
       scroll.className = 'table-scroll';
       const table = document.createElement('table');
+
       table.innerHTML = `<thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>`;
       const tbody = document.createElement('tbody');
 
@@ -849,7 +879,7 @@
             td.textContent = val;
             if (isEditMode) {
               td.className = 'editable-td';
-              td.onclick = () => openEditModal(activeKey, item.rowNumber, c + 1, headers[c], val);
+              td.onclick = () => openEditModal(activeSheet, item.rowNumber, c + 1, headers[c], val);
             }
             tr.appendChild(td);
           }
@@ -873,12 +903,12 @@
       const st = document.getElementById('editStatus');
       const banner = document.getElementById('editBanner');
       if (isEditMode) {
-        btn.textContent = '✕ Keluar Edit';
+        btn.textContent = '✕ Keluar Mode Edit';
         btn.className = 'btn btn-danger';
         st.innerHTML = '<span class="pill pill-edit">✎ Mode Edit Aktif</span>';
         banner.classList.add('show');
       } else {
-        btn.textContent = '🔒 Edit';
+        btn.textContent = '🔒 Mode Edit';
         btn.className = 'btn btn-gold';
         st.innerHTML = '';
         banner.classList.remove('show');
@@ -908,7 +938,7 @@
         closeAuthModal();
         updateEditUI();
         renderActiveView();
-        showToast('Mode Edit aktif');
+        showToast('Mode Edit berhasil diaktifkan');
       } else {
         showToast('Sandi salah!', true);
       }
@@ -947,7 +977,7 @@
         appData.sheets[s][row - 1][col - 1] = newVal;
         closeEditModal();
         renderActiveView();
-        showToast('Tersimpan ke Google Sheet');
+        showToast('Berhasil disimpan ke Google Sheet');
       } catch (err) {
         showToast('Gagal menyimpan: ' + err.message, true);
       } finally {
