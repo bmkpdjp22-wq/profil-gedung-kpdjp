@@ -180,7 +180,6 @@
       border-radius: 8px;
     }
 
-    /* Ringkas 1 kotak langsung pada intinya dengan ilustrasi grafis SVG */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
@@ -529,7 +528,6 @@
         const nonEmpty = row.filter(c => String(c).trim() !== '');
         if (nonEmpty.length === 0) continue;
 
-        // Buang baris template/header duplikat (seperti gambar 1)
         if (isHeaderRow(row)) continue;
 
         if (nonEmpty.length === 1 && String(row[0] || '').trim().length > 2) {
@@ -597,8 +595,6 @@
     }
 
     function extractCoreInfo(cells, headers) {
-      // Deteksi pola spesifikasi gedung: [No, Parameter, Data Terpasang, Kontak/PIC, ...]
-      // atau pola lantai: [No/Lantai, Peruntukan, Ext Unit, Ext Security, Fasilitas/Lift, Status]
       const c0 = String(cells[0] || '').trim();
       const c1 = String(cells[1] || '').trim();
       const c2 = String(cells[2] || '').trim();
