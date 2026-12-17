@@ -332,6 +332,129 @@
     }
     .ppt-slide-content { padding: 14px; background: #f8fafc; }
 
+
+    /* PPT Clean Slide Layout (tanpa kotak kartu terpisah) */
+    .ppt-clean-wrapper {
+      background: #0d1b34;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 14px 34px rgba(10, 31, 68, 0.16);
+      margin-bottom: 22px;
+    }
+    .ppt-clean-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ppt-clean-hint {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fde047;
+    }
+    .ppt-clean-slide {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      border-top: 5px solid var(--gold);
+    }
+    .ppt-clean-header {
+      background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 100%);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ppt-clean-header h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .ppt-clean-counter {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(234, 179, 8, 0.22);
+      color: #fef08a;
+      border: 1px solid var(--gold);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .ppt-clean-body {
+      padding: 8px 18px 16px;
+      background: #ffffff;
+    }
+    .ppt-clean-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 4px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .ppt-clean-row:last-child {
+      border-bottom: none;
+    }
+    .ppt-clean-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 170px;
+      max-width: 38%;
+    }
+    .ppt-clean-bullet {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold-dark);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .ppt-clean-item-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .ppt-clean-item-cat {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .ppt-clean-right {
+      flex: 1;
+      font-size: 0.84rem;
+      color: #1e293b;
+      line-height: 1.48;
+      white-space: pre-line;
+      word-break: break-word;
+      text-align: left;
+    }
+    .ppt-clean-right.editable {
+      cursor: pointer;
+      background: #fefce8;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border-left: 3px solid var(--gold-dark);
+    }
+    .ppt-clean-right.editable:hover {
+      background: #fef08a;
+    }
+    @media (max-width: 640px) {
+      .ppt-clean-row {
+        flex-direction: column;
+        gap: 5px;
+        padding: 10px 2px;
+      }
+      .ppt-clean-left {
+        max-width: 100%;
+      }
+    }
+
     /* Table View */
     .table-card {
       background: var(--card); border: 1px solid var(--border);
@@ -772,10 +895,104 @@
       return grid;
     }
 
+    function buildCleanPptSlideView(sec, headers, slideIdx, totalSlides) {
+      const wrap = document.createElement('div');
+      wrap.className = 'ppt-clean-wrapper';
+
+      const controls = document.createElement('div');
+      controls.className = 'ppt-clean-controls';
+      controls.innerHTML = `<div class="ppt-clean-hint">PRESENTASI SLIDE • BAGIAN BAWAH</div>`;
+
+      if (totalSlides > 1) {
+        const nav = document.createElement('div');
+        nav.className = 'ppt-deck-nav';
+
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'btn btn-glass';
+        prevBtn.style.padding = '5px 10px';
+        prevBtn.style.fontSize = '0.74rem';
+        prevBtn.textContent = '◀';
+        prevBtn.disabled = slideIdx === 0;
+        prevBtn.onclick = () => { bottomSlideIdx--; renderActiveView(); };
+        nav.appendChild(prevBtn);
+
+        for (let idx = 0; idx < totalSlides; idx++) {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'ppt-slide-chip' + (idx === slideIdx ? ' active' : '');
+          chip.textContent = `Slide ${idx + 1}`;
+          chip.onclick = () => { bottomSlideIdx = idx; renderActiveView(); };
+          nav.appendChild(chip);
+        }
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'btn btn-glass';
+        nextBtn.style.padding = '5px 10px';
+        nextBtn.style.fontSize = '0.74rem';
+        nextBtn.textContent = '▶';
+        nextBtn.disabled = slideIdx >= totalSlides - 1;
+        nextBtn.onclick = () => { bottomSlideIdx++; renderActiveView(); };
+        nav.appendChild(nextBtn);
+
+        controls.appendChild(nav);
+      }
+      wrap.appendChild(controls);
+
+      const slide = document.createElement('div');
+      slide.className = 'ppt-clean-slide';
+      slide.innerHTML = `
+        <div class="ppt-clean-header">
+          <h3>${escapeHtml(sec.title)}</h3>
+          <span class="ppt-clean-counter">SLIDE ${slideIdx + 1} / ${totalSlides} • ${sec.items.length} ITEM</span>
+        </div>
+      `;
+
+      const body = document.createElement('div');
+      body.className = 'ppt-clean-body';
+
+      sec.items.forEach(item => {
+        const data = extractCardData(item.cells, headers);
+        const rowEl = document.createElement('div');
+        rowEl.className = 'ppt-clean-row';
+
+        const leftEl = document.createElement('div');
+        leftEl.className = 'ppt-clean-left';
+        leftEl.innerHTML = `
+          <span class="ppt-clean-bullet"></span>
+          <div>
+            ${data.category ? `<div class="ppt-clean-item-cat">${escapeHtml(data.category)}</div>` : ''}
+            <div class="ppt-clean-item-title">${escapeHtml(data.title)}</div>
+          </div>
+        `;
+
+        const rightEl = document.createElement('div');
+        rightEl.className = 'ppt-clean-right' + (isEditMode ? ' editable' : '');
+        rightEl.textContent = data.detail || (isEditMode ? 'Klik untuk mengisi data...' : '-');
+        if (isEditMode) {
+          rightEl.onclick = () => openEditModal(
+            activeSheet,
+            item.rowNumber,
+            data.editColIndex + 1,
+            data.editLabel,
+            item.cells[data.editColIndex] || ''
+          );
+        }
+
+        rowEl.appendChild(leftEl);
+        rowEl.appendChild(rightEl);
+        body.appendChild(rowEl);
+      });
+
+      slide.appendChild(body);
+      wrap.appendChild(slide);
+      return wrap;
+    }
+
     function renderCardsWithBottomPpt(area, headers, sections) {
       area.innerHTML = '';
 
-      // Jika hanya ada 1 bagian, tampilkan normal
       if (sections.length === 1) {
         const block = document.createElement('div');
         block.className = 'section-block';
@@ -785,10 +1002,7 @@
         return;
       }
 
-      // Bagian atas normal (misal Informasi Utama)
       const topSections = sections.slice(0, -1);
-      const bottomSlides = sections.slice(-1); // Bagian/tabel paling bawah dibuat seperti PPT
-      // Jika user memilih satu bagian spesifik yang bukan terakhir, tampilkan normal
       const allSections = parseSheetRows((appData.sheets && appData.sheets[activeSheet]) || []).sections;
       const slidePool = activeSectionFilter === 'SEMUA'
         ? [allSections[allSections.length - 1]].filter(Boolean).filter(s => sections.some(fs => fs.title === s.title))
@@ -805,64 +1019,7 @@
       if (slidePool.length > 0) {
         if (bottomSlideIdx >= slidePool.length) bottomSlideIdx = 0;
         const currentSlide = slidePool[bottomSlideIdx];
-
-        const frame = document.createElement('div');
-        frame.className = 'ppt-deck-frame';
-
-        const topbar = document.createElement('div');
-        topbar.className = 'ppt-deck-topbar';
-        topbar.innerHTML = `<div class="ppt-deck-label">📊 SLIDE PRESENTASI BAGIAN BAWAH</div>`;
-
-        const nav = document.createElement('div');
-        nav.className = 'ppt-deck-nav';
-
-        const prevBtn = document.createElement('button');
-        prevBtn.type = 'button';
-        prevBtn.className = 'btn btn-glass';
-        prevBtn.style.padding = '5px 10px';
-        prevBtn.style.fontSize = '0.74rem';
-        prevBtn.textContent = '◀';
-        prevBtn.disabled = bottomSlideIdx === 0;
-        prevBtn.onclick = () => { bottomSlideIdx--; renderActiveView(); };
-        nav.appendChild(prevBtn);
-
-        slidePool.forEach((s, idx) => {
-          const chip = document.createElement('button');
-          chip.type = 'button';
-          chip.className = 'ppt-slide-chip' + (idx === bottomSlideIdx ? ' active' : '');
-          chip.textContent = `Slide ${idx + 1}`;
-          chip.onclick = () => { bottomSlideIdx = idx; renderActiveView(); };
-          nav.appendChild(chip);
-        });
-
-        const nextBtn = document.createElement('button');
-        nextBtn.type = 'button';
-        nextBtn.className = 'btn btn-glass';
-        nextBtn.style.padding = '5px 10px';
-        nextBtn.style.fontSize = '0.74rem';
-        nextBtn.textContent = '▶';
-        nextBtn.disabled = bottomSlideIdx >= slidePool.length - 1;
-        nextBtn.onclick = () => { bottomSlideIdx++; renderActiveView(); };
-        nav.appendChild(nextBtn);
-
-        topbar.appendChild(nav);
-        frame.appendChild(topbar);
-
-        const slidePage = document.createElement('div');
-        slidePage.className = 'ppt-slide-page';
-        slidePage.innerHTML = `
-          <div class="ppt-slide-head">
-            <h3>${escapeHtml(currentSlide.title)}</h3>
-            <span class="ppt-slide-badge">SLIDE ${bottomSlideIdx + 1} / ${slidePool.length} • ${currentSlide.items.length} ITEM</span>
-          </div>
-        `;
-
-        const slideContent = document.createElement('div');
-        slideContent.className = 'ppt-slide-content';
-        slideContent.appendChild(buildSectionCardsGrid(currentSlide, headers));
-        slidePage.appendChild(slideContent);
-        frame.appendChild(slidePage);
-        area.appendChild(frame);
+        area.appendChild(buildCleanPptSlideView(currentSlide, headers, bottomSlideIdx, slidePool.length));
       }
     }
 
